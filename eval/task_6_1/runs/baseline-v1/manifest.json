@@ -1,0 +1,172 @@
+{
+  "run_id": "baseline-v1",
+  "task": "6.1",
+  "cases_file": "eval/task_6_1/cases_v1.json",
+  "cases_sha256": "ccd1125abb7a0bfc1deaf978856233e4e0a0f1973bc5940d3da03b617e66f24a",
+  "created_at": "2026-12-08T10:35:42+00:00",
+  "params": {
+    "provider": "groq",
+    "groq_model": "openai/gpt-oss-20b",
+    "temperature": 0,
+    "reasoning_effort": "low",
+    "generation_max_completion_tokens": 1536,
+    "planner_max_completion_tokens": 400,
+    "groq_input_budget_estimated_tokens": 12000,
+    "max_attempts_per_answer": 2,
+    "max_submission_calls": 3,
+    "max_rounds": 2,
+    "max_mcp_calls": 2,
+    "rerank": false,
+    "top_pages": 3,
+    "max_images": 0,
+    "visual_query_override": "",
+    "text_top_k": 8,
+    "text_evidence_k": 8,
+    "max_context_chars": 8500,
+    "screening_version": "2",
+    "document_id": "SAN-MAN-001",
+    "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+    "maintenance_data": "disposable SQLite seeded with maintenance_db.seed_demo() — DEMONSTRATION DATA (DEMO-*)"
+  },
+  "code_sha256": {
+    "api.py": "645597e7f2b3e686",
+    "workflow.py": "0d68a5dffe3e9e87",
+    "planner.py": "095e0af2c97e79f3",
+    "generation.py": "e8da5c03e0f75e9a",
+    "retrieval.py": "b8b58e98816b921d",
+    "screening.py": "11105f38cdf82a2f",
+    "mcp_server.py": "53b2fd3596959c95",
+    "maintenance_db.py": "bb7138d1097ec772"
+  },
+  "sessions": [
+    {
+      "started_at": "2026-12-08T10:35:42+00:00",
+      "available_memory_mb_at_start": 1880,
+      "pause_s": 65,
+      "retry_errors": false,
+      "api_startup_s": 5.84,
+      "document": {
+        "document_id": "SAN-MAN-001",
+        "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+        "revision": null,
+        "state": "current",
+        "usable": true
+      },
+      "mcp": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "mcp_at_end": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "finished_at": "2026-12-08T10:35:59+00:00",
+      "stopped_for": null,
+      "api_log_lines": 4,
+      "api_log_contains_secret": false,
+      "real_stores_unchanged": {
+        "auth.db": true,
+        "document_policies.db": true,
+        "maintenance.db": true
+      }
+    },
+    {
+      "started_at": "2026-12-08T10:36:26+00:00",
+      "available_memory_mb_at_start": 1919,
+      "pause_s": 65,
+      "retry_errors": false,
+      "api_startup_s": 4.26,
+      "document": {
+        "document_id": "SAN-MAN-001",
+        "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+        "revision": null,
+        "state": "current",
+        "usable": true
+      },
+      "mcp": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "mcp_at_end": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "finished_at": "2026-12-08T10:53:03+00:00",
+      "stopped_for": null,
+      "api_log_lines": 9,
+      "api_log_contains_secret": false,
+      "real_stores_unchanged": {
+        "auth.db": true,
+        "document_policies.db": true,
+        "maintenance.db": true
+      }
+    },
+    {
+      "started_at": "2026-12-08T10:53:35+00:00",
+      "available_memory_mb_at_start": 3060,
+      "pause_s": 65,
+      "retry_errors": true,
+      "api_startup_s": 5.96,
+      "document": {
+        "document_id": "SAN-MAN-001",
+        "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+        "revision": null,
+        "state": "current",
+        "usable": true
+      },
+      "mcp": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "mcp_at_end": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "finished_at": "2026-12-08T10:54:15+00:00",
+      "stopped_for": null,
+      "api_log_lines": 7,
+      "api_log_contains_secret": false,
+      "real_stores_unchanged": {
+        "auth.db": true,
+        "document_policies.db": true,
+        "maintenance.db": true
+      }
+    }
+  ]
+}

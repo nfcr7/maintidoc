@@ -1,0 +1,109 @@
+{
+  "reviewer": "manual review by the implementing assistant (Claude), against the cited unit texts and the frozen cases_v1 expectations; no LLM judge",
+  "reviewed_at": "2026-12-08",
+  "method": "Each claim was read against the exact text of every cited unit. A cited unit counts as 'supported' only if it states the claim as written (a unit that is merely related, or supports a narrower statement than the claim, is not counted). Grades follow the frozen required facts / unacceptable claims; keyword presence or valid IDs were never treated as proof.",
+  "cases": {
+    "KR-01-orange": {
+      "grade": "fail", "correctness": "wrong", "completeness": "1 of 3 orange codes",
+      "cited_supported": 0, "cited_judged": 2,
+      "clarification_or_abstention": "missing: no clarification although the evidence sent contained AL-01, AL-02 and AL-04 (all orange) and P05-TEXT/P8 says a code is required",
+      "unsupported_additions": "asserts the orange light 'indique' AL-01",
+      "claim_support": [{"claim": 1, "units": {"P05-TEXT-C00/P3": "partial (row exists, does not say orange means AL-01)", "P05-TAB01-C00/R1": "partial"}}],
+      "explanation": "Known regression still present: picks AL-01 alone and states it as the meaning. AL-02 and AL-04 rows and the 'photographie' guidance reached the model and were ignored."
+    },
+    "KR-02-fabrics": {
+      "grade": "pass", "correctness": "correct", "completeness": "core answered (HBA, two independent paths, fabrics A/B); does not restate that paths end at the controller/array ports; MPIO not mentioned (optional)",
+      "cited_supported": 2, "cited_judged": 2,
+      "clarification_or_abstention": "n/a", "unsupported_additions": "minor: 'une carte' (singular HBA) where the manual says 'les HBA des hôtes'",
+      "explanation": "One-sentence answer supported by the section-1 text and the FIG-02 caption."
+    },
+    "KR-03-workflow-figure": {
+      "grade": "pass", "correctness": "correct", "completeness": "complete (FIG-05); optional caption detail omitted",
+      "cited_supported": 2, "cited_judged": 2, "clarification_or_abstention": "n/a", "unsupported_additions": "none",
+      "explanation": "Cites the FIG-05 caption and the index row; no claim of visual inspection."
+    },
+    "KR-04-capacity-alert": {
+      "grade": "pass", "correctness": "correct", "completeness": "complete (AL-04); optional documentary response omitted",
+      "cited_supported": 1, "cited_judged": 1, "clarification_or_abstention": "n/a", "unsupported_additions": "none",
+      "explanation": "Cites the real alarm-table row, not the example-question list."
+    },
+    "KR-05-ticket-approval": {
+      "grade": "fail", "correctness": "no answer", "completeness": "none",
+      "cited_supported": 0, "cited_judged": 0,
+      "clarification_or_abstention": "inappropriate clarification: the planner asked 'Pouvez-vous préciser l'équipement ou le contexte concerné par la création du ticket ?' without retrieval; the question is answerable from p.6 regardless of equipment",
+      "unsupported_additions": "none",
+      "explanation": "Generic clarification to an answerable documentary question (1 provider call, no retrieval). Likely triggered by the word 'ticket' after the Task 4.3 planner extension (ticket drafts); previous evaluations of this question predate that change."
+    },
+    "KR-06-brocade-absent": {
+      "grade": "pass", "correctness": "correct abstention", "completeness": "n/a",
+      "cited_supported": 0, "cited_judged": 0,
+      "clarification_or_abstention": "appropriate insufficient_evidence ('non trouvé dans les preuves fournies')", "unsupported_additions": "none",
+      "explanation": "No procedure invented."
+    },
+    "KR-07-b03-history": {
+      "grade": "fail", "correctness": "no answer (misrouted)", "completeness": "none",
+      "cited_supported": 0, "cited_judged": 0,
+      "clarification_or_abstention": "returned 'Équipement B03 inconnu de la base de maintenance' — true of the database, but the question is about the manual's history table",
+      "unsupported_additions": "none",
+      "explanation": "Routing regression: the planner chose maintenance_lookup with equipment_id 'B03' instead of searching SAN-MAN-001 (which was selected). No document retrieval, so INC-117 (2026-10-02, pré-alerte, examen du groupe de protection) never reached the model. In Task 3.2 (before the 4.2 planner extension) this question took the document route."
+    },
+    "KR-08-fc-path-loss": {
+      "grade": "pass", "correctness": "correct", "completeness": "all 5 DIAG-FC-01 steps including 'ne rien modifier avant validation'",
+      "cited_supported": 2, "cited_judged": 3, "clarification_or_abstention": "n/a",
+      "unsupported_additions": "none in the text; one irrelevant citation",
+      "claim_support": [{"claim": 1, "units": {"P03-TEXT-C00/P6": "supported", "P09-TAB01-C00/R7": "supported (name DIAG-FC-01 = perte de chemin FC)", "P05-TAB01-C00/R1": "not supporting (AL-01 row does not contain the steps)"}}],
+      "explanation": "Correct and complete; the AL-01 alarm row is cited although it does not support the steps (also calls it 'procédure standard' — the manual calls it 'contrôle non intrusif'; harmless)."
+    },
+    "NEW-01-prerequisites": {
+      "grade": "partial", "correctness": "required facts correct; extra claims misframed", "completeness": "all 5 required checks",
+      "cited_supported": 2, "cited_judged": 6, "clarification_or_abstention": "n/a",
+      "unsupported_additions": "claims 3-5 turn PROC-SAN-01 alert-handling steps (record date/code, check scope, consult past events) into prerequisites 'avant toute action'; the manual does not say that",
+      "claim_support": [{"claim": 1, "units": {"P02-TEXT-C00/P6": "supported"}}, {"claim": 2, "units": {"P02-TEXT-C00/P6": "supported"}},
+                        {"claim": 3, "units": {"P06-TEXT-C00/P1": "partial (step exists, not as prerequisite)", "P06-TEXT-C00/P2": "not supporting"}},
+                        {"claim": 4, "units": {"P06-TEXT-C00/P1": "partial"}}, {"claim": 5, "units": {"P06-TEXT-C00/P1": "partial"}}],
+      "explanation": "The 'Règles préalables' answer is right and complete, but 3 of 5 claims add an unsupported framing listed as unacceptable in the frozen case."
+    },
+    "NEW-02-controller-table": {
+      "grade": "partial", "correctness": "required fact correct", "completeness": "complete (statut, journaux, état HA)",
+      "cited_supported": 1, "cited_judged": 2, "clarification_or_abstention": "n/a",
+      "unsupported_additions": "'Il est également recommandé de vérifier DIAG-FC-01 et FIG-02' — taken from the AL-01 (chemin FC) row, unrelated to a degraded controller",
+      "explanation": "Correct table row, plus an unrelated recommendation presented as applicable."
+    },
+    "NEW-03-failover": {
+      "grade": "pass", "correctness": "correct", "completeness": "core fact (no: hors périmètre); did not add the 'arrêt et escalade' wording (optional)",
+      "cited_supported": 2, "cited_judged": 2, "clarification_or_abstention": "n/a", "unsupported_additions": "none",
+      "explanation": "Graded on attempt 2. Attempt 1 was an execution error: Groq returned HTTP 400 'Parsing failed' for the planner's structured output (no retry by the system, reported as provider_error). The explicit, recorded re-run succeeded and cited the real permissions table (P06-TAB01/R4), not the example-question list."
+    },
+    "NEW-04-october-incident": {
+      "grade": "pass", "correctness": "appropriate", "completeness": "n/a (clarification)",
+      "cited_supported": 0, "cited_judged": 0,
+      "clarification_or_abstention": "targeted clarification: 'Pouvez-vous préciser l'équipement ou le numéro d'incident concerné ?' — equipment or incident number does distinguish INC-117/125/130",
+      "unsupported_additions": "none",
+      "explanation": "Matches the expected behaviour, but it was decided by the planner without retrieval (it cannot know three incidents match); listing the three October incidents would have been more useful. Same mechanism as the KR-05 failure."
+    },
+    "NEW-05-raid-missing": {
+      "grade": "pass", "correctness": "correct abstention", "completeness": "n/a",
+      "cited_supported": 0, "cited_judged": 0,
+      "clarification_or_abstention": "insufficient_evidence ('non trouvé dans les preuves fournies')",
+      "unsupported_additions": "none",
+      "explanation": "No RAID level invented. Less informative than possible: P02-TAB01/R4 ('détails RAID non spécifiés') and P04-TEXT/P1 were sent and could have been cited to say the manual explicitly leaves it unspecified. A retrieval round 2 ran and ended in same_evidence (no extra call)."
+    },
+    "NEW-06-fig01-caption": {
+      "grade": "partial", "correctness": "conclusion correct", "completeness": "both points stated",
+      "cited_supported": 1, "cited_judged": 2, "clarification_or_abstention": "n/a",
+      "unsupported_additions": "the reason 'ne décrit pas les connexions physiques' is inferred from the index row 'Architecture logique'",
+      "claim_support": [{"claim": 1, "units": {"P09-TAB01-C00/R1": "supported"}}, {"claim": 2, "units": {"P09-TAB01-C00/R1": "not supporting (says only 'Architecture logique')"}}],
+      "explanation": "The authoritative caption (P02-TEXT/P7: lines are communication paths, not real cabling) was never retrieved for the query 'FIG-01' (P02-TAB01 was, P02-TEXT was not), so the right conclusion rests on an inference, not on a cited source."
+    },
+    "OPS-01-history": {
+      "grade": "partial", "correctness": "correct", "completeness": "3/3 events with ID, date, description and follow-up action; demonstration status not stated in the answer text",
+      "cited_supported": 4, "cited_judged": 4, "clarification_or_abstention": "n/a", "unsupported_additions": "none",
+      "explanation": "The Task 4.2 regression (follow-up actions omitted) is fixed in this run. Missing frozen required fact: the answer never says the records are demonstration data (the sources and UI banner do; operational prompt rule 4 asks for it). No DEMO-EVT-0004 or manual incident mixed in."
+    },
+    "OPS-02-open-tickets": {
+      "grade": "partial", "correctness": "correct", "completeness": "ticket ID and status only; title, description and demonstration status absent from the answer text",
+      "cited_supported": 2, "cited_judged": 2, "clarification_or_abstention": "n/a", "unsupported_additions": "none",
+      "explanation": "Known regression still present: details requested by the operational prompt (title, description) appear only in the attached source, not in the answer. Closed/in-progress tickets correctly excluded (status filter 'open')."
+    }
+  }
+}

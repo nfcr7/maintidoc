@@ -1,0 +1,7 @@
+{
+  "file": "cases_v1.json",
+  "sha256": "ccd1125abb7a0bfc1deaf978856233e4e0a0f1973bc5940d3da03b617e66f24a",
+  "cases": 16,
+  "frozen_at": "2026-12-08T10:33:34+00:00",
+  "statement": "Cases and expectations frozen before any Task 6.1 baseline request. Any change requires a new version (cases_v2.json)."
+}

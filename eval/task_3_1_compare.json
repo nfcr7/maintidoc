@@ -1,0 +1,128 @@
+{
+  "b03": {
+    "question": "Le disque B03 a-t-il un antécédent ?",
+    "visual_query": "",
+    "selected_tool": "text_retrieval",
+    "identical_evidence_and_provenance": true,
+    "evidence_ids": [
+      "P04-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P09-TAB01-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00"
+    ],
+    "pages": [
+      4,
+      7,
+      9
+    ],
+    "visual_hits": [],
+    "clip_loaded": false,
+    "direct_s": 10.42,
+    "graph_retrieval_s": 8.49,
+    "graph_total_s": 8.51,
+    "trace": [
+      {
+        "node": "validate_input",
+        "status": "ok",
+        "seconds": 0.0
+      },
+      {
+        "node": "select_tool",
+        "status": "ok",
+        "seconds": 0.0,
+        "tool": "text_retrieval",
+        "rule": "requête visuelle vide → texte ; sinon multimodal"
+      },
+      {
+        "node": "retrieve",
+        "status": "ok",
+        "seconds": 8.49,
+        "tool": "text_retrieval",
+        "text_segments": 8,
+        "images_sent": 0,
+        "visual_branch": "ignorée (requête visuelle vide)",
+        "rerank": "désactivé (ordre BGE-M3)"
+      },
+      {
+        "node": "generate",
+        "status": "insufficient_evidence",
+        "seconds": 0.0,
+        "provider": null,
+        "model": null,
+        "provider_calls": 0,
+        "calls": [],
+        "fallback": null
+      }
+    ]
+  },
+  "figure": {
+    "question": "Que montre le schéma des chemins Fibre Channel et du zoning ?",
+    "visual_query": "SAN fibre channel fabric zoning diagram",
+    "selected_tool": "multimodal_retrieval",
+    "identical_evidence_and_provenance": true,
+    "evidence_ids": [
+      "P03-TEXT-C00",
+      "P03-TAB01-C00",
+      "P09-TAB01-C00",
+      "P07-TAB02-C00",
+      "P02-TAB01-C00",
+      "P02-TEXT-C00",
+      "P05-TAB01-C00",
+      "P07-TEXT-C00"
+    ],
+    "pages": [
+      3,
+      2,
+      5
+    ],
+    "visual_hits": [
+      "P02-IMG01",
+      "P03-IMG01",
+      "P04-IMG01",
+      "P06-IMG01",
+      "P05-IMG01"
+    ],
+    "clip_loaded": true,
+    "direct_s": 12.85,
+    "graph_retrieval_s": 11.51,
+    "graph_total_s": 11.56,
+    "trace": [
+      {
+        "node": "validate_input",
+        "status": "ok",
+        "seconds": 0.0
+      },
+      {
+        "node": "select_tool",
+        "status": "ok",
+        "seconds": 0.0,
+        "tool": "multimodal_retrieval",
+        "rule": "requête visuelle vide → texte ; sinon multimodal"
+      },
+      {
+        "node": "retrieve",
+        "status": "ok",
+        "seconds": 11.51,
+        "tool": "multimodal_retrieval",
+        "text_segments": 8,
+        "images_sent": 0,
+        "visual_branch": "exécutée",
+        "rerank": "désactivé (ordre BGE-M3)"
+      },
+      {
+        "node": "generate",
+        "status": "insufficient_evidence",
+        "seconds": 0.0,
+        "provider": null,
+        "model": null,
+        "provider_calls": 0,
+        "calls": [],
+        "fallback": null
+      }
+    ]
+  }
+}

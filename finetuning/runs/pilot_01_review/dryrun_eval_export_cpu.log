@@ -1,0 +1,284 @@
+Final test: True | Export: True
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.16s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.16s/it]
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]Loading weights: 100%|██████████| 24/24 [00:00<00:00, 1908.89it/s]
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]Loading weights: 100%|██████████| 24/24 [00:00<00:00, 1513.28it/s]
+Data: C:\Users\hp\AppData\Local\Temp\claude\s\508417876208\scratchpad\dry83\input\pilot | pilot-v3 | validation 4 | test: hash checked, not opened
+Adapter: C:\Users\hp\AppData\Local\Temp\claude\s\508417876208\scratchpad\dry83\input\adapter | base Qwen/Qwen3-1.7B 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+OK   section 2: packages found, hashes checked
+OK   section 2 refuses to reuse an output folder: C:\Users\hp\AppData\Local\Temp\claude\s\508417876208\scratchpad\dry83\working\maintidoc_eval already exists: this session already ran. Use a new session (Save & Run All).
+Data: C:\Users\hp\AppData\Local\Temp\claude\s\508417876208\scratchpad\dry83\input\pilot | pilot-v3 | validation 4 | test: hash checked, not opened
+Adapter: C:\Users\hp\AppData\Local\Temp\claude\s\508417876208\scratchpad\dry83\input\adapter | base Qwen/Qwen3-1.7B 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+Converter environment: torch, transformers, numpy = 2.11.0+cpu 4.57.6 2.2.6
+OK   section 4 (venv part): isolated converter environment built and checked
+OK   section 5 refuses the CPU: No GPU. Settings > Accelerator > GPU T4 x2, then restart.
+Generation: {'do_sample': False, 'max_new_tokens': 1024, 'repetition_penalty': 1.0, 'use_cache': True, 'eos_token_id': [151645, 151643], 'pad_token_id': 151643}
+=== section 8
+Loading weights:   0%|          | 0/24 [00:00<?, ?it/s]Loading weights: 100%|██████████| 24/24 [00:00<00:00, 1480.02it/s]
+Base (adapter switched off), validation:
+  M03: 12 tokens, 0.6 s, finish=length
+  M04: 12 tokens, 0.5 s, finish=length
+  P11: 12 tokens, 0.6 s, finish=length
+  P13: 12 tokens, 0.5 s, finish=length
+Adapter, validation:
+  M03: 12 tokens, 0.6 s, finish=length
+  M04: 12 tokens, 0.6 s, finish=length
+  P11: 12 tokens, 0.6 s, finish=length
+  P13: 12 tokens, 0.6 s, finish=length
+Reproduced: base 0/4, adapter 0/4 answers identical to the training session
+=== section 9 (validation + 3 train rows stand in for the frozen test)
+Base (adapter switched off), test:
+  M03: 12 tokens, 0.6 s, finish=length
+  M04: 12 tokens, 0.6 s, finish=length
+  P11: 12 tokens, 0.6 s, finish=length
+  P13: 12 tokens, 0.5 s, finish=length
+  M01: 12 tokens, 0.6 s, finish=length
+  M02: 12 tokens, 0.6 s, finish=length
+  M05: 12 tokens, 0.5 s, finish=length
+Adapter, test:
+  M03: 12 tokens, 0.6 s, finish=length
+  M04: 12 tokens, 0.6 s, finish=length
+  P11: 12 tokens, 0.6 s, finish=length
+  P13: 12 tokens, 0.6 s, finish=length
+  M01: 12 tokens, 0.6 s, finish=length
+  M02: 12 tokens, 0.7 s, finish=length
+  M05: 12 tokens, 0.6 s, finish=length
+RAW_OUTPUTS_JSON_START
+{"conditions": {"model": "C:/Users/hp/AppData/Local/Temp/claude/s/508417876208/scratchpad/dry83/tiny", "revision": null, "base_fingerprint": "145d8d4fae54f94ccd7807e4724f910d1f26fb286077bdc7fc7fb037ed5bdceb", "dtype": "torch.float32", "attention": "sdpa", "generation": {"do_sample": false, "max_new_tokens": 12, "repetition_penalty": 1.0, "use_cache": true, "eos_token_id": [151645, 151643], "pad_token_id": 151643}, "environment": {"gpu": "NONE (dry run)"}}, "adapter": "pilot_01/full", "test_sha256": "13f81196f7685c65dc52a0c6a2f88ae830648b3f92c9d61be1e87c62f050aeae", "base": [{"id": "M03", "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "a6c2133aeedcf0106d08af3fdfc17f076773fe8c3c06ad1272876ea5fb4bcda9"}, {"id": "M04", "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "92901e23b7e6373f1effb74f1c94fd7c7be83a9085281eb0d91779381863da32"}, {"id": "P11", "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "98574d7c8ecb77f894f6da7d099cc492e88fef6c6605068669785c5040117c8e"}, {"id": "P13", "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "finish": "length", "new_tokens": 12, "seconds": 0.5, "prompt_sha256": "b3318302bdc770dc7c30a239997f98540a97934efe9c11b65b722a848256cf08"}, {"id": "M01", "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "8c25bbd5970dc2fbe609a70466fb96a4780a9d7fa71b8e0399393af0ba5cb4e4"}, {"id": "M02", "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "25ae4b5e02bceb7e680450499b8a05cf66e04ee7e51c446524f53c5e759d7866"}, {"id": "M05", "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n", "finish": "length", "new_tokens": 12, "seconds": 0.5, "prompt_sha256": "7668d513305e893ba1cde18e3f99a9b300c9c3c2407d4912194471b610633ff2"}], "adapter_answers": [{"id": "M03", "text": "腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "a6c2133aeedcf0106d08af3fdfc17f076773fe8c3c06ad1272876ea5fb4bcda9"}, {"id": "M04", "text": "吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "92901e23b7e6373f1effb74f1c94fd7c7be83a9085281eb0d91779381863da32"}, {"id": "P11", "text": "腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "98574d7c8ecb77f894f6da7d099cc492e88fef6c6605068669785c5040117c8e"}, {"id": "P13", "text": "腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部腿部", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "b3318302bdc770dc7c30a239997f98540a97934efe9c11b65b722a848256cf08"}, {"id": "M01", "text": "_follow_follow_follow_follow_follow_follow_follow_follow_follow_follow_follow_follow", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "8c25bbd5970dc2fbe609a70466fb96a4780a9d7fa71b8e0399393af0ba5cb4e4"}, {"id": "M02", "text": "吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱吃饱", "finish": "length", "new_tokens": 12, "seconds": 0.7, "prompt_sha256": "25ae4b5e02bceb7e680450499b8a05cf66e04ee7e51c446524f53c5e759d7866"}, {"id": "M05", "text": "сясясясясясясясясясясяся", "finish": "length", "new_tokens": 12, "seconds": 0.6, "prompt_sha256": "7668d513305e893ba1cde18e3f99a9b300c9c3c2407d4912194471b610633ff2"}]}
+RAW_OUTPUTS_JSON_END
+[base] 7 answers
+  valid JSON ................ 0/7
+  valid answer structure .... 0/7
+  valid citation IDs ........ 0/0 (answers with at least one claim)
+  stopped at token limit .... 7/7
+  same status as reference .. 0/7 (a hint, not a judgement)
+  factual support, completeness, appropriate clarification/abstention: HUMAN REVIEW NEEDED
+[adapter] 7 answers
+  valid JSON ................ 0/7
+  valid answer structure .... 0/7
+  valid citation IDs ........ 0/0 (answers with at least one claim)
+  stopped at token limit .... 7/7
+  same status as reference .. 0/7 (a hint, not a judgement)
+  factual support, completeness, appropriate clarification/abstention: HUMAN REVIEW NEEDED
+7 examples only: not statistically meaningful. Do not change data, prompts or settings because of them.
+OK   final test refuses a second run: The final test was already started in this session.
+=== section 10 (merge)
+Merged model, validation:
+  M03: 12 tokens, 0.6 s, finish=length
+  M04: 12 tokens, 0.7 s, finish=length
+  P11: 12 tokens, 0.9 s, finish=length
+  P13: 12 tokens, 0.5 s, finish=length
+Merge: 4/4 answers identical to base + adapter
+  M03: max |logit difference| 1.61e-06, same top token True
+  M04: max |logit difference| 1.49e-06, same top token True
+  P11: max |logit difference| 1.49e-06, same top token True
+  P13: max |logit difference| 1.83e-06, same top token True
+    merge check: 4 / 4 identical, {'M03': '1.6e-06', 'M04': '1.5e-06', 'P11': '1.5e-06', 'P13': '1.8e-06'}
+=== section 11 (save with original tokenizer files)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.10s/it]Writing model shards: 100%|██████████| 1/1 [00:05<00:00,  5.10s/it]
+INFO:hf-to-gguf:Loading model: merged
+INFO:hf-to-gguf:Model architecture: Qwen3ForCausalLM
+INFO:hf-to-gguf:gguf: indexing model part 'model.safetensors'
+INFO:gguf.gguf_writer:gguf: This GGUF file is for Little Endian only
+INFO:hf-to-gguf:Exporting model...
+INFO:hf-to-gguf:token_embd.weight,        torch.float32 --> F16, shape = {256, 151936}
+INFO:hf-to-gguf:blk.0.attn_norm.weight,   torch.float32 --> F32, shape = {256}
+INFO:hf-to-gguf:blk.0.ffn_down.weight,    torch.float32 --> F16, shape = {512, 256}
+INFO:hf-to-gguf:blk.0.ffn_gate.weight,    torch.float32 --> F16, shape = {256, 512}
+INFO:hf-to-gguf:blk.0.ffn_up.weight,      torch.float32 --> F16, shape = {256, 512}
+INFO:hf-to-gguf:blk.0.ffn_norm.weight,    torch.float32 --> F32, shape = {256}
+INFO:hf-to-gguf:blk.0.attn_k_norm.weight, torch.float32 --> F32, shape = {64}
+INFO:hf-to-gguf:blk.0.attn_k.weight,      torch.float32 --> F16, shape = {256, 128}
+INFO:hf-to-gguf:blk.0.attn_output.weight, torch.float32 --> F16, shape = {256, 256}
+INFO:hf-to-gguf:blk.0.attn_q_norm.weight, torch.float32 --> F32, shape = {64}
+INFO:hf-to-gguf:blk.0.attn_q.weight,      torch.float32 --> F16, shape = {256, 256}
+INFO:hf-to-gguf:blk.0.attn_v.weight,      torch.float32 --> F16, shape = {256, 128}
+INFO:hf-to-gguf:blk.1.attn_norm.weight,   torch.float32 --> F32, shape = {256}
+INFO:hf-to-gguf:blk.1.ffn_down.weight,    torch.float32 --> F16, shape = {512, 256}
+INFO:hf-to-gguf:blk.1.ffn_gate.weight,    torch.float32 --> F16, shape = {256, 512}
+INFO:hf-to-gguf:blk.1.ffn_up.weight,      torch.float32 --> F16, shape = {256, 512}
+INFO:hf-to-gguf:blk.1.ffn_norm.weight,    torch.float32 --> F32, shape = {256}
+INFO:hf-to-gguf:blk.1.attn_k_norm.weight, torch.float32 --> F32, shape = {64}
+INFO:hf-to-gguf:blk.1.attn_k.weight,      torch.float32 --> F16, shape = {256, 128}
+INFO:hf-to-gguf:blk.1.attn_output.weight, torch.float32 --> F16, shape = {256, 256}
+INFO:hf-to-gguf:blk.1.attn_q_norm.weight, torch.float32 --> F32, shape = {64}
+INFO:hf-to-gguf:blk.1.attn_q.weight,      torch.float32 --> F16, shape = {256, 256}
+INFO:hf-to-gguf:blk.1.attn_v.weight,      torch.float32 --> F16, shape = {256, 128}
+INFO:hf-to-gguf:output_norm.weight,       torch.float32 --> F32, shape = {256}
+INFO:hf-to-gguf:Set meta model
+INFO:hf-to-gguf:Set model parameters
+INFO:hf-to-gguf:gguf: context length = 40960
+INFO:hf-to-gguf:gguf: embedding length = 256
+INFO:hf-to-gguf:gguf: feed forward length = 512
+INFO:hf-to-gguf:gguf: head count = 4
+INFO:hf-to-gguf:gguf: key-value head count = 2
+WARNING:hf-to-gguf:Unknown RoPE type: default
+INFO:hf-to-gguf:gguf: rope scaling type = NONE
+INFO:hf-to-gguf:gguf: rope theta = 10000.0
+INFO:hf-to-gguf:gguf: rms norm epsilon = 1e-06
+INFO:hf-to-gguf:gguf: file type = 1
+INFO:hf-to-gguf:Set model quantization version
+INFO:hf-to-gguf:Set model tokenizer
+INFO:gguf.vocab:Adding 151387 merge(s).
+INFO:gguf.vocab:Setting special token type eos to 151645
+INFO:gguf.vocab:Setting special token type pad to 151643
+INFO:gguf.vocab:Setting special token type bos to 151643
+INFO:gguf.vocab:Setting add_bos_token to False
+INFO:gguf.vocab:Setting add_eos_token to False
+INFO:gguf.vocab:Setting chat_template to {%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0].role == 'system' %}
+        {{- messages[0].content + '\n\n' }}
+    {%- endif %}
+    {{- "# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>" }}
+    {%- for tool in tools %}
+        {{- "\n" }}
+        {{- tool | tojson }}
+    {%- endfor %}
+    {{- "\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n" }}
+{%- else %}
+    {%- if messages[0].role == 'system' %}
+        {{- '<|im_start|>system\n' + messages[0].content + '<|im_end|>\n' }}
+    {%- endif %}
+{%- endif %}
+{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}
+{%- for message in messages[::-1] %}
+    {%- set index = (messages|length - 1) - loop.index0 %}
+    {%- if ns.multi_step_tool and message.role == "user" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}
+        {%- set ns.multi_step_tool = false %}
+        {%- set ns.last_query_index = index %}
+    {%- endif %}
+{%- endfor %}
+{%- for message in messages %}
+    {%- if message.content is string %}
+        {%- set content = message.content %}
+    {%- else %}
+        {%- set content = '' %}
+    {%- endif %}
+    {%- if (message.role == "user") or (message.role == "system" and not loop.first) %}
+        {{- '<|im_start|>' + message.role + '\n' + content + '<|im_end|>' + '\n' }}
+    {%- elif message.role == "assistant" %}
+        {%- set reasoning_content = '' %}
+        {%- if message.reasoning_content is string %}
+            {%- set reasoning_content = message.reasoning_content %}
+        {%- else %}
+            {%- if '</think>' in content %}
+                {%- set reasoning_content = content.split('</think>')[0].rstrip('\n').split('<think>')[-1].lstrip('\n') %}
+                {%- set content = content.split('</think>')[-1].lstrip('\n') %}
+            {%- endif %}
+        {%- endif %}
+        {%- if loop.index0 > ns.last_query_index %}
+            {%- if loop.last or (not loop.last and reasoning_content) %}
+                {{- '<|im_start|>' + message.role + '\n<think>\n' + reasoning_content.strip('\n') + '\n</think>\n\n' + content.lstrip('\n') }}
+            {%- else %}
+                {{- '<|im_start|>' + message.role + '\n' + content }}
+            {%- endif %}
+        {%- else %}
+            {{- '<|im_start|>' + message.role + '\n' + content }}
+        {%- endif %}
+        {%- if message.tool_calls %}
+            {%- for tool_call in message.tool_calls %}
+                {%- if (loop.first and content) or (not loop.first) %}
+                    {{- '\n' }}
+                {%- endif %}
+                {%- if tool_call.function %}
+                    {%- set tool_call = tool_call.function %}
+                {%- endif %}
+                {{- '<tool_call>\n{"name": "' }}
+                {{- tool_call.name }}
+                {{- '", "arguments": ' }}
+                {%- if tool_call.arguments is string %}
+                    {{- tool_call.arguments }}
+                {%- else %}
+                    {{- tool_call.arguments | tojson }}
+                {%- endif %}
+                {{- '}\n</tool_call>' }}
+            {%- endfor %}
+        {%- endif %}
+        {{- '<|im_end|>\n' }}
+    {%- elif message.role == "tool" %}
+        {%- if loop.first or (messages[loop.index0 - 1].role != "tool") %}
+            {{- '<|im_start|>user' }}
+        {%- endif %}
+        {{- '\n<tool_response>\n' }}
+        {{- content }}
+        {{- '\n</tool_response>' }}
+        {%- if loop.last or (messages[loop.index0 + 1].role != "tool") %}
+            {{- '<|im_end|>\n' }}
+        {%- endif %}
+    {%- endif %}
+{%- endfor %}
+{%- if add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+    {%- if enable_thinking is defined and enable_thinking is false %}
+        {{- '<think>\n\n</think>\n\n' }}
+    {%- endif %}
+{%- endif %}
+INFO:gguf.vocab:Setting normalizer_nfc to True
+INFO:gguf.vocab:Setting clean_spaces to False
+INFO:gguf.gguf_writer:Writing the following files:
+INFO:gguf.gguf_writer:C:\Users\hp\AppData\Local\Temp\claude\s\508417876208\scratchpad\dry83\temp\maintidoc-qwen3-pilot-F16.gguf: n_tensors = 24, total_size = 80.2M
+Writing:   0%|          | 0.00/80.2M [00:00<?, ?byte/s]Writing:  97%|█████████▋| 77.8M/80.2M [00:01<00:00, 41.5Mbyte/s]Writing: 100%|██████████| 80.2M/80.2M [00:02<00:00, 39.6Mbyte/s]
+INFO:hf-to-gguf:Model successfully exported to C:\Users\hp\AppData\Local\Temp\claude\s\508417876208\scratchpad\dry83\temp\maintidoc-qwen3-pilot-F16.gguf
+      0.0 MB  config.json
+      0.0 MB  generation_config.json
+      1.7 MB  merges.txt
+    160.3 MB  model.safetensors
+     11.4 MB  tokenizer.json
+      0.0 MB  tokenizer_config.json
+      2.8 MB  vocab.json
+=== section 12 (REAL converter to F16; quantization replaced by a copy)
+    [dry run] llama-quantize NOT run: F16 copied as the Q4 file
+PASS architecture is qwen3
+PASS 2 blocks (DRY RUN value)
+PASS file type F16 (DRY RUN: not quantized)
+PASS Qwen tokenizer (gpt2 BPE, qwen2 pre-tokenizer)
+PASS end-of-turn token <|im_end|> = 151645
+PASS vocabulary size 151936
+PASS chat template identical to the base revision
+PASS same tensors in F16 and Q4_K_M
+PASS F16 weights present (DRY RUN: not quantized)
+Tensor types: {'F16': 15, 'F32': 9}
+Q4_K_M: 0.09 GB, F16: 0.09 GB (F16 not exported)
+    (dry run: block count 2, file type F16 and F16 tensors expected instead of 28 / Q4_K_M / Q4_K)
+=== section 13 (llama-server simulated)
+  M03: 5 tokens, 0.0 s, finish=stop
+  M04: 5 tokens, 0.0 s, finish=stop
+  P11: 5 tokens, 0.0 s, finish=stop
+  P13: 5 tokens, 0.0 s, finish=stop
+[merged_float32] 4 answers
+  valid JSON ................ 0/4
+  valid answer structure .... 0/4
+  valid citation IDs ........ 0/0 (answers with at least one claim)
+  stopped at token limit .... 4/4
+  same status as reference .. 0/4 (a hint, not a judgement)
+  factual support, completeness, appropriate clarification/abstention: HUMAN REVIEW NEEDED
+[q4_k_m_llama_cpp] 4 answers
+  valid JSON ................ 4/4
+  valid answer structure .... 0/4
+  valid citation IDs ........ 0/0 (answers with at least one claim)
+  stopped at token limit .... 0/4
+  same status as reference .. 3/4 (a hint, not a judgement)
+  factual support, completeness, appropriate clarification/abstention: HUMAN REVIEW NEEDED
+Q4_K_M: 0/4 answers identical to the merged float32 model
+=== section 14
+cf415b26f469ce101b0527f4e9217366fa058903d8a0f19d997a0a20ea0c1b6f  maintidoc-qwen3-pilot-Q4_K_M.gguf
+8e465c2893e1bb38bb422e32ff57937bc7cbd0dc867fe7149517af6f3b233cf2  model_metadata.json
+
+     86.09 MB  maintidoc_eval\export\maintidoc-qwen3-pilot-Q4_K_M.gguf
+      0.00 MB  maintidoc_eval\export\model_metadata.json
+      0.00 MB  maintidoc_eval\export\SHA256SUMS
+      0.00 MB  maintidoc_eval\final_test\raw_outputs.json
+      0.04 MB  maintidoc_eval\final_test\test_comparison.csv
+      0.05 MB  maintidoc_eval\final_test\test_comparison.jsonl
+      0.02 MB  maintidoc_eval\final_test\test_comparison.md
+      0.00 MB  maintidoc_eval\final_test\test_review_template.md
+      0.00 MB  maintidoc_eval\pip_freeze.txt
+      0.00 MB  maintidoc_eval\validation_checks\merge_check.json
+      0.00 MB  maintidoc_eval\validation_checks\q4_check.json
+      0.02 MB  maintidoc_eval\validation_checks\q4_validation_comparison.csv
+      0.02 MB  maintidoc_eval\validation_checks\q4_validation_comparison.jsonl
+      0.01 MB  maintidoc_eval\validation_checks\q4_validation_comparison.md
+      0.01 MB  maintidoc_eval\validation_checks\reproduction.json
+      0.03 MB  maintidoc_eval_results.zip
+    GGUF checks: {'architecture is qwen3': True, '2 blocks (DRY RUN value)': True, 'file type F16 (DRY RUN: not quantized)': True, 'Qwen tokenizer (gpt2 BPE, qwen2 pre-tokenizer)': True, 'end-of-turn token <|im_end|> = 151645': True, 'vocabulary size 151936': True, 'chat template identical to the base revision': True, 'same tensors in F16 and Q4_K_M': True, 'F16 weights present (DRY RUN: not quantized)': True}
+DRY RUN OK (CPU, tiny random model; no Kaggle, GPU, real weights, quantization or llama-server)

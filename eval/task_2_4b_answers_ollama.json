@@ -1,0 +1,424 @@
+{
+  "b03": {
+    "question": "Le disque B03 a-t-il un antécédent ?",
+    "evidence_sent": [
+      "P04-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P09-TAB01-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00"
+    ],
+    "provider_requested": "ollama",
+    "provider": "ollama",
+    "model": "qwen3:1.7b",
+    "fallback": null,
+    "status": "answered",
+    "error_kind": null,
+    "answer": {
+      "status": "answered",
+      "claims": [
+        {
+          "text": "Le disque B03 a un antécédent.",
+          "sources": [
+            {
+              "chunk_id": "P07-TAB02-C00",
+              "element_id": "P07-TAB02",
+              "page": 7,
+              "type": "tableau",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 2,
+              "unit_id": "P07-TAB02-C00/R4",
+              "text": "Q04 | Le disque B03 a-t-il un antecedent ? | INC-117, FIG-03",
+              "header": "ID | Question | Source attendue"
+            }
+          ]
+        }
+      ],
+      "clarification_question": "Quel est le sens exact de l'antécédent dans le contexte de la maintenance informatique ?",
+      "missing_information": "Le sens exact de l'antécédent dans le contexte de la maintenance informatique n'est pas spécifié.",
+      "ocr_warnings": []
+    },
+    "errors": [],
+    "calls": [
+      {
+        "provider": "ollama",
+        "model": "qwen3:1.7b",
+        "attempt": "initial",
+        "seconds": 121.0,
+        "prompt_tokens": 2803,
+        "completion_tokens": 124,
+        "finish": "stop"
+      }
+    ],
+    "drafts": [
+      "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Le disque B03 a un antécédent.\",\n      \"sources\": [\n        \"P07-TAB02-C00/R4\"\n      ]\n    }\n  ],\n  \"clarification_question\": \"Quel est le sens exact de l'antécédent dans le contexte de la maintenance informatique ?\",\n  \"missing_information\": \"Le sens exact de l'antécédent dans le contexte de la maintenance informatique n'est pas spécifié.\"\n}"
+    ],
+    "budget": {
+      "prompt_tokens": 2799,
+      "limit": 3008,
+      "omitted": [
+        {
+          "chunk_id": "P02-TAB01-C00",
+          "units": [
+            "P02-TAB01-C00/R1",
+            "P02-TAB01-C00/R2",
+            "P02-TAB01-C00/R3",
+            "P02-TAB01-C00/R4",
+            "P02-TAB01-C00/R5",
+            "P02-TAB01-C00/R6"
+          ],
+          "reason": "budget (3243 > 3008)"
+        },
+        {
+          "chunk_id": "P05-TAB01-C00",
+          "units": [
+            "P05-TAB01-C00/R1",
+            "P05-TAB01-C00/R2",
+            "P05-TAB01-C00/R3",
+            "P05-TAB01-C00/R4",
+            "P05-TAB01-C00/R5"
+          ],
+          "reason": "budget (3026 > 3008)"
+        }
+      ],
+      "counter": "tokenizer Qwen3 local (exact)",
+      "num_ctx": 4096,
+      "num_predict": 1024
+    },
+    "units_sent": [
+      "P04-TEXT-C00/P1",
+      "P04-TEXT-C00/P2",
+      "P04-TEXT-C00/P3",
+      "P04-TEXT-C00/P4",
+      "P04-TEXT-C00/P5",
+      "P04-TEXT-C00/P6",
+      "P04-TEXT-C00/P7",
+      "P07-TAB02-C00/R1",
+      "P07-TAB02-C00/R2",
+      "P07-TAB02-C00/R3",
+      "P07-TAB02-C00/R4",
+      "P07-TAB02-C00/R5",
+      "P07-TAB02-C00/R6",
+      "P07-TAB02-C00/R7",
+      "P07-TAB02-C00/R8",
+      "P07-TAB02-C00/R9",
+      "P07-TAB02-C00/R10",
+      "P07-TAB02-C00/R11",
+      "P07-TAB02-C00/R12",
+      "P07-TEXT-C00/P1",
+      "P07-TEXT-C00/P2",
+      "P07-TEXT-C00/P3",
+      "P07-TEXT-C00/P4",
+      "P07-TEXT-C00/P5",
+      "P07-TEXT-C00/P6",
+      "P07-TEXT-C00/P7",
+      "P07-TEXT-C00/P8",
+      "P07-TEXT-C00/P9",
+      "P07-TEXT-C00/P10",
+      "P07-TEXT-C00/P11",
+      "P07-TEXT-C00/P12",
+      "P07-TEXT-C00/P13",
+      "P07-TEXT-C00/P14",
+      "P07-TEXT-C00/P15",
+      "P07-TEXT-C00/P16",
+      "P07-TEXT-C00/P17",
+      "P07-TAB01-C00/R1",
+      "P07-TAB01-C00/R2",
+      "P07-TAB01-C00/R3",
+      "P07-TAB01-C00/R4",
+      "P09-TAB01-C00/R1",
+      "P09-TAB01-C00/R2",
+      "P09-TAB01-C00/R3",
+      "P09-TAB01-C00/R4",
+      "P09-TAB01-C00/R5",
+      "P09-TAB01-C00/R6",
+      "P09-TAB01-C00/R7",
+      "P09-TAB01-C00/R8",
+      "P09-TAB01-C00/R9",
+      "P09-TAB01-C00/R10",
+      "P04-TAB01-C00/R1",
+      "P04-TAB01-C00/R2",
+      "P04-TAB01-C00/R3",
+      "P04-TAB01-C00/R4"
+    ],
+    "seconds": 134.4,
+    "rendered": "- Le disque B03 a un antécédent. [P07-TAB02-C00/R4]"
+  },
+  "ambigue": {
+    "question": "Que dois-je faire pour cette alerte ?",
+    "evidence_sent": [
+      "P06-TEXT-C00",
+      "P07-TAB03-C00",
+      "P04-TAB01-C00",
+      "P09-TAB01-C00",
+      "P05-TAB01-C00",
+      "P09-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TEXT-C00"
+    ],
+    "provider_requested": "ollama",
+    "provider": "ollama",
+    "model": "qwen3:1.7b",
+    "fallback": null,
+    "status": "needs_clarification",
+    "error_kind": null,
+    "answer": {
+      "status": "needs_clarification",
+      "claims": [
+        {
+          "text": "Je dois vérifier le perimetre affecte (hotes, volumes, groupe) pour identifier les éléments affectés par l'alerte.",
+          "sources": [
+            {
+              "chunk_id": "P06-TEXT-C00",
+              "element_id": "P06-TEXT",
+              "page": 6,
+              "type": "texte",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 1,
+              "unit_id": "P06-TEXT-C00/P2",
+              "text": "brouillon de ticket. 7. Attendre l’approbation explicite pour la creation effective du ticket.\n\n Arret et escalade\n\n En cas de perte d’acces aux volumes, risque sur l’integrite des donnees, alertes contradictoires ou\n\n information insuffisante, arreter le diagnostic automatise et escalader vers un technicien habilite. Ne pas\n\n executer de commande destructive, de failover ou de reconfiguration depuis l’assistant.",
+              "header": null
+            }
+          ]
+        },
+        {
+          "text": "Je dois consulter les evenements et interventions anterieures pour obtenir des informations contextuelles.",
+          "sources": [
+            {
+              "chunk_id": "P06-TEXT-C00",
+              "element_id": "P06-TEXT",
+              "page": 6,
+              "type": "texte",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 1,
+              "unit_id": "P06-TEXT-C00/P2",
+              "text": "brouillon de ticket. 7. Attendre l’approbation explicite pour la creation effective du ticket.\n\n Arret et escalade\n\n En cas de perte d’acces aux volumes, risque sur l’integrite des donnees, alertes contradictoires ou\n\n information insuffisante, arreter le diagnostic automatise et escalader vers un technicien habilite. Ne pas\n\n executer de commande destructive, de failover ou de reconfiguration depuis l’assistant.",
+              "header": null
+            }
+          ]
+        },
+        {
+          "text": "Je dois préparer un ticket de type 'brouillon' avant d'effectuer une action externe.",
+          "sources": [
+            {
+              "chunk_id": "P06-TEXT-C00",
+              "element_id": "P06-TEXT",
+              "page": 6,
+              "type": "texte",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 1,
+              "unit_id": "P06-TEXT-C00/P4",
+              "text": "Preparer un ticket                                          Oui, sous forme de brouillon\n\n\n   Creer un ticket                                      Seulement apres approbation humaine",
+              "header": null
+            }
+          ]
+        },
+        {
+          "text": "Je dois attendre l'approbation explicite pour la création effective du ticket.",
+          "sources": [
+            {
+              "chunk_id": "P06-TEXT-C00",
+              "element_id": "P06-TEXT",
+              "page": 6,
+              "type": "texte",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 1,
+              "unit_id": "P06-TEXT-C00/P4",
+              "text": "Preparer un ticket                                          Oui, sous forme de brouillon\n\n\n   Creer un ticket                                      Seulement apres approbation humaine",
+              "header": null
+            }
+          ]
+        },
+        {
+          "text": "Je dois vérifier le statut du volume concerné pour déterminer si une action est nécessaire.",
+          "sources": [
+            {
+              "chunk_id": "P05-TAB01-C00",
+              "element_id": "P05-TAB01",
+              "page": 5,
+              "type": "tableau",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 5,
+              "unit_id": "P05-TAB01-C00/R3",
+              "text": "AL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN",
+              "header": "Code | Etat | Signification pour le simulateur | Reponse documentaire"
+            }
+          ]
+        },
+        {
+          "text": "Je dois consulter le tableau 'ALARM-TAB-01' pour obtenir les codes d'alerte et les informations associées.",
+          "sources": [
+            {
+              "chunk_id": "P09-TAB01-C00",
+              "element_id": "P09-TAB01",
+              "page": 9,
+              "type": "tableau",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 4,
+              "unit_id": "P09-TAB01-C00/R6",
+              "text": "ALARM-TAB-01 | Tableau | Codes d alarmes",
+              "header": "Reference | Type | Contenu"
+            }
+          ]
+        },
+        {
+          "text": "Je dois vérifier si le disque concerné est en pre-alerte ou dégradé pour déterminer l'urgence de l'alerte.",
+          "sources": [
+            {
+              "chunk_id": "P05-TAB01-C00",
+              "element_id": "P05-TAB01",
+              "page": 5,
+              "type": "tableau",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 5,
+              "unit_id": "P05-TAB01-C00/R2",
+              "text": "AL-02 | Orange | Disque en pre-alerte | Consulter FIG-03 et DISC-02",
+              "header": "Code | Etat | Signification pour le simulateur | Reponse documentaire"
+            }
+          ]
+        },
+        {
+          "text": "Je dois escalader l'alerte vers un technicien habilité en cas de perte d'accès aux volumes ou de données insuffisantes.",
+          "sources": [
+            {
+              "chunk_id": "P06-TEXT-C00",
+              "element_id": "P06-TEXT",
+              "page": 6,
+              "type": "texte",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "text_rank": 1,
+              "unit_id": "P06-TEXT-C00/P3",
+              "text": "Operation                                                  Autorisation dans MaintiDoc\n\n\n   Lire documentation et journaux autorises                   Oui, avec controle d’acces",
+              "header": null
+            }
+          ]
+        }
+      ],
+      "clarification_question": "Quel est le contexte de l'alerte et les éléments spécifiques concernés ? Quels sont les critères de priorité pour l'escalade de l'alerte ?",
+      "missing_information": "Le contexte de l'alerte et les éléments spécifiques concernés ne sont pas spécifiés.",
+      "ocr_warnings": []
+    },
+    "errors": [],
+    "calls": [
+      {
+        "provider": "ollama",
+        "model": "qwen3:1.7b",
+        "attempt": "initial",
+        "seconds": 188.1,
+        "prompt_tokens": 2778,
+        "completion_tokens": 512,
+        "finish": "stop"
+      }
+    ],
+    "drafts": [
+      "{\n  \"status\": \"needs_clarification\",\n  \"claims\": [\n    {\n      \"text\": \"Je dois vérifier le perimetre affecte (hotes, volumes, groupe) pour identifier les éléments affectés par l'alerte.\",\n      \"sources\": [\"P06-TEXT-C00/P2\"]\n    },\n    {\n      \"text\": \"Je dois consulter les evenements et interventions anterieures pour obtenir des informations contextuelles.\",\n      \"sources\": [\"P06-TEXT-C00/P2\"]\n    },\n    {\n      \"text\": \"Je dois préparer un ticket de type 'brouillon' avant d'effectuer une action externe.\",\n      \"sources\": [\"P06-TEXT-C00/P4\"]\n    },\n    {\n      \"text\": \"Je dois attendre l'approbation explicite pour la création effective du ticket.\",\n      \"sources\": [\"P06-TEXT-C00/P4\"]\n    },\n    {\n      \"text\": \"Je dois vérifier le statut du volume concerné pour déterminer si une action est nécessaire.\",\n      \"sources\": [\"P05-TAB01-C00/R3\"]\n    },\n    {\n      \"text\": \"Je dois consulter le tableau 'ALARM-TAB-01' pour obtenir les codes d'alerte et les informations associées.\",\n      \"sources\": [\"P09-TAB01-C00/R6\"]\n    },\n    {\n      \"text\": \"Je dois vérifier si le disque concerné est en pre-alerte ou dégradé pour déterminer l'urgence de l'alerte.\",\n      \"sources\": [\"P05-TAB01-C00/R2\"]\n    },\n    {\n      \"text\": \"Je dois escalader l'alerte vers un technicien habilité en cas de perte d'accès aux volumes ou de données insuffisantes.\",\n      \"sources\": [\"P06-TEXT-C00/P3\"]\n    }\n  ],\n  \"clarification_question\": \"Quel est le contexte de l'alerte et les éléments spécifiques concernés ? Quels sont les critères de priorité pour l'escalade de l'alerte ?\",\n  \"missing_information\": \"Le contexte de l'alerte et les éléments spécifiques concernés ne sont pas spécifiés.\"\n}"
+    ],
+    "budget": {
+      "prompt_tokens": 2774,
+      "limit": 3008,
+      "omitted": [
+        {
+          "chunk_id": "P07-TEXT-C00",
+          "units": [
+            "P07-TEXT-C00/P1",
+            "P07-TEXT-C00/P2",
+            "P07-TEXT-C00/P3",
+            "P07-TEXT-C00/P4",
+            "P07-TEXT-C00/P5",
+            "P07-TEXT-C00/P6",
+            "P07-TEXT-C00/P7",
+            "P07-TEXT-C00/P8",
+            "P07-TEXT-C00/P9",
+            "P07-TEXT-C00/P10",
+            "P07-TEXT-C00/P11",
+            "P07-TEXT-C00/P12",
+            "P07-TEXT-C00/P13",
+            "P07-TEXT-C00/P14",
+            "P07-TEXT-C00/P15",
+            "P07-TEXT-C00/P16",
+            "P07-TEXT-C00/P17"
+          ],
+          "reason": "budget (3477 > 3008)"
+        }
+      ],
+      "counter": "tokenizer Qwen3 local (exact)",
+      "num_ctx": 4096,
+      "num_predict": 1024
+    },
+    "units_sent": [
+      "P06-TEXT-C00/P1",
+      "P06-TEXT-C00/P2",
+      "P06-TEXT-C00/P3",
+      "P06-TEXT-C00/P4",
+      "P06-TEXT-C00/P5",
+      "P06-TEXT-C00/P6",
+      "P07-TAB03-C00/R1",
+      "P07-TAB03-C00/R2",
+      "P07-TAB03-C00/R3",
+      "P07-TAB03-C00/R4",
+      "P07-TAB03-C00/R5",
+      "P04-TAB01-C00/R1",
+      "P04-TAB01-C00/R2",
+      "P04-TAB01-C00/R3",
+      "P04-TAB01-C00/R4",
+      "P09-TAB01-C00/R1",
+      "P09-TAB01-C00/R2",
+      "P09-TAB01-C00/R3",
+      "P09-TAB01-C00/R4",
+      "P09-TAB01-C00/R5",
+      "P09-TAB01-C00/R6",
+      "P09-TAB01-C00/R7",
+      "P09-TAB01-C00/R8",
+      "P09-TAB01-C00/R9",
+      "P09-TAB01-C00/R10",
+      "P05-TAB01-C00/R1",
+      "P05-TAB01-C00/R2",
+      "P05-TAB01-C00/R3",
+      "P05-TAB01-C00/R4",
+      "P05-TAB01-C00/R5",
+      "P09-TEXT-C00/P1",
+      "P09-TEXT-C00/P2",
+      "P09-TEXT-C00/P3",
+      "P09-TEXT-C00/P4",
+      "P09-TEXT-C00/P5",
+      "P09-TEXT-C00/P6",
+      "P09-TEXT-C00/P7",
+      "P09-TEXT-C00/P8",
+      "P07-TAB02-C00/R1",
+      "P07-TAB02-C00/R2",
+      "P07-TAB02-C00/R3",
+      "P07-TAB02-C00/R4",
+      "P07-TAB02-C00/R5",
+      "P07-TAB02-C00/R6",
+      "P07-TAB02-C00/R7",
+      "P07-TAB02-C00/R8",
+      "P07-TAB02-C00/R9",
+      "P07-TAB02-C00/R10",
+      "P07-TAB02-C00/R11",
+      "P07-TAB02-C00/R12"
+    ],
+    "seconds": 202.2,
+    "rendered": "Clarification nécessaire : Quel est le contexte de l'alerte et les éléments spécifiques concernés ? Quels sont les critères de priorité pour l'escalade de l'alerte ?\n- Je dois vérifier le perimetre affecte (hotes, volumes, groupe) pour identifier les éléments affectés par l'alerte. [P06-TEXT-C00/P2]\n- Je dois consulter les evenements et interventions anterieures pour obtenir des informations contextuelles. [P06-TEXT-C00/P2]\n- Je dois préparer un ticket de type 'brouillon' avant d'effectuer une action externe. [P06-TEXT-C00/P4]\n- Je dois attendre l'approbation explicite pour la création effective du ticket. [P06-TEXT-C00/P4]\n- Je dois vérifier le statut du volume concerné pour déterminer si une action est nécessaire. [P05-TAB01-C00/R3]\n- Je dois consulter le tableau 'ALARM-TAB-01' pour obtenir les codes d'alerte et les informations associées. [P09-TAB01-C00/R6]\n- Je dois vérifier si le disque concerné est en pre-alerte ou dégradé pour déterminer l'urgence de l'alerte. [P05-TAB01-C00/R2]\n- Je dois escalader l'alerte vers un technicien habilité en cas de perte d'accès aux volumes ou de données insuffisantes. [P06-TEXT-C00/P3]"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "b03": {
+    "question": "Le disque B03 a-t-il un antécédent ?",
+    "evidence_sent": [
+      "P04-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P09-TAB01-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00"
+    ],
+    "status": "needs_clarification",
+    "answer": {
+      "status": "needs_clarification",
+      "claims": [],
+      "clarification_question": "Quelle est la signification de l'antécédent du disque B03 ?",
+      "missing_information": "non trouvé dans les preuves fournies",
+      "ocr_warnings": []
+    },
+    "errors": [],
+    "calls": [
+      {
+        "attempt": "initial",
+        "seconds": 99.8,
+        "prompt_eval_count": 2540,
+        "eval_count": 126,
+        "done_reason": "stop",
+        "expected_prompt_tokens": 2536
+      },
+      {
+        "attempt": "réparation",
+        "seconds": 91.0,
+        "prompt_eval_count": 2808,
+        "eval_count": 62,
+        "done_reason": "stop",
+        "expected_prompt_tokens": 2804
+      }
+    ],
+    "drafts": [
+      "{\n  \"status\": \"answered\",\n  \"claims\": [\n    {\n      \"text\": \"Le disque B03 a un antécédent.\",\n      \"citations\": [\n        {\n          \"id\": \"P07-TAB02-C00\",\n          \"quote\": \"Q04 : Le disque B03 a-t-il un antecedent ? | INC-117, FIG-03\"\n        }\n      ]\n    }\n  ],\n  \"clarification_question\": \"\",\n  \"missing_information\": \"non trouvé dans les preuves fournies\"\n}",
+      "{\n  \"status\": \"needs_clarification\",\n  \"claims\": [],\n  \"clarification_question\": \"Quelle est la signification de l'antécédent du disque B03 ?\",\n  \"missing_information\": \"non trouvé dans les preuves fournies\"\n}"
+    ],
+    "budget": {
+      "prompt_tokens": 2536,
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "margin": 64,
+      "limit": 3008,
+      "omitted": []
+    },
+    "evidence_used": [
+      "P04-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P09-TAB01-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00"
+    ],
+    "seconds": 202.9,
+    "rendered": "Clarification nécessaire : Quelle est la signification de l'antécédent du disque B03 ?"
+  },
+  "orange": {
+    "question": "Que signifie le voyant orange sur le SAN-LAB 2000 ?",
+    "evidence_sent": [
+      "P05-TEXT-C00",
+      "P02-TEXT-C00",
+      "P02-TAB01-C00",
+      "P07-TAB02-C00",
+      "P05-TAB01-C00",
+      "P04-TEXT-C00",
+      "P07-TAB03-C00",
+      "P01-TEXT-C00"
+    ],
+    "status": "validation_failed",
+    "answer": null,
+    "errors": [
+      "citation : passage introuvable dans P05-TEXT-C00 (affirmation 1) : 'Le voyant orange est allume : quelle est la cause ? Une photographie du voyant n'"
+    ],
+    "calls": [
+      {
+        "attempt": "initial",
+        "seconds": 98.4,
+        "prompt_eval_count": 2441,
+        "eval_count": 213,
+        "done_reason": "stop",
+        "expected_prompt_tokens": 2437
+      },
+      {
+        "attempt": "réparation",
+        "seconds": 109.3,
+        "prompt_eval_count": 2783,
+        "eval_count": 210,
+        "done_reason": "stop",
+        "expected_prompt_tokens": 2779
+      }
+    ],
+    "drafts": [
+      "{\n  \"status\": \"needs_clarification\",\n  \"claims\": [\n    {\n      \"text\": \"Le voyant orange sur le SAN-LAB 2000 signifie une alerte ou un état non normal.\",\n      \"citations\": [\n        {\n          \"id\": \"P05-TEXT-C00\",\n          \"quote\": \"Le voyant orange est allume : quelle est la cause ? Une photographie du voyant ne suffit PAS a identifier la cause. MaintiDoc doit demander le code d’alarme, le modele et le contexte du panneau, puis confronter ces elements aux documents autorises.\"\n        }\n      ]\n    }\n  ],\n  \"clarification_question\": \"Quel est le sens précis du voyant orange sur le SAN-LAB 2000 ?\",\n  \"missing_information\": \"Le contexte du panneau, le code d’alarme et le modèle du voyant ne sont pas spécifiés.\"\n}",
+      "{\n  \"status\": \"needs_clarification\",\n  \"claims\": [\n    {\n      \"text\": \"Le voyant orange sur le SAN-LAB 2000 signifie une alerte ou un état non normal.\",\n      \"citations\": [\n        {\n          \"id\": \"P05-TEXT-C00\",\n          \"quote\": \"Le voyant orange est allume : quelle est la cause ? Une photographie du voyant ne suffit PAS a identifier la cause. MaintiDoc doit demander le code d’alarme, le modele et le contexte du panneau, puis confronter ces elements aux documents autorises.\"\n        }\n      ]\n    }\n  ],\n  \"clarification_question\": \"Quel est le sens précis du voyant orange sur le SAN-LAB 2000 ?\",\n  \"missing_information\": \"Le contexte du panneau, le code d’alarme et le modèle du voyant ne sont pas spécifiés.\"\n}"
+    ],
+    "budget": {
+      "prompt_tokens": 2437,
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "margin": 64,
+      "limit": 3008,
+      "omitted": []
+    },
+    "evidence_used": [
+      "P05-TEXT-C00",
+      "P02-TEXT-C00",
+      "P02-TAB01-C00",
+      "P07-TAB02-C00",
+      "P05-TAB01-C00",
+      "P04-TEXT-C00",
+      "P07-TAB03-C00",
+      "P01-TEXT-C00"
+    ],
+    "seconds": 221.5,
+    "rendered": null
+  },
+  "fabrics": {
+    "question": "Comment les serveurs sont-ils raccordés aux deux fabrics ?",
+    "evidence_sent": [
+      "P03-TEXT-C00",
+      "P07-TAB02-C00",
+      "P02-TEXT-C00",
+      "P02-TAB01-C00",
+      "P07-TEXT-C00",
+      "P03-TAB01-C00",
+      "P07-TAB03-C00",
+      "P04-TEXT-C00"
+    ],
+    "status": "validation_failed",
+    "answer": null,
+    "errors": [
+      "structure : affirmation 1 formulée comme une question, pas comme un fait",
+      "réparation impossible : budget de contexte dépassé"
+    ],
+    "calls": [
+      {
+        "attempt": "initial",
+        "seconds": 102.8,
+        "prompt_eval_count": 2764,
+        "eval_count": 177,
+        "done_reason": "stop",
+        "expected_prompt_tokens": 2760
+      }
+    ],
+    "drafts": [
+      "{\n  \"status\": \"needs_clarification\",\n  \"claims\": [\n    {\n      \"text\": \"Comment les serveurs sont-ils raccordés aux deux fabrics ?\",\n      \"citations\": [\n        {\n          \"id\": \"P03-TEXT-C00\",\n          \"quote\": \"2. Reseau Fibre Channel et multipathing\\nFIG-02 : deux chemins independants entre les HBA des hotes, les fabrics et les ports de controleur.\"\n        }\n      ]\n    }\n  ],\n  \"clarification_question\": \"Quels sont les éléments spécifiques concernant le raccordement des serveurs aux deux fabrics ?\",\n  \"missing_information\": \"Il n'y a pas de preuve explicite sur le raccordement des serveurs aux deux fabrics.\"\n}"
+    ],
+    "budget": {
+      "prompt_tokens": 2760,
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "margin": 64,
+      "limit": 3008,
+      "omitted": []
+    },
+    "evidence_used": [
+      "P03-TEXT-C00",
+      "P07-TAB02-C00",
+      "P02-TEXT-C00",
+      "P02-TAB01-C00",
+      "P07-TEXT-C00",
+      "P03-TAB01-C00",
+      "P07-TAB03-C00",
+      "P04-TEXT-C00"
+    ],
+    "seconds": 102.8,
+    "rendered": null
+  }
+}

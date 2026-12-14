@@ -1,0 +1,39 @@
+# Contexte de build MaintiDoc (tâche 7.1) : liste BLANCHE — tout est exclu sauf le code nécessaire.
+# Jamais dans l'image : secrets (.env), .venv, données (data/, documents, comptes, politiques, maintenance),
+# caches de modèles, tessdata, sauvegardes, journaux, évaluations, rapports, PDF, tests.
+*
+!api.py
+!app.py
+!auth.py
+!deterministic.py
+!doc_access.py
+!extraction.py
+!generation.py
+!ingest.py
+!maintenance_db.py
+!maintidoc_tools.py
+!mcp_client.py
+!mcp_server.py
+!ops_metrics.py
+!planner.py
+!qdrant_store.py
+!reranker.py
+!retrieval.py
+!screening.py
+!versions.py
+!voice.py
+!voice_ui.py
+!workflow.py
+!docker/requirements-backend.txt
+!docker/requirements-frontend.txt
+!docker/constraints-linux.txt
+!docker/entrypoint.sh
+!docker/prepare_models.py
+!docker/import_working_data.py
+!docker/backup.py
+!docker/restore.py
+!docker/healthcheck.py
+!docker/mlflow/requirements.txt
+!docker/mlflow/constraints.txt
+!docker/mlflow/import_evaluations.py
+!docker/mlflow/backup_tracking.py

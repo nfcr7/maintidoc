@@ -1,0 +1,209 @@
+{
+ "init": [
+  {
+   "check": "Bases de test initialisées explicitement (maintenance DÉMO, politiques)",
+   "ok": true,
+   "detail": "['ticket_proposals : 0 enregistrement(s), dont 0 DEMONSTRATION DATA']"
+  },
+  {
+   "check": "Comptes de test (admin, technicien, lecteur) dans le projet isolé",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "PDF jetable ingéré (encodeur SIMULÉ) et ouvert au lecteur/technicien",
+   "ok": true,
+   "detail": "{'status': 200, 'text_points': 12}"
+  }
+ ],
+ "runtime": [
+  {
+   "check": "Supervision admin seulement : anonyme 401, lecteur 403, technicien 403, admin 200",
+   "ok": true,
+   "detail": "{'anonyme': 401, 'lecteur': 403, 'technicien': 403, 'admin': 200}"
+  },
+  {
+   "check": "Chaque requête (normale, refusée, échouée, dégradée, rejetée) : identifiant serveur renvoyé (X-Request-ID) et enregistrement exact (issue, statut/raison typée, appels fournisseur)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "check": "Réponse dégradée : drapeau, type rate_limit, limite de débit comptée, appel en erreur compté",
+   "ok": true,
+   "detail": "{'provider_calls': 3, 'provider_call_errors': 1}"
+  },
+  {
+   "check": "Échec fournisseur : statut provider_error, raison typée « unavailable »",
+   "ok": true,
+   "detail": "unavailable"
+  },
+  {
+   "check": "Jetons : rapportés → 1234/56 ; NON rapportés → null (jamais 0)",
+   "ok": true,
+   "detail": "{'norm': 1234, 'maint': None}"
+  },
+  {
+   "check": "Agrégats : +9 requêtes ; issues ok 3 / refused 4 / failed 1 / rejected 1 ; 1 échec fournisseur ; 1 limite de débit ; 1 dégradée",
+   "ok": true,
+   "detail": "{'outcome': {'ok': 3, 'refused': 4, 'failed': 1, 'rejected': 1}, 'by_outcome': {'ok': 3, 'refused': 4, 'failed': 1, 'rejected': 1}, 'provider_errors': {'requests_failed_by_provider': 1, 'requests_with_provider_call_errors': 2, 'provider_call_errors_total': 2, 'requests_rate_limited': 1, 'requests_with_unknown_call_errors': 0}, 'degraded': {'requests': 1, 'by_error_kind': {'rate_limit': 1}}}"
+  },
+  {
+   "check": "Agrégat jetons : n = requêtes avec usage rapporté, manquantes comptées à part, total sans 0 ajouté",
+   "ok": true,
+   "detail": "{'n': 1, 'n_missing': 8, 'median': 1234, 'p90': 1234, 'max': 1234, 'total': 1234}"
+  },
+  {
+   "check": "Latence : mesurée seulement pour les requêtes ayant exécuté le graphe, les autres « sans mesure »",
+   "ok": true,
+   "detail": "{'n': 5, 'n_missing': 4, 'median': 0.06, 'p90': 0.23, 'max': 0.23, 'total': 0.42}"
+  },
+  {
+   "check": "Canaris (question, jeton porteur, mot de passe) absents du journal opérationnel et des journaux du conteneur",
+   "ok": true,
+   "detail": "{'ops_log': False, 'container_logs': False}"
+  },
+  {
+   "check": "Journal opérationnel : aucun champ de contenu (question, réponse, document, utilisateur)",
+   "ok": true,
+   "detail": "['completion_tokens', 'degraded', 'degraded_error_kind', 'deterministic', 'document_scoped', 'endpoint', 'failure', 'generation_s', 'handler_s', 'http_status', 'maintenance_s', 'mcp_calls', 'model', 'outcome', 'planning_s', 'prompt_tokens', 'provider', 'provider_call_errors', 'provider_calls', 'rate_limited', 'request_id', 'retrieval_s', 'role', 'route', 'schema', 'status', 'tokens_scope', 'total_"
+  },
+  {
+   "check": "Journal d’audit de sécurité séparé (stderr maintidoc.api) ; aucun enregistrement JSON opérationnel dedans",
+   "ok": true,
+   "detail": "11"
+  },
+  {
+   "check": "Rotation : requests.jsonl + .1 + .2 au plus (4 Ko chacun), pas de .3",
+   "ok": true,
+   "detail": "{'requests.jsonl': 615, 'requests.jsonl.1': 3690, 'requests.jsonl.2': 3690}"
+  },
+  {
+   "check": "Sauvegarde backend : journal opérationnel inclus (ops_logs.tar.gz) avec les données",
+   "ok": true,
+   "detail": "['db/auth/auth.db', 'db/auth/document_policies.db', 'db/maintenance/maintenance.db', 'documents.tar.gz', 'ops_logs.tar.gz', 'qdrant/maintidoc_images.snapshot']"
+  }
+ ],
+ "logfail": [
+  {
+   "check": "Écriture du journal impossible (dossier en lecture seule, rotation) : toutes les questions répondent 200",
+   "ok": true,
+   "detail": "[200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200, 200]"
+  },
+  {
+   "check": "Avertissement opérationnel : /status ops_logging=degraded, erreurs comptées dans la supervision",
+   "ok": true,
+   "detail": "{'status': 'degraded', 'errors': 12, 'warn': ['Journal opérationnel : 12 échec(s) d’écriture (dernier : PermissionError) ; métriques incomplètes sur disque.']}"
+  },
+  {
+   "check": "Une seule ligne d’avertissement dans les journaux du conteneur (type d’erreur seulement)",
+   "ok": true,
+   "detail": "1"
+  }
+ ],
+ "restart": [
+  {
+   "check": "Recréation du conteneur backend : fenêtre rechargée depuis le volume du journal (records_reloaded_at_start > 0, persisted, survives_restart)",
+   "ok": true,
+   "detail": "{'avant': 30, 'rechargées': 18}"
+  },
+  {
+   "check": "Après redémarrage, l’état du journal repart à « ok » (droits rétablis)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "mlflow": [
+  {
+   "check": "MLflow démarre (profil tracking, 127.0.0.1:25000 en test)",
+   "ok": true,
+   "detail": "82.6 s"
+  },
+  {
+   "check": "Interface MLflow servie (HTML)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "Import : 5 exécutions notées + canari importées, sondes sans résultats ignorées",
+   "ok": true,
+   "detail": "{'runs': 6, 'rc': 0}"
+  },
+  {
+   "check": "Import relancé : aucun doublon (« déjà importé » × 6, même nombre d’exécutions)",
+   "ok": true,
+   "detail": "{'runs': 6}"
+  },
+  {
+   "check": "Portée : baseline-v1 et after-6-2 en « full benchmark » ; les autres dans l’expérience « targeted subsets (NOT comparable) », nom [TARGETED n/16]",
+   "ok": true,
+   "detail": "{'zz-canary-run': ('maintidoc-eval · targeted subsets (NOT comparable to full)', 'targeted_subset', 'zz-canary-run [TARGETED 6/16]'), 'baseline-v1': ('maintidoc-eval · full benchmark (16 cases)', 'full_benchmark', 'baseline-v1 [FULL 16/16]'), 'after-6-4-targeted': ('maintidoc-eval · targeted subsets (NOT comparable to full)', 'targeted_subset', 'after-6-4-targeted [TARGETED 6/16]'), 'after-6-4-ops"
+  },
+  {
+   "check": "after-6-4-targeted : 6 cas tentés, 4 exécutés, erreurs d’exécution 2 et relances 2 visibles, 14 appels fournisseur sur toutes les tentatives, dénominateurs présents",
+   "ok": true,
+   "detail": "{'cases_attempted': 6.0, 'cases_executed': 4.0, 'grade_execution_error': 2.0, 'provider_calls_all_attempts': 14.0}"
+  },
+  {
+   "check": "baseline-v1 : valeurs non mesurées absentes (degraded_cases), listées dans metrics.unavailable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Artefacts consultables (manifeste, cas, tentatives, import_info) via le serveur MLflow",
+   "ok": true,
+   "detail": "['evaluation/attempts.json', 'evaluation/cases.csv', 'evaluation/cases.json', 'evaluation/evaluation_manifest.json', 'evaluation/import_info.json']"
+  },
+  {
+   "check": "Canaris (requête de recherche, relecture libre, clé, environnement, question, détail d’erreur, extraits) absents des paramètres, étiquettes et artefacts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Source modifiée : nouvelle exécution « rev 2 », l’ancienne conservée et marquée superseded",
+   "ok": true,
+   "detail": "{'revisions': [('1', 'fbe1dc59b280'), ('2', '')], 'out': ' experiment at: http://mlflow:5000/#/experiments/2\\nzz-canary-run [TARGETED 6/16] rev 2 : importé (empreinte fbe1dc59b280, révision 2, MLflow 194f00a7)'}"
+  },
+  {
+   "check": "MLflow arrêté : le backend répond normalement (aucune variable ni dépendance MLflow)",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "check": "Recréation forcée du conteneur MLflow : exécutions et artefacts conservés (volume)",
+   "ok": true,
+   "detail": "7"
+  },
+  {
+   "check": "Sauvegarde du suivi (SQLite cohérente + artefacts + manifeste) et vérification des empreintes",
+   "ok": true,
+   "detail": "{'backup': '/backups/tracking-20261209T140351Z', 'runs': 7, 'files': ['artifacts.tar.gz', 'mlflow.db']}"
+  },
+  {
+   "check": "Canari absent des fichiers réellement stockés (mlflow.db + /mlflow/artifacts, sur le volume)",
+   "ok": true,
+   "detail": "fichiers contenant le canari : 0"
+  },
+  {
+   "check": "Restauration effective dans un volume jetable + serveur MLflow temporaire : mêmes exécutions, artefact identique octet pour octet",
+   "ok": true,
+   "detail": "{'restore_rc': 0, 'runs': 7, 'artifact_identical': True, 'out': 'État courant déplacé dans /mlflow/.pre-restore-20261209T140402Z\\nRestauration terminée (7 exécution(s)).'}"
+  },
+  {
+   "check": "Contrôle positif du balayage disque : grep présent, identifiant d’exécution trouvé dans 4 fichiers, canari dans 0",
+   "ok": true,
+   "detail": "/usr/bin/grep pos=4 canary=0, volume 1.7M"
+  }
+ ],
+ "ui": [
+  {
+   "check": "Panneau de supervision visible pour t72-admin dans le navigateur (frontend de test 28501) : fenêtre et intervalle explicites, persistance expliquée, tuiles, tables, latences, appels, jetons « non mesuré » (pas 0), définitions",
+   "ok": true,
+   "detail": "après 2 requêtes simulées supplémentaires (PLAN-UNAVAILABLE, DEGRADE) : 23 req., échecs fournisseur 1, 429 1, dégradées 1, appels en erreur 2 ; capture docker/test/t72_monitoring_panel.png"
+  },
+  {
+   "check": "Note : la fenêtre de test (rotation 4 Ko × 3 fichiers) ne contenait plus les requêtes dégradée/échec de l’étape runtime (évincées par la rotation de test, comme prévu) ; elles ont été renvoyées (simulées) pour l’inspection visuelle",
+   "ok": true,
+   "detail": "informatif"
+  }
+ ]
+}

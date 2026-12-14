@@ -1,0 +1,37 @@
+# --- Secrets & environnement local ---
+.env
+.venv/
+__pycache__/
+*.pyc
+.vscode/
+.playwright-mcp/
+~$*
+
+# --- Données locales (comptes, tickets, documents indexés) : jamais versionnées ---
+data/
+docker-backups/
+docker-backups-test/
+.no-host-hf-cache/
+backup/
+
+# --- Documents protégés / personnels ---
+finetuning/manuals_raw/
+finetuning/extracted/
+finetuning/extracted_v2/
+finetuning/audit/renders/
+finetuning/pilot/build/
+finetuning/pilot/build_v2/
+finetuning/pilot/build_v3/
+finetuning/kaggle/dist/
+finetuning/runs/pilot_01/full/
+Projet IA G*.pdf
+soutenance_maintidoc.md
+MaintiDoc_revision_soutenance.docx
+routage/
+
+# --- Rapports de tâches internes ---
+task_*_report.md
+finetuning/pilot/review_examples*.md
+finetuning/runs/pilot_01/comparison/
+finetuning/runs/pilot_01_review/validation_review_ai_assisted.md
+

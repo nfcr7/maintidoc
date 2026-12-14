@@ -1,0 +1,1304 @@
+{
+  "b03": {
+    "question": "Le disque B03 a-t-il un antécédent ?",
+    "submission": {
+      "status": "answered",
+      "errors": [],
+      "plan": {
+        "action": "search",
+        "tool": "text",
+        "search_query": "disque B03 antécédent",
+        "visual_query": "",
+        "alternative_query": "B03 disk history",
+        "clarification_question": ""
+      },
+      "plan_info": {
+        "source": "planner",
+        "note": null,
+        "errors": []
+      },
+      "selected_tool": "text_retrieval",
+      "rounds": [
+        {
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "disque B03 antécédent",
+          "visual_query": "",
+          "evidence_ids": [
+            "P04-TEXT-C00",
+            "P07-TAB01-C00",
+            "P09-TAB01-C00",
+            "P04-TAB01-C00",
+            "P05-TAB01-C00",
+            "P07-TEXT-C00",
+            "P07-TAB02-C00",
+            "P02-TAB01-C00"
+          ],
+          "usable": true
+        },
+        {
+          "round": 1,
+          "generated": true,
+          "status": "answered",
+          "evidence_ids": [
+            "P04-TEXT-C00",
+            "P07-TAB01-C00",
+            "P09-TAB01-C00",
+            "P04-TAB01-C00",
+            "P05-TAB01-C00",
+            "P07-TEXT-C00",
+            "P07-TAB02-C00",
+            "P02-TAB01-C00"
+          ]
+        }
+      ],
+      "round_count": 1,
+      "calls": [
+        {
+          "node": "plan",
+          "round": 0,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "planification",
+          "seconds": 1.5
+        },
+        {
+          "node": "generate",
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "initial",
+          "seconds": 1.8
+        }
+      ],
+      "call_count": 2,
+      "budget_exhausted": false,
+      "evidence_ids": [
+        "P04-TEXT-C00",
+        "P07-TAB01-C00",
+        "P09-TAB01-C00",
+        "P04-TAB01-C00",
+        "P05-TAB01-C00",
+        "P07-TEXT-C00",
+        "P07-TAB02-C00",
+        "P02-TAB01-C00"
+      ],
+      "visual_hits": [],
+      "images_shown_not_sent": [
+        "P04-IMG01"
+      ],
+      "claims": [
+        {
+          "text": "Le disque B03 a un antécédent, puisqu’il a déjà fait l’objet d’une intervention (ticket INC-117) le 2026-10-02 pour une pré-alerte.",
+          "sources": [
+            {
+              "unit_id": "P07-TEXT-C00/P4",
+              "text": "INC-125         2026-10-20      Volume VOL-DB       Capacite a 88 % ; analyse de tendance",
+              "header": null
+            },
+            {
+              "unit_id": "P07-TAB01-C00/R2",
+              "text": "INC-117 | 2026-10-02 | Disque B03 | Pre-alerte ; examen du groupe de protection",
+              "header": "Ticket | Date | Actif | Observation / suite"
+            }
+          ]
+        }
+      ],
+      "clarification_question": "",
+      "missing_information": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "fallback": null,
+      "budget": {
+        "prompt_tokens": 5020,
+        "limit": 12000,
+        "omitted": [],
+        "counter": "estimation majorée (octets/2), pas un comptage exact"
+      },
+      "timings": {
+        "planning_s": 2.67,
+        "retrieval_s": 52.51,
+        "generation_s": 1.76,
+        "total_s": 56.97
+      },
+      "trace": [
+        {
+          "node": "validate_input",
+          "status": "ok",
+          "seconds": 0.0
+        },
+        {
+          "node": "plan",
+          "status": "ok",
+          "seconds": 2.67,
+          "source": "planner",
+          "action": "search",
+          "tool": "text_retrieval",
+          "query": "disque B03 antécédent",
+          "visual_query": "",
+          "alternative_query": "B03 disk history",
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "plan",
+              "round": 0,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "planification",
+              "seconds": 1.5
+            }
+          ],
+          "note": null,
+          "errors": []
+        },
+        {
+          "node": "retrieve",
+          "status": "ok",
+          "seconds": 52.51,
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "disque B03 antécédent",
+          "visual_query": "",
+          "text_segments": 8,
+          "images_sent": 0,
+          "visual_branch": "ignorée (requête visuelle vide)",
+          "rerank": "désactivé (ordre BGE-M3)",
+          "decision": "generate",
+          "reason": null
+        },
+        {
+          "node": "generate",
+          "status": "answered",
+          "seconds": 1.76,
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "allowed_attempts": 2,
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "generate",
+              "round": 1,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "initial",
+              "seconds": 1.8
+            }
+          ],
+          "fallback": null,
+          "decision": "fin",
+          "reason": null
+        }
+      ]
+    }
+  },
+  "orange": {
+    "question": "Que signifie le voyant orange sur le SAN-LAB 2000 ?",
+    "submission": {
+      "status": "answered",
+      "errors": [],
+      "plan": {
+        "action": "search",
+        "tool": "text",
+        "search_query": "voyant orange SAN-LAB 2000",
+        "visual_query": "",
+        "alternative_query": "lumière orange SAN-LAB 2000",
+        "clarification_question": ""
+      },
+      "plan_info": {
+        "source": "planner",
+        "note": null,
+        "errors": []
+      },
+      "selected_tool": "text_retrieval",
+      "rounds": [
+        {
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "voyant orange SAN-LAB 2000",
+          "visual_query": "",
+          "evidence_ids": [
+            "P02-TEXT-C00",
+            "P02-TAB01-C00",
+            "P05-TEXT-C00",
+            "P07-TAB03-C00",
+            "P01-TEXT-C00",
+            "P04-TEXT-C00",
+            "P05-TAB01-C00",
+            "P06-TEXT-C00"
+          ],
+          "usable": true
+        },
+        {
+          "round": 1,
+          "generated": true,
+          "status": "answered",
+          "evidence_ids": [
+            "P02-TEXT-C00",
+            "P02-TAB01-C00",
+            "P05-TEXT-C00",
+            "P07-TAB03-C00",
+            "P01-TEXT-C00",
+            "P04-TEXT-C00",
+            "P05-TAB01-C00",
+            "P06-TEXT-C00"
+          ]
+        }
+      ],
+      "round_count": 1,
+      "calls": [
+        {
+          "node": "plan",
+          "round": 0,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "planification",
+          "seconds": 1.3
+        },
+        {
+          "node": "generate",
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "initial",
+          "seconds": 1.6
+        }
+      ],
+      "call_count": 2,
+      "budget_exhausted": false,
+      "evidence_ids": [
+        "P02-TEXT-C00",
+        "P02-TAB01-C00",
+        "P05-TEXT-C00",
+        "P07-TAB03-C00",
+        "P01-TEXT-C00",
+        "P04-TEXT-C00",
+        "P05-TAB01-C00",
+        "P06-TEXT-C00"
+      ],
+      "visual_hits": [],
+      "images_shown_not_sent": [
+        "P02-IMG01",
+        "P05-IMG01"
+      ],
+      "claims": [
+        {
+          "text": "Le voyant orange indique un chemin Fibre-Channel dégradé (code d’alarme AL-01).",
+          "sources": [
+            {
+              "unit_id": "P05-TAB01-C00/R1",
+              "text": "AL-01 | Orange | Chemin FC degrade | Verifier DIAG-FC-01 et FIG-02",
+              "header": "Code | Etat | Signification pour le simulateur | Reponse documentaire"
+            },
+            {
+              "unit_id": "P05-TEXT-C00/P3",
+              "text": "AL-01        Orange     Chemin FC degrade                            Verifier DIAG-FC-01 et FIG-02",
+              "header": null
+            }
+          ]
+        }
+      ],
+      "clarification_question": "",
+      "missing_information": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "fallback": null,
+      "budget": {
+        "prompt_tokens": 5249,
+        "limit": 12000,
+        "omitted": [],
+        "counter": "estimation majorée (octets/2), pas un comptage exact"
+      },
+      "timings": {
+        "planning_s": 1.34,
+        "retrieval_s": 8.83,
+        "generation_s": 1.62,
+        "total_s": 11.8
+      },
+      "trace": [
+        {
+          "node": "validate_input",
+          "status": "ok",
+          "seconds": 0.0
+        },
+        {
+          "node": "plan",
+          "status": "ok",
+          "seconds": 1.34,
+          "source": "planner",
+          "action": "search",
+          "tool": "text_retrieval",
+          "query": "voyant orange SAN-LAB 2000",
+          "visual_query": "",
+          "alternative_query": "lumière orange SAN-LAB 2000",
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "plan",
+              "round": 0,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "planification",
+              "seconds": 1.3
+            }
+          ],
+          "note": null,
+          "errors": []
+        },
+        {
+          "node": "retrieve",
+          "status": "ok",
+          "seconds": 8.83,
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "voyant orange SAN-LAB 2000",
+          "visual_query": "",
+          "text_segments": 8,
+          "images_sent": 0,
+          "visual_branch": "ignorée (requête visuelle vide)",
+          "rerank": "désactivé (ordre BGE-M3)",
+          "decision": "generate",
+          "reason": null
+        },
+        {
+          "node": "generate",
+          "status": "answered",
+          "seconds": 1.62,
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "allowed_attempts": 2,
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "generate",
+              "round": 1,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "initial",
+              "seconds": 1.6
+            }
+          ],
+          "fallback": null,
+          "decision": "fin",
+          "reason": null
+        }
+      ]
+    },
+    "clarification_asked": false
+  },
+  "figure": {
+    "question": "Quel schéma du manuel montre les chemins entre les serveurs et la baie, et que représente-t-il ?",
+    "submission": {
+      "status": "answered",
+      "errors": [],
+      "plan": {
+        "action": "search",
+        "tool": "multimodal",
+        "search_query": "chemins entre les serveurs et la baie schéma",
+        "visual_query": "diagram showing network paths between servers and the rack",
+        "alternative_query": "diagram network paths servers rack",
+        "clarification_question": ""
+      },
+      "plan_info": {
+        "source": "planner",
+        "note": null,
+        "errors": []
+      },
+      "selected_tool": "multimodal_retrieval",
+      "rounds": [
+        {
+          "round": 1,
+          "tool": "multimodal_retrieval",
+          "query": "chemins entre les serveurs et la baie schéma",
+          "visual_query": "diagram showing network paths between servers and the rack",
+          "evidence_ids": [
+            "P03-TEXT-C00",
+            "P02-TEXT-C00",
+            "P06-TEXT-C00",
+            "P09-TAB01-C00",
+            "P07-TAB02-C00",
+            "P02-TAB01-C00",
+            "P07-TAB01-C00",
+            "P03-TAB01-C00"
+          ],
+          "usable": true
+        },
+        {
+          "round": 1,
+          "generated": true,
+          "status": "answered",
+          "evidence_ids": [
+            "P03-TEXT-C00",
+            "P02-TEXT-C00",
+            "P06-TEXT-C00",
+            "P09-TAB01-C00",
+            "P07-TAB02-C00",
+            "P02-TAB01-C00",
+            "P07-TAB01-C00",
+            "P03-TAB01-C00"
+          ]
+        }
+      ],
+      "round_count": 1,
+      "calls": [
+        {
+          "node": "plan",
+          "round": 0,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "planification",
+          "seconds": 1.2
+        },
+        {
+          "node": "generate",
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "initial",
+          "seconds": 1.7
+        }
+      ],
+      "call_count": 2,
+      "budget_exhausted": false,
+      "evidence_ids": [
+        "P03-TEXT-C00",
+        "P02-TEXT-C00",
+        "P06-TEXT-C00",
+        "P09-TAB01-C00",
+        "P07-TAB02-C00",
+        "P02-TAB01-C00",
+        "P07-TAB01-C00",
+        "P03-TAB01-C00"
+      ],
+      "visual_hits": [
+        "P03-IMG01",
+        "P04-IMG01",
+        "P02-IMG01",
+        "P05-IMG01",
+        "P06-IMG01"
+      ],
+      "images_shown_not_sent": [
+        "P02-IMG01",
+        "P03-IMG01",
+        "P06-IMG01"
+      ],
+      "claims": [
+        {
+          "text": "Le schéma FIG-02 du manuel montre les chemins entre les serveurs et la baie.",
+          "sources": [
+            {
+              "unit_id": "P09-TAB01-C00/R2",
+              "text": "FIG-02 | Schema | Fibre Channel et MPIO",
+              "header": "Reference | Type | Contenu"
+            }
+          ]
+        },
+        {
+          "text": "Il représente le réseau Fibre Channel et la gestion des chemins multiples (MPIO).",
+          "sources": [
+            {
+              "unit_id": "P03-TEXT-C00/P2",
+              "text": "Terme                        Definition / verification\n\n\n  HBA                       Carte de connexion FC cote hote ; etat du port et WWPN",
+              "header": null
+            },
+            {
+              "unit_id": "P03-TEXT-C00/P5",
+              "text": "MPIO                      Gestion des chemins multiples et basculement selon configuration",
+              "header": null
+            }
+          ]
+        }
+      ],
+      "clarification_question": "",
+      "missing_information": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "fallback": null,
+      "budget": {
+        "prompt_tokens": 5239,
+        "limit": 12000,
+        "omitted": [],
+        "counter": "estimation majorée (octets/2), pas un comptage exact"
+      },
+      "timings": {
+        "planning_s": 1.23,
+        "retrieval_s": 13.81,
+        "generation_s": 1.75,
+        "total_s": 16.8
+      },
+      "trace": [
+        {
+          "node": "validate_input",
+          "status": "ok",
+          "seconds": 0.0
+        },
+        {
+          "node": "plan",
+          "status": "ok",
+          "seconds": 1.23,
+          "source": "planner",
+          "action": "search",
+          "tool": "multimodal_retrieval",
+          "query": "chemins entre les serveurs et la baie schéma",
+          "visual_query": "diagram showing network paths between servers and the rack",
+          "alternative_query": "diagram network paths servers rack",
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "plan",
+              "round": 0,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "planification",
+              "seconds": 1.2
+            }
+          ],
+          "note": null,
+          "errors": []
+        },
+        {
+          "node": "retrieve",
+          "status": "ok",
+          "seconds": 13.81,
+          "round": 1,
+          "tool": "multimodal_retrieval",
+          "query": "chemins entre les serveurs et la baie schéma",
+          "visual_query": "diagram showing network paths between servers and the rack",
+          "text_segments": 8,
+          "images_sent": 0,
+          "visual_branch": "exécutée",
+          "rerank": "désactivé (ordre BGE-M3)",
+          "decision": "generate",
+          "reason": null
+        },
+        {
+          "node": "generate",
+          "status": "answered",
+          "seconds": 1.75,
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "allowed_attempts": 2,
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "generate",
+              "round": 1,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "initial",
+              "seconds": 1.7
+            }
+          ],
+          "fallback": null,
+          "decision": "fin",
+          "reason": null
+        }
+      ]
+    }
+  },
+  "absente": {
+    "question": "Quelle est la procédure de mise à jour du firmware des switches Brocade ?",
+    "submission": {
+      "status": "insufficient_evidence",
+      "errors": [],
+      "plan": {
+        "action": "search",
+        "tool": "text",
+        "search_query": "mise à jour firmware switches Brocade procédure",
+        "visual_query": "",
+        "alternative_query": "procédure mise à jour firmware Brocade switch",
+        "clarification_question": ""
+      },
+      "plan_info": {
+        "source": "planner",
+        "note": null,
+        "errors": []
+      },
+      "selected_tool": "text_retrieval",
+      "rounds": [
+        {
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "mise à jour firmware switches Brocade procédure",
+          "visual_query": "",
+          "evidence_ids": [
+            "P06-TEXT-C00",
+            "P07-TAB03-C00",
+            "P09-TAB01-C00",
+            "P05-TAB01-C00",
+            "P03-TEXT-C00",
+            "P09-TEXT-C00",
+            "P01-TEXT-C00",
+            "P04-TAB01-C00"
+          ],
+          "usable": true
+        },
+        {
+          "round": 1,
+          "generated": true,
+          "status": "insufficient_evidence",
+          "evidence_ids": [
+            "P06-TEXT-C00",
+            "P07-TAB03-C00",
+            "P09-TAB01-C00",
+            "P05-TAB01-C00",
+            "P03-TEXT-C00",
+            "P09-TEXT-C00",
+            "P01-TEXT-C00",
+            "P04-TAB01-C00"
+          ]
+        }
+      ],
+      "round_count": 1,
+      "calls": [
+        {
+          "node": "plan",
+          "round": 0,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "planification",
+          "seconds": 1.4
+        },
+        {
+          "node": "generate",
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "initial",
+          "seconds": 1.5
+        }
+      ],
+      "call_count": 2,
+      "budget_exhausted": false,
+      "evidence_ids": [
+        "P06-TEXT-C00",
+        "P07-TAB03-C00",
+        "P09-TAB01-C00",
+        "P05-TAB01-C00",
+        "P03-TEXT-C00",
+        "P09-TEXT-C00",
+        "P01-TEXT-C00",
+        "P04-TAB01-C00"
+      ],
+      "visual_hits": [],
+      "images_shown_not_sent": [
+        "P06-IMG01"
+      ],
+      "claims": [],
+      "clarification_question": "",
+      "missing_information": "non trouvé dans les preuves fournies",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "fallback": null,
+      "budget": {
+        "prompt_tokens": 5040,
+        "limit": 12000,
+        "omitted": [],
+        "counter": "estimation majorée (octets/2), pas un comptage exact"
+      },
+      "timings": {
+        "planning_s": 1.4,
+        "retrieval_s": 8.74,
+        "generation_s": 1.55,
+        "total_s": 11.69
+      },
+      "trace": [
+        {
+          "node": "validate_input",
+          "status": "ok",
+          "seconds": 0.0
+        },
+        {
+          "node": "plan",
+          "status": "ok",
+          "seconds": 1.4,
+          "source": "planner",
+          "action": "search",
+          "tool": "text_retrieval",
+          "query": "mise à jour firmware switches Brocade procédure",
+          "visual_query": "",
+          "alternative_query": "procédure mise à jour firmware Brocade switch",
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "plan",
+              "round": 0,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "planification",
+              "seconds": 1.4
+            }
+          ],
+          "note": null,
+          "errors": []
+        },
+        {
+          "node": "retrieve",
+          "status": "ok",
+          "seconds": 8.74,
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "mise à jour firmware switches Brocade procédure",
+          "visual_query": "",
+          "text_segments": 8,
+          "images_sent": 0,
+          "visual_branch": "ignorée (requête visuelle vide)",
+          "rerank": "désactivé (ordre BGE-M3)",
+          "decision": "generate",
+          "reason": null
+        },
+        {
+          "node": "generate",
+          "status": "insufficient_evidence",
+          "seconds": 1.55,
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "allowed_attempts": 2,
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "generate",
+              "round": 1,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "initial",
+              "seconds": 1.5
+            }
+          ],
+          "fallback": null,
+          "decision": "fin",
+          "reason": "génération : preuves insuffisantes ; requête alternative trop proche de la première (pas de boucle identique)"
+        }
+      ]
+    }
+  },
+  "clarification": {
+    "question": "Que dois-je faire pour cette alerte ?",
+    "submission": {
+      "status": "answered",
+      "errors": [],
+      "plan": {
+        "action": "search",
+        "tool": "text",
+        "search_query": "alerte",
+        "visual_query": "",
+        "alternative_query": "avertissement",
+        "clarification_question": ""
+      },
+      "plan_info": {
+        "source": "planner",
+        "note": null,
+        "errors": []
+      },
+      "selected_tool": "text_retrieval",
+      "rounds": [
+        {
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "alerte",
+          "visual_query": "",
+          "evidence_ids": [
+            "P06-TEXT-C00",
+            "P07-TAB03-C00",
+            "P04-TAB01-C00",
+            "P07-TAB01-C00",
+            "P09-TAB01-C00",
+            "P05-TAB01-C00",
+            "P05-TEXT-C00",
+            "P09-TEXT-C00"
+          ],
+          "usable": true
+        },
+        {
+          "round": 1,
+          "generated": true,
+          "status": "answered",
+          "evidence_ids": [
+            "P06-TEXT-C00",
+            "P07-TAB03-C00",
+            "P04-TAB01-C00",
+            "P07-TAB01-C00",
+            "P09-TAB01-C00",
+            "P05-TAB01-C00",
+            "P05-TEXT-C00",
+            "P09-TEXT-C00"
+          ]
+        }
+      ],
+      "round_count": 1,
+      "calls": [
+        {
+          "node": "plan",
+          "round": 0,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "planification",
+          "seconds": 1.3
+        },
+        {
+          "node": "generate",
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "initial",
+          "seconds": 1.7
+        }
+      ],
+      "call_count": 2,
+      "budget_exhausted": false,
+      "evidence_ids": [
+        "P06-TEXT-C00",
+        "P07-TAB03-C00",
+        "P04-TAB01-C00",
+        "P07-TAB01-C00",
+        "P09-TAB01-C00",
+        "P05-TAB01-C00",
+        "P05-TEXT-C00",
+        "P09-TEXT-C00"
+      ],
+      "visual_hits": [],
+      "images_shown_not_sent": [
+        "P04-IMG01",
+        "P06-IMG01"
+      ],
+      "claims": [
+        {
+          "text": "Enregistrer la date/heure, l’identifiant de baie, le composant et le code d’alarme.",
+          "sources": [
+            {
+              "unit_id": "P06-TEXT-C00/P1",
+              "text": "5. Workflow de maintenance et securite\n\n\n\n\n\n FIG-05 : circuit documentaire de traitement d’une alerte. La validation humaine precede toute action\n\n externe.\n\n Procedure standard non intrusive - PROC-SAN-01\n\n 1. Enregistrer date/heure, identifiant de baie, composant et code alarme. 2. Verifier le perimetre affecte\n\n (hotes, volumes, groupe). 3. Rechercher les passages et figures pertinents dans le manuel. 4. Consulter les\n\n evenements et interventions anterieures. 5. Preciser preuves, limites et hypotheses. 6. Preparer un\n",
+              "header": null
+            }
+          ]
+        },
+        {
+          "text": "Vérifier le périmètre affecté (hôtes, volumes, groupe).",
+          "sources": [
+            {
+              "unit_id": "P06-TEXT-C00/P1",
+              "text": "5. Workflow de maintenance et securite\n\n\n\n\n\n FIG-05 : circuit documentaire de traitement d’une alerte. La validation humaine precede toute action\n\n externe.\n\n Procedure standard non intrusive - PROC-SAN-01\n\n 1. Enregistrer date/heure, identifiant de baie, composant et code alarme. 2. Verifier le perimetre affecte\n\n (hotes, volumes, groupe). 3. Rechercher les passages et figures pertinents dans le manuel. 4. Consulter les\n\n evenements et interventions anterieures. 5. Preciser preuves, limites et hypotheses. 6. Preparer un\n",
+              "header": null
+            }
+          ]
+        },
+        {
+          "text": "Rechercher les passages et figures pertinents dans le manuel (ex. FIG-02, DIAG-FC-01).",
+          "sources": [
+            {
+              "unit_id": "P06-TEXT-C00/P1",
+              "text": "5. Workflow de maintenance et securite\n\n\n\n\n\n FIG-05 : circuit documentaire de traitement d’une alerte. La validation humaine precede toute action\n\n externe.\n\n Procedure standard non intrusive - PROC-SAN-01\n\n 1. Enregistrer date/heure, identifiant de baie, composant et code alarme. 2. Verifier le perimetre affecte\n\n (hotes, volumes, groupe). 3. Rechercher les passages et figures pertinents dans le manuel. 4. Consulter les\n\n evenements et interventions anterieures. 5. Preciser preuves, limites et hypotheses. 6. Preparer un\n",
+              "header": null
+            },
+            {
+              "unit_id": "P09-TAB01-C00/R2",
+              "text": "FIG-02 | Schema | Fibre Channel et MPIO",
+              "header": "Reference | Type | Contenu"
+            },
+            {
+              "unit_id": "P09-TAB01-C00/R7",
+              "text": "DIAG-FC-01 | Procedure | Perte de chemin FC",
+              "header": "Reference | Type | Contenu"
+            }
+          ]
+        },
+        {
+          "text": "Consulter les événements et interventions antérieures (ex. INC-104).",
+          "sources": [
+            {
+              "unit_id": "P06-TEXT-C00/P1",
+              "text": "5. Workflow de maintenance et securite\n\n\n\n\n\n FIG-05 : circuit documentaire de traitement d’une alerte. La validation humaine precede toute action\n\n externe.\n\n Procedure standard non intrusive - PROC-SAN-01\n\n 1. Enregistrer date/heure, identifiant de baie, composant et code alarme. 2. Verifier le perimetre affecte\n\n (hotes, volumes, groupe). 3. Rechercher les passages et figures pertinents dans le manuel. 4. Consulter les\n\n evenements et interventions anterieures. 5. Preciser preuves, limites et hypotheses. 6. Preparer un\n",
+              "header": null
+            },
+            {
+              "unit_id": "P07-TAB01-C00/R1",
+              "text": "INC-104 | 2026-09-18 | Fabric A | Perte temporaire de chemin HBA1 ; surveillance",
+              "header": "Ticket | Date | Actif | Observation / suite"
+            }
+          ]
+        },
+        {
+          "text": "Préparer un brouillon de ticket, puis attendre l’approbation explicite avant de créer le ticket.",
+          "sources": [
+            {
+              "unit_id": "P06-TEXT-C00/P1",
+              "text": "5. Workflow de maintenance et securite\n\n\n\n\n\n FIG-05 : circuit documentaire de traitement d’une alerte. La validation humaine precede toute action\n\n externe.\n\n Procedure standard non intrusive - PROC-SAN-01\n\n 1. Enregistrer date/heure, identifiant de baie, composant et code alarme. 2. Verifier le perimetre affecte\n\n (hotes, volumes, groupe). 3. Rechercher les passages et figures pertinents dans le manuel. 4. Consulter les\n\n evenements et interventions anterieures. 5. Preciser preuves, limites et hypotheses. 6. Preparer un\n",
+              "header": null
+            },
+            {
+              "unit_id": "P06-TEXT-C00/P4",
+              "text": "Preparer un ticket                                          Oui, sous forme de brouillon\n\n\n   Creer un ticket                                      Seulement apres approbation humaine",
+              "header": null
+            }
+          ]
+        },
+        {
+          "text": "Ne pas exécuter de commande destructive, de failover ou de reconfiguration depuis l’assistant.",
+          "sources": [
+            {
+              "unit_id": "P06-TEXT-C00/P2",
+              "text": "brouillon de ticket. 7. Attendre l’approbation explicite pour la creation effective du ticket.\n\n Arret et escalade\n\n En cas de perte d’acces aux volumes, risque sur l’integrite des donnees, alertes contradictoires ou\n\n information insuffisante, arreter le diagnostic automatise et escalader vers un technicien habilite. Ne pas\n\n executer de commande destructive, de failover ou de reconfiguration depuis l’assistant.",
+              "header": null
+            }
+          ]
+        }
+      ],
+      "clarification_question": "",
+      "missing_information": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "fallback": null,
+      "budget": {
+        "prompt_tokens": 4958,
+        "limit": 12000,
+        "omitted": [],
+        "counter": "estimation majorée (octets/2), pas un comptage exact"
+      },
+      "timings": {
+        "planning_s": 1.34,
+        "retrieval_s": 8.61,
+        "generation_s": 1.73,
+        "total_s": 11.69
+      },
+      "trace": [
+        {
+          "node": "validate_input",
+          "status": "ok",
+          "seconds": 0.0
+        },
+        {
+          "node": "plan",
+          "status": "ok",
+          "seconds": 1.34,
+          "source": "planner",
+          "action": "search",
+          "tool": "text_retrieval",
+          "query": "alerte",
+          "visual_query": "",
+          "alternative_query": "avertissement",
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "plan",
+              "round": 0,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "planification",
+              "seconds": 1.3
+            }
+          ],
+          "note": null,
+          "errors": []
+        },
+        {
+          "node": "retrieve",
+          "status": "ok",
+          "seconds": 8.61,
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "alerte",
+          "visual_query": "",
+          "text_segments": 8,
+          "images_sent": 0,
+          "visual_branch": "ignorée (requête visuelle vide)",
+          "rerank": "désactivé (ordre BGE-M3)",
+          "decision": "generate",
+          "reason": null
+        },
+        {
+          "node": "generate",
+          "status": "answered",
+          "seconds": 1.73,
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "allowed_attempts": 2,
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "generate",
+              "round": 1,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "initial",
+              "seconds": 1.7
+            }
+          ],
+          "fallback": null,
+          "decision": "fin",
+          "reason": null
+        }
+      ]
+    },
+    "clarification_asked": false
+  },
+  "clarification_code": {
+    "question": "Ce code est-il grave ?",
+    "submission": {
+      "status": "needs_clarification",
+      "errors": [],
+      "plan": {
+        "action": "ask_clarification",
+        "tool": "text",
+        "search_query": "",
+        "visual_query": "",
+        "alternative_query": "",
+        "clarification_question": "Pouvez-vous préciser le code auquel vous faites référence (numéro, description ou extrait) afin que je puisse vérifier s’il est grave dans le manuel de maintenance?"
+      },
+      "plan_info": {
+        "source": "planner",
+        "note": null,
+        "errors": []
+      },
+      "selected_tool": null,
+      "rounds": [],
+      "round_count": 0,
+      "calls": [
+        {
+          "node": "plan",
+          "round": 0,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "planification",
+          "seconds": 1.4
+        }
+      ],
+      "call_count": 1,
+      "budget_exhausted": false,
+      "evidence_ids": [],
+      "visual_hits": [],
+      "images_shown_not_sent": [],
+      "claims": [],
+      "clarification_question": "Pouvez-vous préciser le code auquel vous faites référence (numéro, description ou extrait) afin que je puisse vérifier s’il est grave dans le manuel de maintenance?",
+      "missing_information": "",
+      "provider": null,
+      "model": null,
+      "fallback": null,
+      "budget": null,
+      "timings": {
+        "planning_s": 2.71,
+        "retrieval_s": null,
+        "generation_s": null,
+        "total_s": 2.76
+      },
+      "trace": [
+        {
+          "node": "validate_input",
+          "status": "ok",
+          "seconds": 0.0
+        },
+        {
+          "node": "plan",
+          "status": "needs_clarification",
+          "seconds": 2.71,
+          "source": "planner",
+          "action": "ask_clarification",
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "plan",
+              "round": 0,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "planification",
+              "seconds": 1.4
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    "clarification_asked": true,
+    "reply": "Il s’agit du code AL-03.",
+    "followup_question": "Ce code est-il grave ?\nPrécision demandée par MaintiDoc : Pouvez-vous préciser le code auquel vous faites référence (numéro, description ou extrait) afin que je puisse vérifier s’il est grave dans le manuel de maintenance?\nRéponse de l'utilisateur : Il s’agit du code AL-03.",
+    "followup_submission": {
+      "status": "answered",
+      "errors": [],
+      "plan": {
+        "action": "search",
+        "tool": "text",
+        "search_query": "AL-03",
+        "visual_query": "",
+        "alternative_query": "code AL-03",
+        "clarification_question": ""
+      },
+      "plan_info": {
+        "source": "planner",
+        "note": null,
+        "errors": []
+      },
+      "selected_tool": "text_retrieval",
+      "rounds": [
+        {
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "AL-03",
+          "visual_query": "",
+          "evidence_ids": [
+            "P07-TAB03-C00",
+            "P05-TAB01-C00",
+            "P04-TEXT-C00",
+            "P09-TAB01-C00",
+            "P07-TAB02-C00",
+            "P07-TAB01-C00",
+            "P06-TEXT-C00",
+            "P02-TAB01-C00"
+          ],
+          "usable": true
+        },
+        {
+          "round": 1,
+          "generated": true,
+          "status": "answered",
+          "evidence_ids": [
+            "P07-TAB03-C00",
+            "P05-TAB01-C00",
+            "P04-TEXT-C00",
+            "P09-TAB01-C00",
+            "P07-TAB02-C00",
+            "P07-TAB01-C00",
+            "P06-TEXT-C00",
+            "P02-TAB01-C00"
+          ]
+        }
+      ],
+      "round_count": 1,
+      "calls": [
+        {
+          "node": "plan",
+          "round": 0,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "planification",
+          "seconds": 1.4
+        },
+        {
+          "node": "generate",
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "attempt": "initial",
+          "seconds": 1.5
+        }
+      ],
+      "call_count": 2,
+      "budget_exhausted": false,
+      "evidence_ids": [
+        "P07-TAB03-C00",
+        "P05-TAB01-C00",
+        "P04-TEXT-C00",
+        "P09-TAB01-C00",
+        "P07-TAB02-C00",
+        "P07-TAB01-C00",
+        "P06-TEXT-C00",
+        "P02-TAB01-C00"
+      ],
+      "visual_hits": [],
+      "images_shown_not_sent": [
+        "P04-IMG01",
+        "P05-IMG01"
+      ],
+      "claims": [
+        {
+          "text": "Le code AL-03 est considéré comme grave, car il indique un volume indisponible et nécessite une escalade prioritaire au responsable SAN.",
+          "sources": [
+            {
+              "unit_id": "P05-TAB01-C00/R3",
+              "text": "AL-03 | Rouge | Volume indisponible | Escalade prioritaire au responsable SAN",
+              "header": "Code | Etat | Signification pour le simulateur | Reponse documentaire"
+            }
+          ]
+        }
+      ],
+      "clarification_question": "",
+      "missing_information": "",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "fallback": null,
+      "budget": {
+        "prompt_tokens": 4938,
+        "limit": 12000,
+        "omitted": [],
+        "counter": "estimation majorée (octets/2), pas un comptage exact"
+      },
+      "timings": {
+        "planning_s": 1.4,
+        "retrieval_s": 55.53,
+        "generation_s": 1.52,
+        "total_s": 58.46
+      },
+      "trace": [
+        {
+          "node": "validate_input",
+          "status": "ok",
+          "seconds": 0.0
+        },
+        {
+          "node": "plan",
+          "status": "ok",
+          "seconds": 1.4,
+          "source": "planner",
+          "action": "search",
+          "tool": "text_retrieval",
+          "query": "AL-03",
+          "visual_query": "",
+          "alternative_query": "code AL-03",
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "plan",
+              "round": 0,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "planification",
+              "seconds": 1.4
+            }
+          ],
+          "note": null,
+          "errors": []
+        },
+        {
+          "node": "retrieve",
+          "status": "ok",
+          "seconds": 55.53,
+          "round": 1,
+          "tool": "text_retrieval",
+          "query": "AL-03",
+          "visual_query": "",
+          "text_segments": 8,
+          "images_sent": 0,
+          "visual_branch": "ignorée (requête visuelle vide)",
+          "rerank": "désactivé (ordre BGE-M3)",
+          "decision": "generate",
+          "reason": null
+        },
+        {
+          "node": "generate",
+          "status": "answered",
+          "seconds": 1.52,
+          "round": 1,
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "allowed_attempts": 2,
+          "provider_calls": 1,
+          "calls": [
+            {
+              "node": "generate",
+              "round": 1,
+              "provider": "groq",
+              "model": "openai/gpt-oss-20b",
+              "attempt": "initial",
+              "seconds": 1.5
+            }
+          ],
+          "fallback": null,
+          "decision": "fin",
+          "reason": null
+        }
+      ]
+    }
+  }
+}

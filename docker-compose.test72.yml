@@ -1,0 +1,34 @@
+# [TEST UNIQUEMENT — tâche 7.2] Projet ISOLÉ :
+#   docker compose -p maintidoc_t72 -f docker-compose.yml -f docker-compose.test72.yml …
+# Volumes propres (maintidoc_t72_*), ports de test, transport Groq SIMULÉ avec pannes injectées, encodeurs SIMULÉS
+# (aucun modèle chargé), journal opérationnel à rotation rapide (4 Ko × 2 sauvegardes). Aucune donnée de travail.
+services:
+  qdrant:
+    ports: !override
+      - "127.0.0.1:26333:6333"
+  backend:
+    ports: !override
+      - "127.0.0.1:28000:8000"
+    environment:
+      GROQ_API_KEY: "test-mock-not-a-real-key"
+      MAINTIDOC_GROQ_MODEL: ""
+      MAINTIDOC_OPS_LOG_MAX_BYTES: "4096"
+      MAINTIDOC_OPS_LOG_BACKUPS: "2"
+    command: ["python", "docker/test/mock_launch_72.py"]
+    volumes:
+      - ./docker/test:/app/docker/test:ro
+      - ./docker-backups-test:/backups
+  frontend:
+    ports: !override
+      - "127.0.0.1:28501:8501"
+  mlflow:
+    ports: !override
+      - "127.0.0.1:25000:5000"
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--workers", "1",
+              "--backend-store-uri", "sqlite:////mlflow/mlflow.db", "--artifacts-destination", "/mlflow/artifacts",
+              "--serve-artifacts", "--allowed-hosts", "localhost:25000,127.0.0.1:25000,mlflow:5000,mlflow"]
+    volumes:
+      - ./docker-backups-test:/backups
+  mlflow-import:
+    volumes:
+      - ./docker-backups-test/eval72:/eval:ro

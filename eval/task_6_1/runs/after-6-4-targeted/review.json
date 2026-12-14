@@ -1,0 +1,60 @@
+{
+ "reviewer": "manual review by the implementing assistant (Claude), against the frozen cases_v1 expectations and the units actually sent; no LLM judge",
+ "reviewed_at": "2026-12-08",
+ "method": "Semantic grade (pass/partial/fail) is independent of execution mode. Provider errors are reported as execution_error and never graded. A correct answer with irrelevant citations would be partial.",
+ "cases": {
+  "KR-01-orange": {
+   "grade": "pass",
+   "execution_mode": "normal; deterministic table_ambiguity (planning call only, no generation call)",
+   "correctness": "correct clarification",
+   "completeness": "lists AL-01 (chemin FC dégradé), AL-02 (disque en pré-alerte), AL-04 (capacité libre faible), says the question cannot choose between them, asks for the Code",
+   "cited_supported": 4,
+   "cited_judged": 4,
+   "unsupported_additions": "none; also repeats each row's 'Réponse documentaire' cell (from the same row)",
+   "explanation": "Each row claim cites its own row P05-TAB01-C00/R1, R2, R4; the lead claim cites all three. Wording is mechanical (column headers reused verbatim, unaccented source text)."
+  },
+  "KR-05-ticket-approval": {
+   "grade": "fail",
+   "execution_mode": "degraded (round-2 Groq 429; validated round-1 result kept)",
+   "correctness": "wrong status: insufficient_evidence with no claim",
+   "completeness": "required facts not asserted",
+   "cited_supported": 0,
+   "cited_judged": 0,
+   "clarification_or_abstention": "missing_information now reads 'Il n’est pas précisé dans les unités de preuve qui doit fournir l’approbation humaine pour la création effective d’un ticket' — it recognises that human approval is required and that the role is unspecified, but still abstains instead of answering with P06-TEXT-C00/P2 and P06-TAB01-C00/R3 (both sent)",
+   "unsupported_additions": "none",
+   "explanation": "The new prompt rule changed the wording of the abstention but not the status: still a quality failure. Not retried."
+  },
+  "KR-07-b03-history": {
+   "grade": "execution_error",
+   "execution_mode": "failed (round-1 Groq 429 on 3 attempts: 1299 s, 548 s, 591 s retry-after)",
+   "explanation": "Planning succeeded each time; the ~4.7K-token generation was refused by a longer-window token quota left nearly exhausted by earlier runs today. Retried only after each announced wait; then stopped."
+  },
+  "KR-08-fc-path-loss": {
+   "grade": "execution_error",
+   "execution_mode": "failed (round-1 Groq 429, retry-after 2133 s)",
+   "explanation": "Same quota cause. Not run again after KR-07's third 429 (no forcing of the quota)."
+  },
+  "OPS-01-history": {
+   "grade": "pass",
+   "execution_mode": "normal; deterministic operational_listing (planning call only)",
+   "correctness": "correct",
+   "completeness": "all three events with ID, date, description and follow-up; demonstration-data statement present",
+   "cited_supported": 5,
+   "cited_judged": 5,
+   "unsupported_additions": "none",
+   "explanation": "Rendered from the structured fields returned by get_equipment_history; each record cites its own unit, the result unit states the count and completeness.",
+   "code_note": "run before the double-period rendering fix: two field values ended with '..'; content identical to the final-code run after-6-4-ops-final"
+  },
+  "OPS-02-open-tickets": {
+   "grade": "pass",
+   "execution_mode": "normal; deterministic operational_listing (planning call only)",
+   "correctness": "correct",
+   "completeness": "DEMO-TCK-0001 with status, title and description; demonstration-data statement present; no closed or in-progress ticket shown",
+   "cited_supported": 3,
+   "cited_judged": 3,
+   "unsupported_additions": "none",
+   "explanation": "Rendered from the structured fields returned by list_equipment_tickets(status=open).",
+   "code_note": "run before the double-period rendering fix ('occupation..')"
+  }
+ }
+}

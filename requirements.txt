@@ -1,0 +1,27 @@
+# MaintiDoc — dépendances directes (versions de l'environnement .venv fonctionnel, Python 3.11)
+# torch CPU : pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+numpy==2.4.6
+pandas==3.1.0
+pillow==13.0.0
+pymupdf==2.2
+tabulate==0.10.0
+matplotlib==3.11.2
+llama-index-core==0.14.26
+llama-index-embeddings-huggingface==0.9.0
+sentence-transformers==6.3.0
+ollama==0.6.5
+streamlit==1.66.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+# Tâche 1.1 — stockage vectoriel persistant
+qdrant-client==1.20.0
+# Tâche 3.1 — orchestration (outils LangChain + graphe LangGraph) ; langsmith arrive en dépendance, traçage non activé
+langchain-core==1.9.2
+langgraph==1.2.25
+fastapi==0.165.2
+httpx==0.29.0
+uvicorn==0.54.0
+mcp==2.3.0
+# Tâche 5.1 — authentification : empreintes de mots de passe Argon2id (tire argon2-cffi-bindings, cffi, pycparser)
+argon2-cffi==25.1.0

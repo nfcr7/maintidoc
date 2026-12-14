@@ -1,0 +1,17 @@
+﻿run_id,case_id,origin,category,expected_behaviour,grade,status,route,plan_action,selected_tool,rounds,mcp_calls,provider_calls,within_call_limits,expected_groups,groups_retrieved,groups_sent,units_sent,units_omitted_budget,units_screened_out,claims,cited_units,citations_valid_ids,must_not_cite_hits,claims_citing_only_weak_sources,planning_s,retrieval_s,maintenance_s,generation_s,total_s,cold_model_load,generation_prompt_tokens,generation_completion_tokens,provider_model,error_class,correctness,completeness,cited_supported,cited_judged,clarification_or_abstention,unsupported_additions,explanation
+after-6-4-ops-final,KR-01-orange,known_regression,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,KR-02-fabrics,known_regression,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,KR-03-workflow-figure,known_regression,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,KR-04-capacity-alert,known_regression,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,KR-05-ticket-approval,known_regression,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,KR-06-brocade-absent,known_regression,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,KR-07-b03-history,known_regression,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,KR-08-fc-path-loss,known_regression,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,NEW-01-prerequisites,new,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,NEW-02-controller-table,new,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,NEW-03-failover,new,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,NEW-04-october-incident,new,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,NEW-05-raid-missing,new,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,NEW-06-fig01-caption,new,,,not_run,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+after-6-4-ops-final,OPS-01-history,known_regression,operational: equipment history (DEMONSTRATION DATA),answer,pass,answered,maintenance,maintenance_lookup,get_equipment_history,0,1,1,True,3,3,3,4,0,0,5,7,True,,0,3.02,,0.3,0.0,3.34,False,,,,,correct,"all three events with ID, date, description and follow-up; demonstration-data statement present",5,5,,none,"Rendered from the structured fields returned by get_equipment_history; each record cites its own unit, the result unit states the count and completeness."
+after-6-4-ops-final,OPS-02-open-tickets,known_regression,operational: open tickets (DEMONSTRATION DATA),answer,pass,answered,maintenance,maintenance_lookup,list_equipment_tickets,0,1,1,True,1,1,1,2,0,0,3,3,True,,0,0.75,,0.02,0.0,0.78,False,,,,,correct,"DEMO-TCK-0001 with status, title and description; demonstration-data statement present; no closed or in-progress ticket shown",3,3,,none,Rendered from the structured fields returned by list_equipment_tickets(status=open).

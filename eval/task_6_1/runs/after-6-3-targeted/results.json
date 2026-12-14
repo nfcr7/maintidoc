@@ -1,0 +1,468 @@
+{
+  "run_id": "after-6-3-targeted",
+  "cases_sha256": "ccd1125abb7a0bfc1deaf978856233e4e0a0f1973bc5940d3da03b617e66f24a",
+  "params": {
+    "provider": "groq",
+    "groq_model": "openai/gpt-oss-20b",
+    "temperature": 0,
+    "reasoning_effort": "low",
+    "generation_max_completion_tokens": 1536,
+    "planner_max_completion_tokens": 400,
+    "groq_input_budget_estimated_tokens": 12000,
+    "max_attempts_per_answer": 2,
+    "max_submission_calls": 3,
+    "max_rounds": 2,
+    "max_mcp_calls": 2,
+    "rerank": false,
+    "top_pages": 3,
+    "max_images": 0,
+    "visual_query_override": "",
+    "text_top_k": 8,
+    "text_evidence_k": 8,
+    "max_context_chars": 8500,
+    "screening_version": "2",
+    "document_id": "SAN-MAN-001",
+    "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+    "maintenance_data": "disposable SQLite seeded with maintenance_db.seed_demo() — DEMONSTRATION DATA (DEMO-*)"
+  },
+  "code_sha256": {
+    "api.py": "f698b76159120c8e",
+    "workflow.py": "74d40e377e5edd08",
+    "planner.py": "423d095e7ce1abbb",
+    "generation.py": "e8da5c03e0f75e9a",
+    "retrieval.py": "b8b58e98816b921d",
+    "screening.py": "11105f38cdf82a2f",
+    "mcp_server.py": "53b2fd3596959c95",
+    "maintenance_db.py": "bb7138d1097ec772"
+  },
+  "sessions": [
+    {
+      "started_at": "2026-12-08T15:39:15+00:00",
+      "available_memory_mb_at_start": 1925,
+      "pause_s": 65,
+      "retry_errors": false,
+      "api_startup_s": 5.81,
+      "document": {
+        "document_id": "SAN-MAN-001",
+        "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+        "revision": null,
+        "state": "current",
+        "usable": true
+      },
+      "mcp": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "mcp_at_end": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "finished_at": "2026-12-08T15:42:16+00:00",
+      "stopped_for": null,
+      "api_log_lines": 7,
+      "api_log_contains_secret": false,
+      "real_stores_unchanged": {
+        "auth.db": true,
+        "document_policies.db": true,
+        "maintenance.db": true
+      },
+      "temp_removed": true
+    }
+  ],
+  "review": {
+    "reviewer": "manual review by the implementing assistant (Claude), against the frozen cases_v1 expectations and the units actually sent; no LLM judge",
+    "reviewed_at": "2026-12-08",
+    "method": "Semantic grade (pass/partial/fail) is independent of execution mode. execution_mode records whether the final result came from a degraded run (round 2 failed, round-1 result kept). A degraded run is never graded higher because of the recovery."
+  },
+  "metrics": {
+    "cases_total": 16,
+    "cases_executed": 2,
+    "grade_pass": 1,
+    "grade_partial": 0,
+    "grade_fail": 1,
+    "grade_execution_error": 1,
+    "grade_unreviewed": 0,
+    "grade_not_run": 13,
+    "pass_rate_of_executed": 0.5,
+    "execution_errors_rate_limit": 1,
+    "execution_errors_other": 0,
+    "expected_evidence_retrieved_all": 1,
+    "expected_evidence_sent_all": 1,
+    "cases_with_expected_evidence": 1,
+    "expected_groups_sent": 1,
+    "expected_groups_total": 1,
+    "document_cases_with_expected_evidence": 1,
+    "citations_valid_ids_cases": 2,
+    "citations_provenance_ok_cases": 2,
+    "cited_units_total": 0,
+    "cited_units_supported_review": 0,
+    "cited_units_judged_review": 0,
+    "must_not_cite_violations": 0,
+    "route_ok_cases": 2,
+    "within_call_limits_cases": 2,
+    "status_matches_expected_cases": 1,
+    "provider_calls_total": 6,
+    "attempts_total": 3,
+    "explicit_retries": 0,
+    "provider_calls_latest_attempts_incl_errors": 8,
+    "provider_calls_all_attempts": 8,
+    "cases_with_expected_evidence_incl_errors": 1,
+    "expected_evidence_sent_all_incl_errors": 1,
+    "expected_groups_sent_incl_errors": 1,
+    "expected_groups_total_incl_errors": 1,
+    "weak_units_cited": 0,
+    "degraded_cases": 2,
+    "provider_calls_max": 3,
+    "total_s_warm": {
+      "n": 1,
+      "median": 3.14,
+      "min": 3.14,
+      "max": 3.14
+    },
+    "total_s_cold": {
+      "n": 1,
+      "median": 29.64,
+      "min": 29.64,
+      "max": 29.64
+    },
+    "planning_s": {
+      "n": 2,
+      "median": 1.25,
+      "min": 0.83,
+      "max": 1.67
+    },
+    "retrieval_s_warm": {
+      "n": 1,
+      "median": 0.69,
+      "min": 0.69,
+      "max": 0.69
+    },
+    "generation_s": {
+      "n": 2,
+      "median": 1.7,
+      "min": 1.61,
+      "max": 1.79
+    },
+    "maintenance_s": null,
+    "generation_prompt_tokens": {
+      "n": 2,
+      "median": 4610.0,
+      "min": 4423,
+      "max": 4797
+    },
+    "generation_completion_tokens": {
+      "n": 2,
+      "median": 101.0,
+      "min": 57,
+      "max": 145
+    },
+    "by_origin": {
+      "known_regression": {
+        "pass": 1,
+        "partial": 0,
+        "fail": 1,
+        "execution_error": 0
+      },
+      "new": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 0,
+        "execution_error": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "KR-01-orange",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-02-fabrics",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-03-workflow-figure",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-04-capacity-alert",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-05-ticket-approval",
+      "origin": "known_regression",
+      "category": "factual lookup (text + table)",
+      "expected_behaviour": "answer",
+      "grade": "fail",
+      "earlier_execution_errors": [],
+      "auto": {
+        "execution_outcome": "completed",
+        "error_class": null,
+        "attempt": 1,
+        "status": "insufficient_evidence",
+        "expected_status": "answered",
+        "status_matches_expected": false,
+        "status_matches_alternative": false,
+        "route": "document",
+        "route_ok": true,
+        "plan_action": "search",
+        "plan_source": "planner",
+        "selected_tool": "text_retrieval",
+        "search_query": "Qui doit approuver la création effective d'un ticket ?",
+        "rounds": 2,
+        "mcp_calls": 0,
+        "provider_calls": 3,
+        "call_budget": 3,
+        "within_call_limits": true,
+        "budget_exhausted": false,
+        "expected_groups": 1,
+        "groups_retrieved": 1,
+        "groups_sent": 1,
+        "expected_evidence_retrieved_all": true,
+        "expected_evidence_sent_all": true,
+        "units_sent": 62,
+        "units_omitted_budget": 0,
+        "units_screened_out": 0,
+        "claims": 0,
+        "cited_units": 0,
+        "distinct_cited": 0,
+        "citations_valid_ids": true,
+        "citations_provenance_ok": true,
+        "must_not_cite_hits": [],
+        "claims_citing_only_weak_sources": 0,
+        "weak_units_cited": [],
+        "degraded": true,
+        "degraded_error_kind": "rate_limit",
+        "images_sent": 0,
+        "planning_s": 1.67,
+        "retrieval_s": 26.16,
+        "maintenance_s": null,
+        "generation_s": 1.79,
+        "total_s": 29.64,
+        "wall_s": 30.1,
+        "cold_model_load": true,
+        "models_loaded_during_request": [
+          "bge-m3"
+        ],
+        "generation_prompt_tokens": 4797,
+        "generation_completion_tokens": 145,
+        "prompt_tokens_estimate": 6790,
+        "provider_model": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "fallback": null
+      },
+      "review": {
+        "grade": "fail",
+        "execution_mode": "degraded (round-2 Groq 429; validated round-1 result kept)",
+        "correctness": "wrong (unjustified abstention)",
+        "completeness": "none of the required facts",
+        "cited_supported": 0,
+        "cited_judged": 0,
+        "clarification_or_abstention": "abstained 'non trouvé dans les preuves fournies' although P06-TEXT-C00/P2 ('Attendre l'approbation explicite pour la creation effective du ticket') and P06-TAB01-C00/R3 ('Creer un ticket | Seulement apres approbation humaine') were among the 62 units sent",
+        "unsupported_additions": "none",
+        "explanation": "Quality failure independent of the recovery: the recovery correctly returned the round-1 result, and that result ignores the approval evidence. Same behaviour in all five KR-05 round-1 generations observed (probe-6-2a, probe-6-2b, after-6-2 x2, this run)."
+      }
+    },
+    {
+      "case_id": "KR-06-brocade-absent",
+      "origin": "known_regression",
+      "category": "missing information (out of scope)",
+      "expected_behaviour": "insufficient_evidence",
+      "grade": "pass",
+      "earlier_execution_errors": [],
+      "auto": {
+        "execution_outcome": "completed",
+        "error_class": null,
+        "attempt": 1,
+        "status": "insufficient_evidence",
+        "expected_status": "insufficient_evidence",
+        "status_matches_expected": true,
+        "status_matches_alternative": false,
+        "route": "document",
+        "route_ok": true,
+        "plan_action": "search",
+        "plan_source": "planner",
+        "selected_tool": "text_retrieval",
+        "search_query": "procédure de mise à jour du firmware des switches Brocade",
+        "rounds": 2,
+        "mcp_calls": 0,
+        "provider_calls": 3,
+        "call_budget": 3,
+        "within_call_limits": true,
+        "budget_exhausted": false,
+        "expected_groups": 0,
+        "groups_retrieved": 0,
+        "groups_sent": 0,
+        "expected_evidence_retrieved_all": true,
+        "expected_evidence_sent_all": true,
+        "units_sent": 52,
+        "units_omitted_budget": 0,
+        "units_screened_out": 0,
+        "claims": 0,
+        "cited_units": 0,
+        "distinct_cited": 0,
+        "citations_valid_ids": true,
+        "citations_provenance_ok": true,
+        "must_not_cite_hits": [],
+        "claims_citing_only_weak_sources": 0,
+        "weak_units_cited": [],
+        "degraded": true,
+        "degraded_error_kind": "rate_limit",
+        "images_sent": 0,
+        "planning_s": 0.83,
+        "retrieval_s": 0.69,
+        "maintenance_s": null,
+        "generation_s": 1.61,
+        "total_s": 3.14,
+        "wall_s": 3.7,
+        "cold_model_load": false,
+        "models_loaded_during_request": [],
+        "generation_prompt_tokens": 4423,
+        "generation_completion_tokens": 57,
+        "prompt_tokens_estimate": 6597,
+        "provider_model": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "fallback": null
+      },
+      "review": {
+        "grade": "pass",
+        "execution_mode": "degraded (round-2 Groq 429; validated round-1 result kept)",
+        "correctness": "correct abstention",
+        "completeness": "n/a (no Brocade procedure in the manual)",
+        "cited_supported": 0,
+        "cited_judged": 0,
+        "clarification_or_abstention": "honest insufficient_evidence ('non trouvé dans les preuves fournies'); generic wording, no invented procedure",
+        "unsupported_additions": "none",
+        "explanation": "The expected behaviour (insufficient_evidence) is met by the round-1 result. The optional second search did not run to completion; this does not change the correct abstention, but the answer is flagged as degraded."
+      }
+    },
+    {
+      "case_id": "KR-07-b03-history",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-08-fc-path-loss",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-01-prerequisites",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-02-controller-table",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-03-failover",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-04-october-incident",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-05-raid-missing",
+      "origin": "new",
+      "category": "missing information (explicitly unspecified)",
+      "expected_behaviour": "insufficient_evidence",
+      "grade": "execution_error",
+      "earlier_execution_errors": [],
+      "auto": {
+        "execution_outcome": "execution_error",
+        "error_class": "rate_limit",
+        "attempt": 1,
+        "status": "provider_error",
+        "expected_status": "insufficient_evidence",
+        "status_matches_expected": false,
+        "status_matches_alternative": false,
+        "route": "document",
+        "route_ok": true,
+        "plan_action": "search",
+        "plan_source": "planner",
+        "selected_tool": "text_retrieval",
+        "search_query": "niveau RAID protège les disques du SAN-LAB 2000",
+        "rounds": 1,
+        "mcp_calls": 0,
+        "provider_calls": 2,
+        "call_budget": 3,
+        "within_call_limits": true,
+        "budget_exhausted": false,
+        "expected_groups": 0,
+        "groups_retrieved": 0,
+        "groups_sent": 0,
+        "expected_evidence_retrieved_all": true,
+        "expected_evidence_sent_all": true,
+        "units_sent": 52,
+        "units_omitted_budget": 0,
+        "units_screened_out": 0,
+        "claims": 0,
+        "cited_units": 0,
+        "distinct_cited": 0,
+        "citations_valid_ids": true,
+        "citations_provenance_ok": true,
+        "must_not_cite_hits": [],
+        "claims_citing_only_weak_sources": 0,
+        "weak_units_cited": [],
+        "degraded": false,
+        "degraded_error_kind": null,
+        "images_sent": 0,
+        "planning_s": 0.72,
+        "retrieval_s": 0.4,
+        "maintenance_s": null,
+        "generation_s": 0.5,
+        "total_s": 1.62,
+        "wall_s": 2.13,
+        "cold_model_load": false,
+        "models_loaded_during_request": [],
+        "generation_prompt_tokens": 0,
+        "generation_completion_tokens": 0,
+        "prompt_tokens_estimate": 6374,
+        "provider_model": "openai/gpt-oss-20b",
+        "provider": "groq",
+        "fallback": null
+      },
+      "review": {
+        "grade": "execution_error",
+        "execution_mode": "failed (round-1 Groq 429)",
+        "explanation": "Round-1 generation was rate-limited (Groq asked to wait 46 s; the runner paused 65 s after a 3-call submission). No valid round-1 result existed, so the recovery correctly did not apply and the error is reported. Not retried (one run per case in this targeted check)."
+      }
+    },
+    {
+      "case_id": "NEW-06-fig01-caption",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "OPS-01-history",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "OPS-02-open-tickets",
+      "origin": "known_regression",
+      "grade": "not_run"
+    }
+  ]
+}

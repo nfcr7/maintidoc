@@ -1,0 +1,80 @@
+{
+  "b03": {
+    "question": "Le disque B03 a-t-il un antécédent ?",
+    "evidence_sent": [
+      "P04-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P09-TAB01-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00"
+    ],
+    "status": "insufficient_evidence",
+    "answer": {
+      "status": "insufficient_evidence",
+      "claims": [
+        {
+          "text": "Le disque B03 a-t-il un antécédent ?",
+          "citations": [
+            {
+              "id": "P07-TAB02-C00",
+              "quote": "Le disque B03 a-t-il un antecedent ? | INC-117, FIG-03",
+              "page": 7,
+              "type": "tableau",
+              "element_id": "P07-TAB02",
+              "document_id": "SAN-MAN-001",
+              "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+              "extraction_method": "native",
+              "table": {
+                "header": "ID | Question | Source attendue",
+                "header_label": "en-tête",
+                "rows": [
+                  "Q04 | Le disque B03 a-t-il un antecedent ? | INC-117, FIG-03"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "clarification_question": "Quel est le sens de l'antécédent dans le contexte du manuel ?",
+      "missing_information": "Il n'y a pas de preuve spécifique sur le sens ou la définition de l'antécédent dans le manuel.",
+      "ocr_warnings": []
+    },
+    "errors": [],
+    "calls": [
+      {
+        "attempt": "initial",
+        "seconds": 50.5,
+        "prompt_eval_count": 2490,
+        "eval_count": 168,
+        "done_reason": "stop",
+        "expected_prompt_tokens": 2486
+      }
+    ],
+    "drafts": [
+      "{\n  \"status\": \"insufficient_evidence\",\n  \"claims\": [\n    {\n      \"text\": \"Le disque B03 a-t-il un antécédent ?\",\n      \"citations\": [\n        {\n          \"id\": \"P07-TAB02-C00\",\n          \"quote\": \"Le disque B03 a-t-il un antecedent ? | INC-117, FIG-03\"\n        }\n      ]\n    }\n  ],\n  \"clarification_question\": \"Quel est le sens de l'antécédent dans le contexte du manuel ?\",\n  \"missing_information\": \"Il n'y a pas de preuve spécifique sur le sens ou la définition de l'antécédent dans le manuel.\"\n}"
+    ],
+    "budget": {
+      "prompt_tokens": 2486,
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "margin": 64,
+      "limit": 3008,
+      "omitted": []
+    },
+    "evidence_used": [
+      "P04-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P09-TAB01-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00"
+    ],
+    "seconds": 54.7,
+    "rendered": "Non trouvé dans les preuves fournies : Il n'y a pas de preuve spécifique sur le sens ou la définition de l'antécédent dans le manuel.\n- Le disque B03 a-t-il un antécédent ? [P07-TAB02-C00]"
+  }
+}

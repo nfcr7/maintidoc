@@ -1,0 +1,177 @@
+{
+ "seed": [
+  {
+   "check": "Qdrant maintidoc_text : copie par instantané (19 → 19 points), instantané supprimé du serveur de travail",
+   "ok": true,
+   "detail": "19/19"
+  },
+  {
+   "check": "Qdrant maintidoc_images : copie par instantané (6 → 6 points), instantané supprimé du serveur de travail",
+   "ok": true,
+   "detail": "6/6"
+  },
+  {
+   "check": "Import des données de travail (lecture seule) dans le volume de test : bases SQLite cohérentes, PDF vérifiés",
+   "ok": true,
+   "detail": "89fc60da008ae5996afb69426105ac694b1910d4ddc96c0d7eb5460\",\n    \"ingest_config\": \"b820b0bb2f11a023\",\n    \"counts\": {\n     \"text_points\": 1,\n     \"image_points\": 0,\n     \"page_extraction\": {\n      \"native\": [\n       1\n      ]\n     }\n    }\n   }\n  }\n ]\n}\nImport terminé. Source inchangée (lecture seule).\n"
+  },
+  {
+   "check": "Import relancé sur un volume non vide → refus (aucun écrasement)",
+   "ok": true,
+   "detail": "contient déjà des données (auth/auth.db, auth/document_policies.db, maintenance/maintenance.db, documents/). Aucun écrasement : restaurer une sauvegarde (docker/restore.py) ou utiliser un volume vide."
+  }
+ ],
+ "accounts": [
+  {
+   "check": "Comptes de test créés dans la COPIE de test (admin, technicien, lecteur)",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "checks": [
+  {
+   "check": "Services démarrés : backend /health et frontend /_stcore/health répondent",
+   "ok": true,
+   "detail": "0.4 s"
+  },
+  {
+   "check": "Contrôles de santé Docker : 3 services healthy",
+   "ok": true,
+   "detail": "['backend=healthy', 'frontend=healthy', 'qdrant=healthy']"
+  },
+  {
+   "check": "Frontend → backend par nom de service (http://backend:8000)",
+   "ok": true,
+   "detail": "{\"status\":\"ok\",\"auth_required\":true}"
+  },
+  {
+   "check": "Frontend : aucune clé Groq ni chemin de base dans l’environnement",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Frontend : aucun montage de données (/app sans data/)",
+   "ok": true,
+   "detail": "['app.py', 'docker', 'NODATA']"
+  },
+  {
+   "check": "Authentification : mauvais mot de passe refusé",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Authentification : requête sans jeton refusée",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "/status léger : aucun modèle chargé avant la première question, MCP connecté",
+   "ok": true,
+   "detail": "{'models_loaded': [], 'mcp': True}"
+  },
+  {
+   "check": "Politiques importées (copie) : SAN-MAN-001 visible du lecteur selon la politique existante",
+   "ok": true,
+   "detail": "{'docs': ['SAN-MAN-001'], 'policy': ['reader', 'technician']}"
+  },
+  {
+   "check": "Permission retirée (copie de test) → document absent et requête 404 ; politique rétablie",
+   "ok": true,
+   "detail": "404"
+  },
+  {
+   "check": "Recherche réelle (BGE-M3 + CLIP + Qdrant) sur SAN-MAN-001 : preuves renvoyées ; réponse SIMULÉE étiquetée",
+   "ok": true,
+   "detail": "{'status': 'answered', 'evidence': ['P07-TAB02-C00', 'P02-TAB01-C00', 'P03-TEXT-C00', 'P03-TAB01-C00', 'P02-TEXT-C00', 'P07-TAB03-C00'], 'seconds': 18.9}"
+  },
+  {
+   "check": "Figures : URL renvoyée et image PNG servie depuis le volume (chemin relatif conservé)",
+   "ok": true,
+   "detail": "{'figures': ['P02-IMG01', 'P03-IMG01', 'P05-IMG01'], 'bytes': 33610}"
+  },
+  {
+   "check": "MCP en lecture (sous-processus du backend) : historique DEMO-EQ-ARRAY-01, liste déterministe",
+   "ok": true,
+   "detail": "[{'tool': 'get_equipment_history', 'arguments': {'equipment_id': 'DEMO-EQ-ARRAY-01'}, 'attempted': True, 'status': 'ok', 'count': 3, 'truncated': False, 'limit': 50, 'demonstration_data': True, 'data_labels': ['DEMONSTRATION DATA'], 'seconds': 0.056, 'retrieved_at': '2026-12-08T19:12:37+00:00'}]"
+  },
+  {
+   "check": "Brouillon de ticket : statut pending, AUCUN ticket créé avant approbation",
+   "ok": true,
+   "detail": "{'status': 'pending'}"
+  },
+  {
+   "check": "Approbation explicite → ticket créé UNE fois (rejeu : même ticket, aucun doublon)",
+   "ok": true,
+   "detail": "{'ticket': 'DEMO-TCK-0005', 'count': (4, 5)}"
+  },
+  {
+   "check": "Téléversement TEST-DOCKER-001 (PDF texte) : ingéré (embeddings réels dans le conteneur)",
+   "ok": true,
+   "detail": "{'status': 200, 'text_points': 1, 'seconds': 1.7}"
+  },
+  {
+   "check": "Téléversement TEST-DOCKER-OCR (scan image seule) : ingéré (embeddings réels dans le conteneur)",
+   "ok": true,
+   "detail": "{'status': 200, 'text_points': 1, 'seconds': 13.4}"
+  },
+  {
+   "check": "OCR (PyMuPDF + tessdata fra/eng sous Linux) : page scannée extraite par OCR",
+   "ok": true,
+   "detail": "{\"ocr\": [1]}"
+  },
+  {
+   "check": "Texte OCR retrouvé par la recherche (P42 / trimestrielle dans l’unité citée)",
+   "ok": true,
+   "detail": "['SCAN TEST OCR    : pompe P42 maintenance trimestrielle']"
+  }
+ ],
+ "recreate": [
+  {
+   "check": "Recréation forcée des 3 conteneurs : comptes de test valides (connexion)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Documents de test et SAN-MAN-001 toujours listés",
+   "ok": true,
+   "detail": "['SAN-MAN-001', 'TEST-DOCKER-001', 'TEST-DOCKER-OCR']"
+  },
+  {
+   "check": "Politiques conservées",
+   "ok": true,
+   "detail": "{'SAN-MAN-001': ['reader', 'technician'], 'TEST-DOCKER-001': ['reader', 'technician']}"
+  },
+  {
+   "check": "Ticket et brouillon conservés",
+   "ok": true,
+   "detail": "{'ticket': 'DEMO-TCK-0005'}"
+  },
+  {
+   "check": "Vecteurs conservés (comptes de points identiques)",
+   "ok": true,
+   "detail": "{'maintidoc_text': 21, 'maintidoc_images': 7}"
+  }
+ ],
+ "backup": [
+  {
+   "check": "Sauvegarde : bases (API SQLite), documents, instantanés Qdrant, manifest",
+   "ok": true,
+   "detail": "{'backup': '/backups/20261208T191400Z', 'databases': {'auth/auth.db': 'ok', 'auth/document_policies.db': 'ok', 'maintenance/maintenance.db': 'ok'}, 'collections': {'maintidoc_images': {'points': 7}, 'maintidoc_text': {'points': 21}}, 'files': 6}"
+  },
+  {
+   "check": "Restauration sans --replace-existing sur données existantes → refus",
+   "ok": true,
+   "detail": "backend-run-ab469d304fe7 Created \nRefus : la cible contient déjà des données ; ajouter --replace-existing (l’état courant sera déplacé, pas supprimé)."
+  },
+  {
+   "check": "Restauration (--confirm --replace-existing) : bases, documents, collections Qdrant",
+   "ok": true,
+   "detail": "État courant déplacé dans /app/data/.pre-restore-20261208T191410Z\nQdrant maintidoc_images : 7 points (attendu 7)\nQdrant maintidoc_text : 21 points (attendu 21)\nRestauration terminée."
+  },
+  {
+   "check": "Après restauration : connexion et documents de test disponibles",
+   "ok": true,
+   "detail": "['SAN-MAN-001', 'TEST-DOCKER-001', 'TEST-DOCKER-OCR']"
+  }
+ ]
+}

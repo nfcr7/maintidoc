@@ -1,0 +1,57 @@
+[
+ {
+  "check": "EN SERVICE : /voice/transcribe sans jeton → 401",
+  "ok": true,
+  "detail": "401"
+ },
+ {
+  "check": "EN SERVICE : /voice/transcribe jeton invalide → 401",
+  "ok": true,
+  "detail": "401"
+ },
+ {
+  "check": "EN SERVICE : /query sans jeton → 401 (inchangé)",
+  "ok": true,
+  "detail": "401"
+ },
+ {
+  "check": "ISOLÉE : /status annonce la dictée (Groq whisper-large-v3-turbo)",
+  "ok": true,
+  "detail": "{'available': True, 'provider': 'groq', 'model': 'whisper-large-v3-turbo', 'max_seconds': 30.0, 'max_bytes': 1500000}"
+ },
+ {
+  "check": "ISOLÉE : enregistrement vide → 422 (aucun appel Groq)",
+  "ok": true,
+  "detail": "{\"detail\":{\"code\":\"empty_audio\",\"message\":\"Enregistrement vide : aucun son reçu.\"}}"
+ },
+ {
+  "check": "ISOLÉE : mauvais type → 415",
+  "ok": true,
+  "detail": "415"
+ },
+ {
+  "check": "ISOLÉE : vraie transcription Groq (technicien)",
+  "ok": true,
+  "detail": "200 {'text': \"Que signifie l'evoient orange sur l'e-san lab 2000 ?\", 'model': 'whisper-large-v3-turbo', 'audio_seconds': 5.7, 'seconds': 15.0} en 14.3 s"
+ },
+ {
+  "check": "ISOLÉE : réponse sans clé ni audio",
+  "ok": true,
+  "detail": "['audio_seconds', 'model', 'seconds', 'text']"
+ },
+ {
+  "check": "ISOLÉE : lecteur autorisé (permission query)",
+  "ok": true,
+  "detail": "200"
+ },
+ {
+  "check": "ISOLÉE : question française → réponse avec sources",
+  "ok": true,
+  "detail": "needs_clarification · None None · 65 s · 3 lignes du tableau ont la valeur « Orange » dans la colonne « Etat » : AL-01, AL-02, AL-04. La question ne permet pas d [P05-TAB01-C00/R1,P05-TAB01-C00/R2,P05-TAB01-C00/R4] | Code AL-01 — Etat : Orange ; Signification pour le simulateur : Chemin FC degrade ; Reponse documentaire : Verifier DIAG [P05-TAB01-C00/R1] | Code AL-02 — Etat : Orange ; Significatio"
+ },
+ {
+  "check": "ISOLÉE : journal = issue et durée, jamais le texte",
+  "ok": true,
+  "detail": "['2026-12-13 21:17:48,767 maintidoc.api INFO voice.transcribe user=usr_020961d209b628fc8d6462be outcome=ok audio_s=5.7 total_s=15.0', '2026-12-13 21:17:57,639 maintidoc.api INFO voice.transcribe user=usr_ca4e1270c735509da36c6cb7 outcome=ok audio_s=5.7 total_s=8.7']"
+ }
+]

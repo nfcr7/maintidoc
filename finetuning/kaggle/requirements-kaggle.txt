@@ -1,0 +1,9 @@
+# Kaggle session only. Do NOT install these in MaintiDoc's .venv.
+# torch is deliberately absent: the notebook keeps the CUDA build that Kaggle provides.
+transformers==5.24.1
+trl==1.19.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+tokenizers==0.23.3
+safetensors==0.8.0

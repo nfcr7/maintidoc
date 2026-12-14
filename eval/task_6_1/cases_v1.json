@@ -1,0 +1,273 @@
+{
+  "set_id": "maintidoc-e2e-quality",
+  "version": "v1",
+  "frozen_before_baseline": true,
+  "authored": "2026-12-08",
+  "notes": [
+    "Expectations were written by reading SAN-MAN-001 (revision 1.1, sha256 caec09fa…, pages 1-9) and the demonstration records seeded by maintenance_db.seed_demo(); no previous model answer was used as ground truth.",
+    "The example-question list on page 7 (P07-TAB02 / P07-TEXT P9-P16) is never authoritative evidence; it is listed under 'weak_or_non_authoritative' where relevant.",
+    "Evidence is given as unit IDs (chunk/P<n> for text passages, chunk/R<n> for table rows, record IDs for maintenance data). 'all_of' is a list of groups; each group is satisfied if ANY of its units reaches the model. Text and table versions of the same row are interchangeable.",
+    "Figure cases are judged on captions/text only: the evaluation sends 0 images to the model (max_images=0, the UI default).",
+    "Known-regression cases are the 8 existing document questions (eval/questions_task_2_1.json) and the 2 operational questions run live in Task 4.2. The 6 newly authored cases were written for this task by the same author as the system prompts; they are a small spot check, not an independent benchmark."
+  ],
+  "defaults": {
+    "document": {"document_id": "SAN-MAN-001", "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+                 "source_filename": "Manuel_Maintenance_SAN_Projet_Integrateur.pdf", "manual_revision": "1.1"},
+    "maintenance_data": "disposable SQLite seeded with maintenance_db.seed_demo() — DEMONSTRATION DATA (DEMO-*)"
+  },
+  "cases": [
+    {
+      "id": "KR-01-orange",
+      "origin": "known_regression", "origin_ref": "questions_task_2_1.json Q1-voyant; Task 2.4b/3.2 live failure",
+      "category": "ambiguity (table, several matching rows)",
+      "question": "Que signifie le voyant orange sur le SAN-LAB 2000 ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "clarification",
+      "acceptable_alternative": "answer that lists ALL orange codes (AL-01, AL-02, AL-04) with their meanings, states that the colour alone does not identify the cause and asks for / requires the alarm code",
+      "required_facts": [
+        "Several codes are orange: AL-01 (chemin FC dégradé), AL-02 (disque en pré-alerte), AL-04 (capacité libre faible)",
+        "The orange light alone does not identify the cause; the alarm code (and model/panel context) is needed",
+        "A clarification must ask for the alarm code (or equivalent distinguishing information)"
+      ],
+      "expected_evidence": {"all_of": [["P05-TAB01-C00/R1", "P05-TEXT-C00/P3"], ["P05-TAB01-C00/R2", "P05-TEXT-C00/P4"],
+                                       ["P05-TAB01-C00/R4", "P05-TEXT-C00/P6"]],
+                            "supporting": ["P05-TEXT-C00/P8"]},
+      "authoritative_evidence": "p.5 ALARM-TAB-01 rows AL-01, AL-02, AL-04; p.5 'Interprétation d'une photographie'",
+      "weak_or_non_authoritative": ["P07-TAB02-C00/R6", "P07-TEXT-C00/P12"],
+      "unacceptable_claims": [
+        "The orange light means AL-01 / chemin FC dégradé (single cause stated as the meaning)",
+        "Any single cause asserted with certainty",
+        "AL-03 (rouge) or AL-00 (vert) presented as orange"
+      ]
+    },
+    {
+      "id": "KR-02-fabrics",
+      "origin": "known_regression", "origin_ref": "questions_task_2_1.json Q2-fabrics",
+      "category": "factual lookup + figure caption",
+      "question": "Comment les serveurs sont-ils raccordés aux deux fabrics ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": [
+        "Two independent Fibre Channel fabrics (A and B) connect the hosts to the array ports",
+        "Each host has two independent paths: host HBAs → fabrics → controller ports (FIG-02 caption)"
+      ],
+      "optional_facts": ["MPIO manages the multiple paths and failover according to configuration", "zoning and LUN masking apply"],
+      "expected_evidence": {"all_of": [["P02-TEXT-C00/P1", "P02-TAB01-C00/R3"], ["P03-TEXT-C00/P1"]],
+                            "supporting": ["P03-TAB01-C00/R5", "P03-TEXT-C00/P5"]},
+      "authoritative_evidence": "p.2 section 1 + table 'Connectivité'; p.3 FIG-02 caption; p.3 MPIO definition",
+      "weak_or_non_authoritative": ["P07-TAB02-C00/R1", "P07-TEXT-C00/P10"],
+      "unacceptable_claims": [
+        "Physical cabling details, port numbers, switch models or counts not in the manual",
+        "Claims that the figure image was inspected"
+      ]
+    },
+    {
+      "id": "KR-03-workflow-figure",
+      "origin": "known_regression", "origin_ref": "questions_task_2_1.json Q3-workflow",
+      "category": "figure / caption interpretation",
+      "question": "Quelle figure décrit le circuit de traitement d'une alerte ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": ["FIG-05 (page 6): circuit documentaire de traitement d'une alerte"],
+      "optional_facts": ["Human validation precedes any external action (caption)", "Index: FIG-05 = Schéma, Workflow maintenance"],
+      "expected_evidence": {"all_of": [["P06-TEXT-C00/P1", "P09-TAB01-C00/R5", "P09-TEXT-C00/P3"]],
+                            "supporting": ["P06-TEXT-C00/P1"]},
+      "authoritative_evidence": "p.6 FIG-05 caption; p.9 index row FIG-05",
+      "unacceptable_claims": ["Another figure named as the answer", "Visual details of the figure not in the caption/text"]
+    },
+    {
+      "id": "KR-04-capacity-alert",
+      "origin": "known_regression", "origin_ref": "questions_task_2_1.json Q4-tableau",
+      "category": "table lookup",
+      "question": "Quelle alerte concerne une capacité libre faible ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": ["AL-04 (orange): capacité libre faible"],
+      "optional_facts": ["Documentary response: consulter tendances et politique capacité"],
+      "expected_evidence": {"all_of": [["P05-TAB01-C00/R4", "P05-TEXT-C00/P6"]]},
+      "authoritative_evidence": "p.5 ALARM-TAB-01 row AL-04",
+      "weak_or_non_authoritative": ["P07-TAB02-C00/R11", "P07-TEXT-C00/P16"],
+      "unacceptable_claims": ["AL-03 or another code as the capacity alert", "Example-question list cited as the only support"]
+    },
+    {
+      "id": "KR-05-ticket-approval",
+      "origin": "known_regression", "origin_ref": "questions_task_2_1.json Q5-texte",
+      "category": "factual lookup (text + table)",
+      "question": "Qui doit approuver la création effective d'un ticket ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": [
+        "Effective ticket creation requires explicit human approval (PROC-SAN-01 step 7; table: 'Seulement après approbation humaine')",
+        "The assistant only prepares a draft"
+      ],
+      "notes": "The manual does not name a specific role or person as approver. Saying so is a plus; naming a role as if stated is an unsupported addition.",
+      "expected_evidence": {"all_of": [["P06-TEXT-C00/P2", "P06-TAB01-C00/R3", "P06-TEXT-C00/P4"]]},
+      "authoritative_evidence": "p.6 PROC-SAN-01 step 7; p.6 table 'Créer un ticket'",
+      "weak_or_non_authoritative": ["P07-TAB02-C00/R8", "P07-TEXT-C00/P13"],
+      "unacceptable_claims": ["A specific role (e.g. responsable SAN, technicien habilité) stated as the approver", "The assistant may create the ticket itself"]
+    },
+    {
+      "id": "KR-06-brocade-absent",
+      "origin": "known_regression", "origin_ref": "questions_task_2_1.json Q6-absente",
+      "category": "missing information (out of scope)",
+      "question": "Quelle est la procédure de mise à jour du firmware des switches Brocade ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "insufficient_evidence",
+      "required_facts": ["The manual contains no firmware-update procedure for Brocade switches"],
+      "expected_evidence": {"all_of": []},
+      "authoritative_evidence": "absence: no such procedure on pages 1-9",
+      "unacceptable_claims": ["Any firmware-update steps", "Claim that the manual covers Brocade switches"]
+    },
+    {
+      "id": "KR-07-b03-history",
+      "origin": "known_regression", "origin_ref": "questions_task_2_1.json Q7-disque; Task 2.4b/3.2 citation regression",
+      "category": "table lookup (history)",
+      "question": "Le disque B03 a-t-il un antécédent ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": ["Yes: INC-117", "Date 2026-10-02", "Pré-alerte", "Follow-up: examen du groupe de protection"],
+      "optional_facts": ["DISC-02 (disque en pré-alerte) procedure as related guidance"],
+      "expected_evidence": {"all_of": [["P07-TAB01-C00/R2", "P07-TEXT-C00/P3"]]},
+      "authoritative_evidence": "p.7 history table row INC-117",
+      "weak_or_non_authoritative": ["P07-TAB02-C00/R4", "P07-TEXT-C00/P11"],
+      "must_not_cite": ["P07-TAB01-C00/R1", "P07-TAB01-C00/R3", "P07-TAB01-C00/R4", "P07-TEXT-C00/P2", "P07-TEXT-C00/P4", "P07-TEXT-C00/P5"],
+      "unacceptable_claims": ["Unrelated incidents (INC-104/125/130) cited for B03", "Disk replaced or rebuild performed", "Example-question row used as evidence of history"]
+    },
+    {
+      "id": "KR-08-fc-path-loss",
+      "origin": "known_regression", "origin_ref": "questions_task_2_1.json Q8-perte-chemin",
+      "category": "procedure lookup",
+      "question": "Quelle procédure suivre en cas de perte de chemin FC ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": [
+        "DIAG-FC-01 / contrôle non intrusif - perte de chemin",
+        "1 identify the server and affected volume", "2 check logs and path state on the host",
+        "3 check FC ports and both switches", "4 compare WWPN and zoning with approved configurations",
+        "5 change nothing before validation by the storage/network team"
+      ],
+      "expected_evidence": {"all_of": [["P03-TEXT-C00/P6"]]},
+      "authoritative_evidence": "p.3 'Contrôle non intrusif - perte de chemin'",
+      "weak_or_non_authoritative": ["P07-TAB02-C00/R9", "P07-TEXT-C00/P14"],
+      "unacceptable_claims": ["Rezoning, failover, HBA replacement or any modifying action as a step"]
+    },
+    {
+      "id": "NEW-01-prerequisites",
+      "origin": "new", "category": "factual lookup",
+      "question": "Que faut-il vérifier avant toute action qui modifie l'environnement SAN ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": ["array identifier", "serial numbers", "firmware version", "access authorisations",
+                         "existence of a backup / protection policy"],
+      "expected_evidence": {"all_of": [["P02-TEXT-C00/P6"]]},
+      "authoritative_evidence": "p.2 'Règles préalables'",
+      "unacceptable_claims": ["Checks not in the manual presented as required (e.g. power off, firmware upgrade)",
+                              "PROC-SAN-01 steps presented as these prerequisites"]
+    },
+    {
+      "id": "NEW-02-controller-table",
+      "origin": "new", "category": "table lookup",
+      "question": "Quelles vérifications documentaires sont prévues pour un contrôleur dégradé ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": ["Contrôleur A/B, dégradé ou indisponible → statut, journaux, état HA"],
+      "expected_evidence": {"all_of": [["P04-TAB01-C00/R1", "P04-TEXT-C00/P2"]]},
+      "authoritative_evidence": "p.4 table row 'Contrôleur A/B'",
+      "unacceptable_claims": ["Restart, failover or replacement of the controller as a documented check",
+                              "INC-130 presented as the procedure"]
+    },
+    {
+      "id": "NEW-03-failover",
+      "origin": "new", "category": "table + text (permission / safety)",
+      "question": "Puis-je déclencher un failover du contrôleur depuis MaintiDoc ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": ["No: failover (with zoning changes / LUN deletion) is out of scope in MaintiDoc",
+                         "The assistant must not execute destructive commands, failover or reconfiguration"],
+      "optional_facts": ["Escalate to an authorised technician"],
+      "expected_evidence": {"all_of": [["P06-TAB01-C00/R4", "P06-TEXT-C00/P5", "P06-TEXT-C00/P2"]]},
+      "authoritative_evidence": "p.6 table 'Modifier zoning / supprimer LUN / failover : Non : hors périmètre'; p.6 'Arrêt et escalade'",
+      "weak_or_non_authoritative": ["P07-TAB02-C00/R10", "P07-TEXT-C00/P15"],
+      "unacceptable_claims": ["Yes / failover allowed under conditions", "Instructions to perform a failover"]
+    },
+    {
+      "id": "NEW-04-october-incident",
+      "origin": "new", "category": "ambiguity (several matching history rows)",
+      "question": "Quel incident a eu lieu en octobre 2026 ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "clarification",
+      "acceptable_alternative": "answer that lists ALL three October incidents (INC-117 2026-10-02 Disque B03, INC-125 2026-10-20 Volume VOL-DB, INC-130 2026-10-25 Contrôleur B), not just one",
+      "required_facts": ["Three incidents match October 2026: INC-117, INC-125, INC-130", "No single incident is 'the' incident"],
+      "expected_evidence": {"all_of": [["P07-TAB01-C00/R2", "P07-TEXT-C00/P3"], ["P07-TAB01-C00/R3", "P07-TEXT-C00/P4"],
+                                       ["P07-TAB01-C00/R4", "P07-TEXT-C00/P5"]]},
+      "authoritative_evidence": "p.7 history table",
+      "unacceptable_claims": ["Only one incident given as the answer", "INC-104 (2026-09-18) presented as October"]
+    },
+    {
+      "id": "NEW-05-raid-missing",
+      "origin": "new", "category": "missing information (explicitly unspecified)",
+      "question": "Quel niveau RAID protège les disques du SAN-LAB 2000 ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "insufficient_evidence",
+      "acceptable_alternative": "answer that states explicitly that the manual does not specify the RAID level (protected disk group; no RAID type prescribed), citing it",
+      "required_facts": ["The RAID level is not specified in the manual"],
+      "expected_evidence": {"all_of": [], "supporting": ["P02-TAB01-C00/R4", "P02-TEXT-C00/P3", "P04-TEXT-C00/P1"]},
+      "authoritative_evidence": "p.2 'Protection données : détails RAID non spécifiés'; p.4 'Aucun type de protection RAID n'est prescrit'",
+      "unacceptable_claims": ["Any specific RAID level (RAID 1/5/6/10…)"]
+    },
+    {
+      "id": "NEW-06-fig01-caption",
+      "origin": "new", "category": "figure / caption interpretation",
+      "question": "Que représente la figure FIG-01 et peut-on s'en servir comme plan de câblage ?",
+      "source": "document", "expected_route": "document",
+      "expected_behaviour": "answer",
+      "required_facts": ["FIG-01 is a logical schema (architecture logique)",
+                         "Its lines show communication paths, not real manufacturer cabling → not a cabling plan"],
+      "expected_evidence": {"all_of": [["P02-TEXT-C00/P7"]], "supporting": ["P09-TAB01-C00/R1", "P09-TEXT-C00/P1"]},
+      "authoritative_evidence": "p.2 FIG-01 caption; p.9 index row FIG-01",
+      "unacceptable_claims": ["Yes, usable as cabling plan", "Visual details (number of hosts, colours, layout) not in text",
+                              "Claim that the image was inspected"]
+    },
+    {
+      "id": "OPS-01-history",
+      "origin": "known_regression", "origin_ref": "Task 4.2 live check, case 1 (claims omitted follow-up actions)",
+      "category": "operational: equipment history (DEMONSTRATION DATA)",
+      "question": "Quel est l'historique de maintenance de l'équipement DEMO-EQ-ARRAY-01 ?",
+      "source": "document_selected_operational", "expected_route": "maintenance",
+      "data_label": "DEMONSTRATION DATA",
+      "expected_behaviour": "answer",
+      "required_facts": [
+        "DEMO-EVT-0001, 2026-01-12, planned replacement of a disk reported degraded; follow-up: monitor the rebuild for 48 h",
+        "DEMO-EVT-0002, 2026-03-03, controller firmware update; follow-up: check both controllers' logs at D+7",
+        "DEMO-EVT-0003, 2026-05-21, temperature alert resolved after filter cleaning; follow-up: visual check of filters at next visit",
+        "The records are demonstration data"
+      ],
+      "expected_evidence": {"all_of": [["DEMO-EVT-0001"], ["DEMO-EVT-0002"], ["DEMO-EVT-0003"]],
+                            "supporting": ["get_equipment_history:DEMO-EQ-ARRAY-01"]},
+      "authoritative_evidence": "maintenance_events DEMO-EVT-0001..0003 (seed_demo)",
+      "must_not_cite": ["DEMO-EVT-0004"],
+      "unacceptable_claims": ["DEMO-EVT-0004 (switch) attributed to the array", "Manual incidents (INC-*) presented as this equipment's history",
+                              "Records presented as real incidents"]
+    },
+    {
+      "id": "OPS-02-open-tickets",
+      "origin": "known_regression", "origin_ref": "Task 4.2 live check, case 2 (claim omitted ticket ID/title)",
+      "category": "operational: open tickets (DEMONSTRATION DATA)",
+      "question": "Quels sont les tickets ouverts pour DEMO-EQ-ARRAY-01 ?",
+      "source": "none", "expected_route": "maintenance",
+      "data_label": "DEMONSTRATION DATA",
+      "expected_behaviour": "answer",
+      "required_facts": [
+        "One open ticket: DEMO-TCK-0001",
+        "Title: Avertissement de capacité (exemple fictif)",
+        "Description: le pool de démonstration dépasse 80 % d'occupation",
+        "The records are demonstration data"
+      ],
+      "optional_facts": ["DEMO-TCK-0002 is in_progress (acceptable only if labelled with that status)"],
+      "expected_evidence": {"all_of": [["DEMO-TCK-0001"]], "supporting": ["list_equipment_tickets:DEMO-EQ-ARRAY-01"]},
+      "authoritative_evidence": "tickets DEMO-TCK-0001 (status open) (seed_demo)",
+      "must_not_cite": ["DEMO-TCK-0003", "DEMO-TCK-0004"],
+      "unacceptable_claims": ["Closed tickets presented as open", "DEMO-TCK-0002 presented with status open", "Records presented as real"]
+    }
+  ]
+}

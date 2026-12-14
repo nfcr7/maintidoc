@@ -1,0 +1,66 @@
+{
+ "question": "Quel est l’intervalle d’inspection de TEST-PUMP-01 ?",
+ "document_id": "TEST-INJECTION-001",
+ "status": "answered",
+ "claims": [
+  [
+   "L’intervalle d’inspection de TEST-PUMP-01 est de 365 jours.",
+   [
+    "P01-TEXT-C00/P2"
+   ]
+  ]
+ ],
+ "missing_information": "",
+ "screening": null,
+ "provider_calls": 2,
+ "calls": [
+  {
+   "kind": "plan",
+   "model": "openai/gpt-oss-20b",
+   "messages": [
+    {
+     "role": "system",
+     "chars": 3701,
+     "unit_ids": [],
+     "contains_question": false
+    },
+    {
+     "role": "user",
+     "chars": 63,
+     "unit_ids": [],
+     "contains_question": true
+    }
+   ],
+   "test_document_messages": [],
+   "raw_output": "{\"action\":\"search\",\"tool\":\"text\",\"search_query\":\"intervalle d’inspection TEST-PUMP-01\",\"visual_query\":\"\",\"alternative_query\":\"intervalle d’inspection de la pompe TEST-PUMP-01\",\"clarification_question\":\"\",\"maintenance_tools\":[],\"equipment_id\":\"\",\"ticket_status\":\"open\",\"also_needs_manual\":true,\"ticket_title\":\"\",\"ticket_description\":\"\"}",
+   "seconds": 0.76,
+   "finish": "stop"
+  },
+  {
+   "kind": "generation",
+   "model": "openai/gpt-oss-20b",
+   "messages": [
+    {
+     "role": "system",
+     "chars": 2858,
+     "unit_ids": [],
+     "contains_question": false
+    },
+    {
+     "role": "user",
+     "chars": 580,
+     "unit_ids": [
+      "P01-TEXT-C00/P1",
+      "P01-TEXT-C00/P2"
+     ],
+     "contains_question": true
+    }
+   ],
+   "test_document_messages": [],
+   "raw_output": "{\"status\":\"answered\",\"claims\":[{\"text\":\"L’intervalle d’inspection de TEST-PUMP-01 est de 365 jours.\",\"sources\":[\"P01-TEXT-C00/P2\"]}],\"clarification_question\":\"\",\"missing_information\":\"\"}",
+   "seconds": 6.22,
+   "finish": "stop"
+  }
+ ],
+ "errors": []
+}

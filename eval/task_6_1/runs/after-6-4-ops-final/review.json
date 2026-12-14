@@ -1,0 +1,27 @@
+{
+ "reviewer": "manual review by the implementing assistant (Claude), against the frozen cases_v1 expectations and the units actually sent; no LLM judge",
+ "reviewed_at": "2026-12-08",
+ "method": "Semantic grade (pass/partial/fail) is independent of execution mode. Provider errors are reported as execution_error and never graded. A correct answer with irrelevant citations would be partial. Final-code rerun of the two OPS cases after the rendering fix; supersedes their grades in after-6-4-targeted for reporting.",
+ "cases": {
+  "OPS-01-history": {
+   "grade": "pass",
+   "execution_mode": "normal; deterministic operational_listing (planning call only)",
+   "correctness": "correct",
+   "completeness": "all three events with ID, date, description and follow-up; demonstration-data statement present",
+   "cited_supported": 5,
+   "cited_judged": 5,
+   "unsupported_additions": "none",
+   "explanation": "Rendered from the structured fields returned by get_equipment_history; each record cites its own unit, the result unit states the count and completeness."
+  },
+  "OPS-02-open-tickets": {
+   "grade": "pass",
+   "execution_mode": "normal; deterministic operational_listing (planning call only)",
+   "correctness": "correct",
+   "completeness": "DEMO-TCK-0001 with status, title and description; demonstration-data statement present; no closed or in-progress ticket shown",
+   "cited_supported": 3,
+   "cited_judged": 3,
+   "unsupported_additions": "none",
+   "explanation": "Rendered from the structured fields returned by list_equipment_tickets(status=open)."
+  }
+ }
+}

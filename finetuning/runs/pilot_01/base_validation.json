@@ -1,0 +1,69 @@
+{
+  "conditions": {
+    "model": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "base_fingerprint": "ce782d42647336506585c067bc1434be2447052533bd705f0f7682e1c40940e4",
+    "dtype": "torch.float32",
+    "attention": "sdpa",
+    "generation": {
+      "do_sample": false,
+      "max_new_tokens": 1024,
+      "repetition_penalty": 1.0,
+      "use_cache": true,
+      "eos_token_id": [
+        151645,
+        151643
+      ],
+      "pad_token_id": 151643
+    },
+    "environment": {
+      "gpu": "Tesla T4",
+      "vram_gb": 14.6,
+      "cuda": "13.0",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "numpy": "2.1.3",
+      "transformers": "5.24.1",
+      "trl": "1.19.0",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "datasets": "5.2.0",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0"
+    }
+  },
+  "answers": [
+    {
+      "id": "M03",
+      "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Oui, le moteur peut être mis en service sans regraissage.\",\n      \"sources\": [\"P06-TAB01-C00/R1\"]\n    },\n    {\n      \"text\": \"Le stockage maximal du moteur est de 3 ans.\",\n      \"sources\": [\"P06-TEXT-C05/P1\"]\n    },\n    {\n      \"text\": \"Après 3 ans de stockage, les roulements doivent être remplacés.\",\n      \"sources\": [\"P06-TEXT-C05/P1\"]\n    }\n  ],\n  \"status\": \"answered\",\n  \"clarification_question\": \"La durée de stockage mentionnée dans le tableau est-elle applicable à tous les roulements ou seulement à certains ?\"\n}",
+      "finish": "stop",
+      "new_tokens": 174,
+      "seconds": 11.7,
+      "prompt_sha256": "a6c2133aeedcf0106d08af3fdfc17f076773fe8c3c06ad1272876ea5fb4bcda9"
+    },
+    {
+      "id": "M04",
+      "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Le moteur LSES doit être regraissé avant sa mise en service.\",\n      \"sources\": [\"P06-TAB01-C00/R2\"]\n    },\n    {\n      \"text\": \"Le roulement doit être démonté, nettoyé et remplacé complète-ment si le moteur a été stocké plus de 5 ans.\",\n      \"sources\": [\"P06-TAB01-C00/R4\"]\n    },\n    {\n      \"text\": \"Le roulement doit être regraisser complètement si le moteur a été stocké plus de 1 an.\",\n      \"sources\": [\"P06-TAB01-C00/R3\"]\n    },\n    {\n      \"text\": \"Le moteur peut être mis en service sans regraissage si le stockage est inférieur à 1 an.\",\n      \"sources\": [\"P06-TAB01-C00/R2\"]\n    }\n  ],\n  \"clarification_question\": \"Quelle est la durée de stockage exacte du moteur LSES ?\",\n  \"status\": \"answered\"\n}",
+      "finish": "stop",
+      "new_tokens": 250,
+      "seconds": 14.1,
+      "prompt_sha256": "92901e23b7e6373f1effb74f1c94fd7c7be83a9085281eb0d91779381863da32"
+    },
+    {
+      "id": "P11",
+      "text": "{\n  \"claims\": [\n    {\n      \"text\": \"La température des paliers ne doit pas dépasser 90 °C (mesurée à l'extérieur sur le support de palier).\",\n      \"sources\": [\"P52-TEXT-C00/P2\"]\n    }\n  ],\n  \"status\": \"answered\",\n  \"clarification_question\": \"Est-ce que la température des paliers est mesurée à l'extérieur ou à l'intérieur du support de palier ?\"\n}",
+      "finish": "stop",
+      "new_tokens": 113,
+      "seconds": 7.4,
+      "prompt_sha256": "98574d7c8ecb77f894f6da7d099cc492e88fef6c6605068669785c5040117c8e"
+    },
+    {
+      "id": "P13",
+      "text": "{\n  \"claims\": [\n    {\n      \"text\": \"Le temps de commutation entre étoile et triangle doit être aussi court que possible.\",\n      \"source\": \"P38-TEXT-C00/P1\"\n    },\n    {\n      \"text\": \"Pour un moteur de 37 kW, le temps de commutation doit être réglé à moins de 5 secondes.\",\n      \"source\": \"P38-TAB01-C00/R3\"\n    }\n  ],\n  \"clarification_question\": \"Quel est le temps de commutation requis pour un moteur de 37 kW ?\",\n  \"status\": \"answered\"\n}",
+      "finish": "stop",
+      "new_tokens": 141,
+      "seconds": 8.6,
+      "prompt_sha256": "b3318302bdc770dc7c30a239997f98540a97934efe9c11b65b722a848256cf08"
+    }
+  ]
+}

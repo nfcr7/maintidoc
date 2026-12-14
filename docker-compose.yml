@@ -1,0 +1,130 @@
+﻿# MaintiDoc — déploiement local (tâche 7.1) : Qdrant + backend FastAPI + frontend Streamlit.
+# Nom de projet FIXÉ : le volume Qdrant existant reste mantidoc_youssef_qdrant_storage (jamais un volume vide neuf).
+# Ne JAMAIS utiliser `docker compose down -v` (supprime les volumes : vecteurs, documents, comptes, tickets).
+# Ports publiés sur 127.0.0.1 seulement ; MCP n'est pas exposé (sous-processus du backend).
+name: mantidoc_youssef
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"   # HTTP, accessible uniquement en local (outils CLI Windows existants)
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:   # l'image n'a ni curl ni wget : connexion TCP locale (aucune requête lourde)
+      test: ["CMD", "bash", "-c", ":> /dev/tcp/127.0.0.1/6333"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    mem_limit: 1g
+
+  backend:
+    build: {context: ., target: backend}
+    image: maintidoc-backend:9.1
+    restart: unless-stopped
+    depends_on:
+      qdrant: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      # Seuls identifiants transmis : clé et modèle Groq, lus dans l'environnement ou le .env du projet
+      # (interpolation Compose). Jamais au frontend.
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      MAINTIDOC_GROQ_MODEL: ${MAINTIDOC_GROQ_MODEL:-}
+      # Ollama reste sur l'hôte Windows (aucun conteneur Ollama).
+      MAINTIDOC_OLLAMA_URL: ${MAINTIDOC_OLLAMA_URL:-http://host.docker.internal:11434}
+      MAINTIDOC_SESSION_TTL_MINUTES: ${MAINTIDOC_SESSION_TTL_MINUTES:-480}
+      HF_HOME: /models/huggingface
+      MAINTIDOC_TESSDATA: /opt/tessdata
+      MAINTIDOC_OPS_LOG_DIR: /app/ops
+      MAINTIDOC_OPS_LOG_MAX_BYTES: ${MAINTIDOC_OPS_LOG_MAX_BYTES:-1000000}
+      MAINTIDOC_OPS_LOG_BACKUPS: ${MAINTIDOC_OPS_LOG_BACKUPS:-5}
+      MAINTIDOC_OPS_WINDOW: ${MAINTIDOC_OPS_WINDOW:-500}
+    volumes:
+      - maintidoc_data:/app/data          # documents (PDF, images, versions), comptes, politiques, maintenance
+      - maintidoc_models:/models          # cache Hugging Face (BGE-M3, CLIP, tokenizer Qwen3 ; reranker facultatif)
+      - ./tessdata:/opt/tessdata:ro       # langues OCR fra/eng (fichiers existants du projet)
+      - ./docker-backups:/backups         # sauvegardes (docker/backup.py), côté hôte
+      - maintidoc_ops:/app/ops            # tâche 7.2 : journal opérationnel rotatif (aucun contenu de requête)
+    mem_limit: 5g
+    cpus: 4
+
+  frontend:
+    build: {context: ., target: frontend}
+    image: maintidoc-frontend:9.1
+    restart: unless-stopped
+    depends_on:
+      backend: {condition: service_healthy}
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      MAINTIDOC_API_URL: http://backend:8000   # nom de service, jamais localhost
+      # Style « clair professionnel » : thème Streamlit uniquement (aucun changement de code).
+      # Retour à l'ancien style : supprimer ces lignes STREAMLIT_THEME_* puis `docker compose up -d frontend`.
+      STREAMLIT_THEME_BASE: light
+      STREAMLIT_THEME_PRIMARY_COLOR: "#1E5BB8"
+      STREAMLIT_THEME_BACKGROUND_COLOR: "#FFFFFF"
+      STREAMLIT_THEME_SECONDARY_BACKGROUND_COLOR: "#F3F6FA"
+      STREAMLIT_THEME_TEXT_COLOR: "#1F2937"
+      STREAMLIT_THEME_LINK_COLOR: "#1E5BB8"
+      STREAMLIT_THEME_BORDER_COLOR: "#D9E1EC"
+      STREAMLIT_THEME_SHOW_WIDGET_BORDER: "true"
+      STREAMLIT_THEME_BASE_RADIUS: "0.5rem"
+      STREAMLIT_THEME_BUTTON_RADIUS: "0.5rem"
+      STREAMLIT_THEME_FONT: sans-serif
+      STREAMLIT_THEME_SIDEBAR_BACKGROUND_COLOR: "#EEF3FA"
+    mem_limit: 768m
+
+  # Préparation UNIQUE du cache de modèles (profil « setup », jamais lancé par `up`) : copie depuis le cache
+  # Hugging Face de l'hôte (lecture seule), téléchargement seulement avec --allow-download.
+  models-init:
+    profiles: ["setup"]
+    image: maintidoc-backend:9.1
+    entrypoint: ["python", "docker/prepare_models.py"]
+    command: ["--source", "/host-hf-cache"]
+    environment:
+      HF_HOME: /models/huggingface
+    volumes:
+      - maintidoc_models:/models
+      - ${MAINTIDOC_HOST_HF_CACHE:-./.no-host-hf-cache}:/host-hf-cache:ro
+
+  # Tâche 7.2 — suivi d'expériences FACULTATIF (profil « tracking ») : jamais démarré par `docker compose up -d`.
+  # Aucune dépendance de l'application : backend et frontend fonctionnent MLflow arrêté. Pas de base de comptes,
+  # pas de documents, pas d'identifiants montés ; UI sur 127.0.0.1 seulement.
+  mlflow:
+    profiles: ["tracking"]
+    build: {context: ., target: mlflow}
+    image: maintidoc-mlflow:7.2
+    restart: "no"
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - mlflow_data:/mlflow               # métadonnées SQLite + artefacts
+      - ./docker-backups:/backups         # sauvegardes du suivi (docker/backup_tracking.py)
+    mem_limit: 768m
+
+  # Import EXPLICITE des évaluations enregistrées (aucun appel fournisseur) : fichiers montés en lecture seule.
+  mlflow-import:
+    profiles: ["tracking"]
+    image: maintidoc-mlflow:7.2
+    restart: "no"
+    depends_on:
+      mlflow: {condition: service_healthy}
+    entrypoint: ["python", "docker/import_evaluations.py"]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "3"    # serveur absent : échec rapide plutôt qu'une attente de plusieurs minutes
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "60"
+    volumes:
+      - ./eval/task_6_1:/eval:ro
+    mem_limit: 768m
+
+volumes:
+  qdrant_storage:     # existant : mantidoc_youssef_qdrant_storage
+  maintidoc_data:     # mantidoc_youssef_maintidoc_data
+  maintidoc_models:   # mantidoc_youssef_maintidoc_models
+  maintidoc_ops:      # mantidoc_youssef_maintidoc_ops (tâche 7.2 : journal opérationnel)
+  mlflow_data:        # mantidoc_youssef_mlflow_data (tâche 7.2 : suivi MLflow, profil tracking)

@@ -1,0 +1,1812 @@
+{
+ "document_id": "SAN-MAN-001",
+ "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+ "rerank_load_seconds": 23.2,
+ "configs": {
+  "avant_off": {
+   "config": {
+    "evidence_selection": "pages"
+   },
+   "rows": [
+    {
+     "qid": "Q1-voyant",
+     "split": "tune",
+     "search_seconds": 25.19,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      5,
+      2,
+      4
+     ],
+     "evidence_pages": [
+      5,
+      2,
+      4
+     ],
+     "evidence": [
+      "P05-TEXT-C00",
+      "P02-TEXT-C00",
+      "P02-TAB01-C00",
+      "P05-TAB01-C00",
+      "P04-TEXT-C00",
+      "P04-TAB01-C00"
+     ],
+     "context_chars": 4912,
+     "text_excluded": [],
+     "expected": {
+      "P05-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      },
+      "P05-TAB01-C00": {
+       "candidate_rank": 5,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q2-fabrics",
+     "split": "tune",
+     "search_seconds": 10.92,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      3,
+      2,
+      4
+     ],
+     "evidence_pages": [
+      3,
+      2,
+      4
+     ],
+     "evidence": [
+      "P03-TEXT-C00",
+      "P02-TEXT-C00",
+      "P02-TAB01-C00",
+      "P03-TAB01-C00",
+      "P04-TEXT-C00",
+      "P04-TAB01-C00"
+     ],
+     "context_chars": 4716,
+     "text_excluded": [],
+     "expected": {
+      "P03-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      },
+      "P02-TEXT-C00": {
+       "candidate_rank": 3,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-02",
+      "FIG-03"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q3-workflow",
+     "split": "heldout",
+     "search_seconds": 10.8,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      6,
+      4,
+      5
+     ],
+     "evidence_pages": [
+      6,
+      4,
+      5
+     ],
+     "evidence": [
+      "P06-TEXT-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P04-TEXT-C00",
+      "P06-TAB01-C00",
+      "P05-TEXT-C00"
+     ],
+     "context_chars": 5003,
+     "text_excluded": [],
+     "expected": {
+      "P06-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-04",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q4-tableau",
+     "split": "tune",
+     "search_seconds": 8.5,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      5,
+      4,
+      7
+     ],
+     "evidence_pages": [
+      5,
+      4,
+      7
+     ],
+     "evidence": [
+      "P05-TAB01-C00",
+      "P04-TEXT-C00",
+      "P04-TAB01-C00",
+      "P07-TAB03-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P05-TEXT-C00",
+      "P07-TAB02-C00"
+     ],
+     "context_chars": 6962,
+     "text_excluded": [],
+     "expected": {
+      "P05-TAB01-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q5-texte",
+     "split": "tune",
+     "search_seconds": 8.52,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      6,
+      7,
+      5
+     ],
+     "evidence_pages": [
+      6,
+      7,
+      5
+     ],
+     "evidence": [
+      "P06-TAB01-C00",
+      "P07-TEXT-C00",
+      "P07-TAB02-C00",
+      "P06-TEXT-C00",
+      "P07-TAB01-C00",
+      "P05-TEXT-C00",
+      "P05-TAB01-C00",
+      "P07-TAB03-C00"
+     ],
+     "context_chars": 7283,
+     "text_excluded": [],
+     "expected": {
+      "P06-TEXT-C00": {
+       "candidate_rank": 4,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-04",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q6-absente",
+     "split": "heldout",
+     "search_seconds": 10.7,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      6,
+      3,
+      5
+     ],
+     "evidence_pages": [
+      6,
+      3,
+      5
+     ],
+     "evidence": [
+      "P06-TEXT-C00",
+      "P03-TEXT-C00",
+      "P05-TAB01-C00",
+      "P06-TAB01-C00",
+      "P03-TAB01-C00",
+      "P05-TEXT-C00"
+     ],
+     "context_chars": 5043,
+     "text_excluded": [],
+     "expected": {},
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-02",
+      "FIG-04",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q7-disque",
+     "split": "heldout",
+     "search_seconds": 10.65,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      4,
+      5,
+      2
+     ],
+     "evidence_pages": [
+      4,
+      5,
+      2
+     ],
+     "evidence": [
+      "P04-TEXT-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00",
+      "P05-TEXT-C00",
+      "P02-TEXT-C00"
+     ],
+     "context_chars": 4912,
+     "text_excluded": [],
+     "expected": {
+      "P07-TAB01-C00": {
+       "candidate_rank": 4,
+       "in_context": false
+      }
+     },
+     "expected_missing_from_context": [
+      "P07-TAB01-C00"
+     ],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q8-perte-chemin",
+     "split": "heldout",
+     "search_seconds": 8.6,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      3,
+      7,
+      5
+     ],
+     "evidence_pages": [
+      3,
+      7,
+      5
+     ],
+     "evidence": [
+      "P03-TEXT-C00",
+      "P07-TEXT-C00",
+      "P07-TAB03-C00",
+      "P07-TAB01-C00",
+      "P05-TAB01-C00",
+      "P07-TAB02-C00",
+      "P03-TAB01-C00",
+      "P05-TEXT-C00"
+     ],
+     "context_chars": 7002,
+     "text_excluded": [],
+     "expected": {
+      "P03-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-02",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    }
+   ],
+   "expected_in_context": 8,
+   "expected_total": 9
+  },
+  "avant_on": {
+   "config": {
+    "evidence_selection": "pages",
+    "rerank": true
+   },
+   "rows": [
+    {
+     "qid": "Q1-voyant",
+     "split": "tune",
+     "search_seconds": 28.12,
+     "rerank_seconds": 17.49,
+     "rerank_status": "appliqué sur 18 candidats (17.5 s)",
+     "rrf_pages": [
+      5,
+      2,
+      3
+     ],
+     "evidence_pages": [
+      5,
+      2,
+      3
+     ],
+     "evidence": [
+      "P05-TEXT-C00",
+      "P02-TEXT-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00",
+      "P03-TEXT-C00",
+      "P03-TAB01-C00"
+     ],
+     "context_chars": 4952,
+     "text_excluded": [],
+     "expected": {
+      "P05-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      },
+      "P05-TAB01-C00": {
+       "candidate_rank": 5,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-02",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q2-fabrics",
+     "split": "tune",
+     "search_seconds": 35.79,
+     "rerank_seconds": 25.11,
+     "rerank_status": "appliqué sur 18 candidats (25.1 s)",
+     "rrf_pages": [
+      2,
+      3,
+      4
+     ],
+     "evidence_pages": [
+      2,
+      3,
+      4
+     ],
+     "evidence": [
+      "P02-TEXT-C00",
+      "P03-TEXT-C00",
+      "P02-TAB01-C00",
+      "P03-TAB01-C00",
+      "P04-TEXT-C00",
+      "P04-TAB01-C00"
+     ],
+     "context_chars": 4716,
+     "text_excluded": [],
+     "expected": {
+      "P03-TEXT-C00": {
+       "candidate_rank": 2,
+       "in_context": true
+      },
+      "P02-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-02",
+      "FIG-03"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q3-workflow",
+     "split": "heldout",
+     "search_seconds": 36.78,
+     "rerank_seconds": 26.08,
+     "rerank_status": "appliqué sur 18 candidats (26.1 s)",
+     "rrf_pages": [
+      6,
+      4,
+      5
+     ],
+     "evidence_pages": [
+      6,
+      4,
+      5
+     ],
+     "evidence": [
+      "P06-TEXT-C00",
+      "P04-TEXT-C00",
+      "P05-TEXT-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P06-TAB01-C00"
+     ],
+     "context_chars": 5003,
+     "text_excluded": [],
+     "expected": {
+      "P06-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-04",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q4-tableau",
+     "split": "tune",
+     "search_seconds": 28.65,
+     "rerank_seconds": 20.16,
+     "rerank_status": "appliqué sur 18 candidats (20.2 s)",
+     "rrf_pages": [
+      5,
+      7,
+      4
+     ],
+     "evidence_pages": [
+      5,
+      7,
+      4
+     ],
+     "evidence": [
+      "P05-TAB01-C00",
+      "P05-TEXT-C00",
+      "P07-TEXT-C00",
+      "P07-TAB02-C00",
+      "P04-TAB01-C00",
+      "P04-TEXT-C00",
+      "P07-TAB01-C00",
+      "P07-TAB03-C00"
+     ],
+     "context_chars": 6962,
+     "text_excluded": [],
+     "expected": {
+      "P05-TAB01-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q5-texte",
+     "split": "tune",
+     "search_seconds": 34.93,
+     "rerank_seconds": 25.47,
+     "rerank_status": "appliqué sur 18 candidats (25.5 s)",
+     "rrf_pages": [
+      7,
+      6,
+      4
+     ],
+     "evidence_pages": [
+      7,
+      6,
+      4
+     ],
+     "evidence": [
+      "P07-TEXT-C00",
+      "P06-TEXT-C00",
+      "P07-TAB02-C00",
+      "P06-TAB01-C00",
+      "P07-TAB01-C00",
+      "P04-TEXT-C00",
+      "P07-TAB03-C00",
+      "P04-TAB01-C00"
+     ],
+     "context_chars": 7047,
+     "text_excluded": [],
+     "expected": {
+      "P06-TEXT-C00": {
+       "candidate_rank": 2,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q6-absente",
+     "split": "heldout",
+     "search_seconds": 34.21,
+     "rerank_seconds": 23.3,
+     "rerank_status": "appliqué sur 18 candidats (23.3 s)",
+     "rrf_pages": [
+      4,
+      3,
+      6
+     ],
+     "evidence_pages": [
+      4,
+      6,
+      3
+     ],
+     "evidence": [
+      "P04-TEXT-C00",
+      "P06-TEXT-C00",
+      "P03-TEXT-C00",
+      "P04-TAB01-C00",
+      "P06-TAB01-C00",
+      "P03-TAB01-C00"
+     ],
+     "context_chars": 4807,
+     "text_excluded": [],
+     "expected": {},
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-02",
+      "FIG-03",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q7-disque",
+     "split": "heldout",
+     "search_seconds": 32.07,
+     "rerank_seconds": 21.38,
+     "rerank_status": "appliqué sur 18 candidats (21.4 s)",
+     "rrf_pages": [
+      4,
+      5,
+      2
+     ],
+     "evidence_pages": [
+      4,
+      5,
+      2
+     ],
+     "evidence": [
+      "P04-TEXT-C00",
+      "P05-TEXT-C00",
+      "P05-TAB01-C00",
+      "P04-TAB01-C00",
+      "P02-TAB01-C00",
+      "P02-TEXT-C00"
+     ],
+     "context_chars": 4912,
+     "text_excluded": [],
+     "expected": {
+      "P07-TAB01-C00": {
+       "candidate_rank": 3,
+       "in_context": false
+      }
+     },
+     "expected_missing_from_context": [
+      "P07-TAB01-C00"
+     ],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q8-perte-chemin",
+     "split": "heldout",
+     "search_seconds": 30.62,
+     "rerank_seconds": 22.07,
+     "rerank_status": "appliqué sur 18 candidats (22.1 s)",
+     "rrf_pages": [
+      7,
+      9,
+      3
+     ],
+     "evidence_pages": [
+      7,
+      9,
+      3
+     ],
+     "evidence": [
+      "P07-TEXT-C00",
+      "P09-TEXT-C00",
+      "P03-TEXT-C00",
+      "P09-TAB01-C00",
+      "P07-TAB02-C00",
+      "P07-TAB01-C00",
+      "P07-TAB03-C00",
+      "P03-TAB01-C00"
+     ],
+     "context_chars": 7397,
+     "text_excluded": [],
+     "expected": {
+      "P03-TEXT-C00": {
+       "candidate_rank": 3,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-02"
+     ],
+     "expected_figures_missing": []
+    }
+   ],
+   "expected_in_context": 8,
+   "expected_total": 9
+  },
+  "apres_off": {
+   "config": {},
+   "rows": [
+    {
+     "qid": "Q1-voyant",
+     "split": "tune",
+     "search_seconds": 10.62,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      5,
+      2,
+      4
+     ],
+     "evidence_pages": [
+      5,
+      2,
+      7,
+      4,
+      1
+     ],
+     "evidence": [
+      "P05-TEXT-C00",
+      "P02-TEXT-C00",
+      "P02-TAB01-C00",
+      "P07-TAB02-C00",
+      "P05-TAB01-C00",
+      "P04-TEXT-C00",
+      "P07-TAB03-C00",
+      "P01-TEXT-C00"
+     ],
+     "context_chars": 6119,
+     "text_excluded": [],
+     "expected": {
+      "P05-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      },
+      "P05-TAB01-C00": {
+       "candidate_rank": 5,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q2-fabrics",
+     "split": "tune",
+     "search_seconds": 10.61,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      3,
+      2,
+      4
+     ],
+     "evidence_pages": [
+      3,
+      7,
+      2,
+      4
+     ],
+     "evidence": [
+      "P03-TEXT-C00",
+      "P07-TAB02-C00",
+      "P02-TEXT-C00",
+      "P02-TAB01-C00",
+      "P07-TEXT-C00",
+      "P03-TAB01-C00",
+      "P07-TAB03-C00",
+      "P04-TEXT-C00"
+     ],
+     "context_chars": 7796,
+     "text_excluded": [],
+     "expected": {
+      "P03-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      },
+      "P02-TEXT-C00": {
+       "candidate_rank": 3,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-02",
+      "FIG-03"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q3-workflow",
+     "split": "heldout",
+     "search_seconds": 10.6,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      6,
+      4,
+      5
+     ],
+     "evidence_pages": [
+      6,
+      9,
+      4,
+      7,
+      5
+     ],
+     "evidence": [
+      "P06-TEXT-C00",
+      "P09-TAB01-C00",
+      "P04-TAB01-C00",
+      "P07-TAB03-C00",
+      "P09-TEXT-C00",
+      "P05-TAB01-C00",
+      "P07-TAB02-C00",
+      "P04-TEXT-C00"
+     ],
+     "context_chars": 6505,
+     "text_excluded": [],
+     "expected": {
+      "P06-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-04",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q4-tableau",
+     "split": "tune",
+     "search_seconds": 8.53,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      5,
+      4,
+      7
+     ],
+     "evidence_pages": [
+      5,
+      4,
+      7,
+      6,
+      9
+     ],
+     "evidence": [
+      "P05-TAB01-C00",
+      "P04-TEXT-C00",
+      "P04-TAB01-C00",
+      "P07-TAB03-C00",
+      "P06-TEXT-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P09-TAB01-C00"
+     ],
+     "context_chars": 6938,
+     "text_excluded": [],
+     "expected": {
+      "P05-TAB01-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q5-texte",
+     "split": "tune",
+     "search_seconds": 8.59,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      6,
+      7,
+      5
+     ],
+     "evidence_pages": [
+      6,
+      7,
+      5,
+      3
+     ],
+     "evidence": [
+      "P06-TAB01-C00",
+      "P07-TEXT-C00",
+      "P07-TAB02-C00",
+      "P06-TEXT-C00",
+      "P07-TAB01-C00",
+      "P05-TEXT-C00",
+      "P05-TAB01-C00",
+      "P03-TAB01-C00"
+     ],
+     "context_chars": 7419,
+     "text_excluded": [],
+     "expected": {
+      "P06-TEXT-C00": {
+       "candidate_rank": 4,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-04",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q6-absente",
+     "split": "heldout",
+     "search_seconds": 10.62,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      6,
+      3,
+      5
+     ],
+     "evidence_pages": [
+      6,
+      3,
+      7,
+      5,
+      9,
+      4
+     ],
+     "evidence": [
+      "P06-TEXT-C00",
+      "P03-TEXT-C00",
+      "P07-TAB03-C00",
+      "P05-TAB01-C00",
+      "P09-TAB01-C00",
+      "P09-TEXT-C00",
+      "P04-TEXT-C00",
+      "P04-TAB01-C00"
+     ],
+     "context_chars": 6941,
+     "text_excluded": [],
+     "expected": {},
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-02",
+      "FIG-04",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q7-disque",
+     "split": "heldout",
+     "search_seconds": 10.54,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      4,
+      5,
+      2
+     ],
+     "evidence_pages": [
+      4,
+      7,
+      9,
+      5,
+      2
+     ],
+     "evidence": [
+      "P04-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TEXT-C00",
+      "P07-TAB01-C00",
+      "P09-TAB01-C00",
+      "P04-TAB01-C00",
+      "P05-TAB01-C00",
+      "P02-TAB01-C00"
+     ],
+     "context_chars": 6332,
+     "text_excluded": [],
+     "expected": {
+      "P07-TAB01-C00": {
+       "candidate_rank": 4,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q8-perte-chemin",
+     "split": "heldout",
+     "search_seconds": 8.46,
+     "rerank_seconds": null,
+     "rerank_status": "désactivé (ordre BGE-M3)",
+     "rrf_pages": [
+      3,
+      7,
+      5
+     ],
+     "evidence_pages": [
+      3,
+      7,
+      5,
+      9,
+      6
+     ],
+     "evidence": [
+      "P03-TEXT-C00",
+      "P07-TEXT-C00",
+      "P07-TAB03-C00",
+      "P07-TAB01-C00",
+      "P05-TAB01-C00",
+      "P07-TAB02-C00",
+      "P09-TAB01-C00",
+      "P06-TEXT-C00"
+     ],
+     "context_chars": 7348,
+     "text_excluded": [],
+     "expected": {
+      "P03-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-02",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    }
+   ],
+   "expected_in_context": 9,
+   "expected_total": 9
+  },
+  "apres_on": {
+   "config": {
+    "rerank": true
+   },
+   "rows": [
+    {
+     "qid": "Q1-voyant",
+     "split": "tune",
+     "search_seconds": 28.26,
+     "rerank_seconds": 17.5,
+     "rerank_status": "appliqué sur 18 candidats (17.5 s)",
+     "rrf_pages": [
+      5,
+      2,
+      3
+     ],
+     "evidence_pages": [
+      5,
+      7,
+      2,
+      1
+     ],
+     "evidence": [
+      "P05-TEXT-C00",
+      "P07-TEXT-C00",
+      "P07-TAB02-C00",
+      "P02-TEXT-C00",
+      "P05-TAB01-C00",
+      "P07-TAB03-C00",
+      "P01-TEXT-C00",
+      "P02-TAB01-C00"
+     ],
+     "context_chars": 7421,
+     "text_excluded": [
+      [
+       "P09-TEXT-C00",
+       9,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P09-TAB01-C00",
+       10,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P04-TEXT-C00",
+       11,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TEXT-C00",
+       12,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TEXT-C00",
+       13,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P07-TAB01-C00",
+       14,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P04-TAB01-C00",
+       15,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P08-TEXT-C00",
+       16,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TAB01-C00",
+       17,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TAB01-C00",
+       18,
+       "au-delà des 8 premiers candidats texte"
+      ]
+     ],
+     "expected": {
+      "P05-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      },
+      "P05-TAB01-C00": {
+       "candidate_rank": 5,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-02",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q2-fabrics",
+     "split": "tune",
+     "search_seconds": 29.58,
+     "rerank_seconds": 18.95,
+     "rerank_status": "appliqué sur 18 candidats (19.0 s)",
+     "rrf_pages": [
+      2,
+      3,
+      4
+     ],
+     "evidence_pages": [
+      2,
+      3,
+      7
+     ],
+     "evidence": [
+      "P02-TEXT-C00",
+      "P03-TEXT-C00",
+      "P02-TAB01-C00",
+      "P07-TEXT-C00",
+      "P07-TAB02-C00",
+      "P03-TAB01-C00",
+      "P07-TAB03-C00",
+      "P07-TAB01-C00"
+     ],
+     "context_chars": 6996,
+     "text_excluded": [
+      [
+       "P09-TAB01-C00",
+       9,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P04-TEXT-C00",
+       10,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P01-TEXT-C00",
+       11,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P09-TEXT-C00",
+       12,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TEXT-C00",
+       13,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P04-TAB01-C00",
+       14,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P05-TAB01-C00",
+       15,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P05-TEXT-C00",
+       16,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TAB01-C00",
+       17,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P08-TEXT-C00",
+       18,
+       "au-delà des 8 premiers candidats texte"
+      ]
+     ],
+     "expected": {
+      "P03-TEXT-C00": {
+       "candidate_rank": 2,
+       "in_context": true
+      },
+      "P02-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-02",
+      "FIG-03"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q3-workflow",
+     "split": "heldout",
+     "search_seconds": 30.54,
+     "rerank_seconds": 19.83,
+     "rerank_status": "appliqué sur 18 candidats (19.8 s)",
+     "rrf_pages": [
+      6,
+      4,
+      5
+     ],
+     "evidence_pages": [
+      6,
+      9,
+      7,
+      4
+     ],
+     "evidence": [
+      "P06-TEXT-C00",
+      "P09-TEXT-C00",
+      "P09-TAB01-C00",
+      "P07-TAB03-C00",
+      "P07-TAB02-C00",
+      "P04-TEXT-C00",
+      "P07-TEXT-C00"
+     ],
+     "context_chars": 8199,
+     "text_excluded": [
+      [
+       "P05-TEXT-C00",
+       8,
+       "budget de contexte (8199/8500 caractères déjà utilisés)"
+      ],
+      [
+       "P04-TAB01-C00",
+       9,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P05-TAB01-C00",
+       10,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TEXT-C00",
+       11,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P07-TAB01-C00",
+       12,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TEXT-C00",
+       13,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P01-TEXT-C00",
+       14,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TAB01-C00",
+       15,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TAB01-C00",
+       16,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TAB01-C00",
+       17,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P08-TEXT-C00",
+       18,
+       "au-delà des 8 premiers candidats texte"
+      ]
+     ],
+     "expected": {
+      "P06-TEXT-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-04",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q4-tableau",
+     "split": "tune",
+     "search_seconds": 28.58,
+     "rerank_seconds": 20.08,
+     "rerank_status": "appliqué sur 18 candidats (20.1 s)",
+     "rrf_pages": [
+      5,
+      7,
+      4
+     ],
+     "evidence_pages": [
+      5,
+      7,
+      4
+     ],
+     "evidence": [
+      "P05-TAB01-C00",
+      "P05-TEXT-C00",
+      "P07-TEXT-C00",
+      "P07-TAB02-C00",
+      "P04-TAB01-C00",
+      "P04-TEXT-C00",
+      "P07-TAB01-C00",
+      "P07-TAB03-C00"
+     ],
+     "context_chars": 6962,
+     "text_excluded": [
+      [
+       "P06-TEXT-C00",
+       9,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P09-TEXT-C00",
+       10,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P09-TAB01-C00",
+       11,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TAB01-C00",
+       12,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P01-TEXT-C00",
+       13,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TEXT-C00",
+       14,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TAB01-C00",
+       15,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TEXT-C00",
+       16,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TAB01-C00",
+       17,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P08-TEXT-C00",
+       18,
+       "au-delà des 8 premiers candidats texte"
+      ]
+     ],
+     "expected": {
+      "P05-TAB01-C00": {
+       "candidate_rank": 1,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q5-texte",
+     "split": "tune",
+     "search_seconds": 31.01,
+     "rerank_seconds": 22.49,
+     "rerank_status": "appliqué sur 18 candidats (22.5 s)",
+     "rrf_pages": [
+      7,
+      6,
+      4
+     ],
+     "evidence_pages": [
+      7,
+      6,
+      4,
+      5
+     ],
+     "evidence": [
+      "P07-TEXT-C00",
+      "P06-TEXT-C00",
+      "P07-TAB02-C00",
+      "P06-TAB01-C00",
+      "P07-TAB01-C00",
+      "P04-TEXT-C00",
+      "P07-TAB03-C00",
+      "P05-TAB01-C00"
+     ],
+     "context_chars": 7156,
+     "text_excluded": [
+      [
+       "P05-TEXT-C00",
+       9,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TEXT-C00",
+       10,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P09-TEXT-C00",
+       11,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TAB01-C00",
+       12,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TAB01-C00",
+       13,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P09-TAB01-C00",
+       14,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P04-TAB01-C00",
+       15,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P01-TEXT-C00",
+       16,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TEXT-C00",
+       17,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P08-TEXT-C00",
+       18,
+       "au-delà des 8 premiers candidats texte"
+      ]
+     ],
+     "expected": {
+      "P06-TEXT-C00": {
+       "candidate_rank": 2,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-03",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q6-absente",
+     "split": "heldout",
+     "search_seconds": 31.38,
+     "rerank_seconds": 20.55,
+     "rerank_status": "appliqué sur 18 candidats (20.5 s)",
+     "rrf_pages": [
+      4,
+      3,
+      6
+     ],
+     "evidence_pages": [
+      4,
+      9,
+      6,
+      3,
+      7,
+      1,
+      2
+     ],
+     "evidence": [
+      "P04-TEXT-C00",
+      "P09-TAB01-C00",
+      "P06-TEXT-C00",
+      "P03-TEXT-C00",
+      "P09-TEXT-C00",
+      "P07-TAB02-C00",
+      "P01-TEXT-C00",
+      "P02-TAB01-C00"
+     ],
+     "context_chars": 7680,
+     "text_excluded": [
+      [
+       "P04-TAB01-C00",
+       9,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P05-TAB01-C00",
+       10,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TAB01-C00",
+       11,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P07-TAB03-C00",
+       12,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P07-TAB01-C00",
+       13,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TEXT-C00",
+       14,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TAB01-C00",
+       15,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P07-TEXT-C00",
+       16,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P05-TEXT-C00",
+       17,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P08-TEXT-C00",
+       18,
+       "au-delà des 8 premiers candidats texte"
+      ]
+     ],
+     "expected": {},
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-02",
+      "FIG-03",
+      "FIG-05"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q7-disque",
+     "split": "heldout",
+     "search_seconds": 28.19,
+     "rerank_seconds": 17.53,
+     "rerank_status": "appliqué sur 18 candidats (17.5 s)",
+     "rrf_pages": [
+      4,
+      5,
+      2
+     ],
+     "evidence_pages": [
+      7,
+      4,
+      5,
+      9
+     ],
+     "evidence": [
+      "P07-TEXT-C00",
+      "P07-TAB02-C00",
+      "P07-TAB01-C00",
+      "P04-TEXT-C00",
+      "P05-TEXT-C00",
+      "P09-TAB01-C00",
+      "P09-TEXT-C00"
+     ],
+     "context_chars": 8090,
+     "text_excluded": [
+      [
+       "P05-TAB01-C00",
+       8,
+       "budget de contexte (8090/8500 caractères déjà utilisés)"
+      ],
+      [
+       "P04-TAB01-C00",
+       9,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TAB01-C00",
+       10,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TEXT-C00",
+       11,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P01-TEXT-C00",
+       12,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P07-TAB03-C00",
+       13,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P08-TEXT-C00",
+       14,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TEXT-C00",
+       15,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TEXT-C00",
+       16,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TAB01-C00",
+       17,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TAB01-C00",
+       18,
+       "au-delà des 8 premiers candidats texte"
+      ]
+     ],
+     "expected": {
+      "P07-TAB01-C00": {
+       "candidate_rank": 3,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-01",
+      "FIG-03",
+      "FIG-04"
+     ],
+     "expected_figures_missing": []
+    },
+    {
+     "qid": "Q8-perte-chemin",
+     "split": "heldout",
+     "search_seconds": 26.53,
+     "rerank_seconds": 17.95,
+     "rerank_status": "appliqué sur 18 candidats (17.9 s)",
+     "rrf_pages": [
+      7,
+      9,
+      3
+     ],
+     "evidence_pages": [
+      7,
+      9,
+      3,
+      5
+     ],
+     "evidence": [
+      "P07-TEXT-C00",
+      "P09-TEXT-C00",
+      "P03-TEXT-C00",
+      "P09-TAB01-C00",
+      "P07-TAB02-C00",
+      "P05-TEXT-C00",
+      "P05-TAB01-C00"
+     ],
+     "context_chars": 8180,
+     "text_excluded": [
+      [
+       "P07-TAB01-C00",
+       8,
+       "budget de contexte (8180/8500 caractères déjà utilisés)"
+      ],
+      [
+       "P07-TAB03-C00",
+       9,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P04-TEXT-C00",
+       10,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TAB01-C00",
+       11,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TEXT-C00",
+       12,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P02-TEXT-C00",
+       13,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P03-TAB01-C00",
+       14,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P04-TAB01-C00",
+       15,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P06-TAB01-C00",
+       16,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P01-TEXT-C00",
+       17,
+       "au-delà des 8 premiers candidats texte"
+      ],
+      [
+       "P08-TEXT-C00",
+       18,
+       "au-delà des 8 premiers candidats texte"
+      ]
+     ],
+     "expected": {
+      "P03-TEXT-C00": {
+       "candidate_rank": 3,
+       "in_context": true
+      }
+     },
+     "expected_missing_from_context": [],
+     "figures_displayed": [
+      "FIG-02"
+     ],
+     "expected_figures_missing": []
+    }
+   ],
+   "expected_in_context": 9,
+   "expected_total": 9
+  }
+ }
+}

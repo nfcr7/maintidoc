@@ -1,0 +1,277 @@
+[
+ {
+  "check": "voice: enregistrement vide refusé (empty_audio)",
+  "ok": true,
+  "detail": "empty_audio"
+ },
+ {
+  "check": "voice: enregistrement trop court refusé (empty_audio)",
+  "ok": true,
+  "detail": "empty_audio"
+ },
+ {
+  "check": "voice: enregistrement muet refusé (silent_audio)",
+  "ok": true,
+  "detail": "silent_audio"
+ },
+ {
+  "check": "voice: enregistrement illisible refusé (unsupported_audio)",
+  "ok": true,
+  "detail": "unsupported_audio"
+ },
+ {
+  "check": "voice: enregistrement trop long refusé (audio_too_long)",
+  "ok": true,
+  "detail": "audio_too_long"
+ },
+ {
+  "check": "voice: enregistrement trop gros refusé (audio_too_large)",
+  "ok": true,
+  "detail": "audio_too_large"
+ },
+ {
+  "check": "voice: transcription simulée renvoie le texte nettoyé",
+  "ok": true,
+  "detail": "{'text': 'Le SAN-LAB 2000 affiche l’alarme E12.', 'model': 'whisper-large-v3-turbo', 'audio_seconds': 2.0, 'seconds': 0.0}"
+ },
+ {
+  "check": "voice: endpoint Groq audio/transcriptions + clé backend en en-tête",
+  "ok": true,
+  "detail": "https://api.groq.com/openai/v1/audio/transcriptions"
+ },
+ {
+  "check": "voice: modèle whisper-large-v3-turbo et langue fr envoyés",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "voice: aucun fichier temporaire créé",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "voice: erreur Groq 401 → provider_auth",
+  "ok": true,
+  "detail": "provider_auth"
+ },
+ {
+  "check": "voice: erreur Groq 429 → provider_rate_limit",
+  "ok": true,
+  "detail": "provider_rate_limit"
+ },
+ {
+  "check": "voice: erreur Groq 503 → provider_unavailable",
+  "ok": true,
+  "detail": "provider_unavailable"
+ },
+ {
+  "check": "voice: erreur Groq 400 → provider_request",
+  "ok": true,
+  "detail": "provider_request"
+ },
+ {
+  "check": "voice: transcription vide refusée",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "voice: Groq injoignable → provider_unavailable",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "voice: clé absente → groq_not_configured (503)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "ui: identifiants de sources non prononcés",
+  "ok": true,
+  "detail": "Point 1 : Selon , la température maximale est 90 °C (à vérifier). Point 2 : Le tableau indique probablement 37 kW. Les sources citées sont affichées à l’écran."
+ },
+ {
+  "check": "ui: qualifications conservées (à vérifier, probablement)",
+  "ok": true,
+  "detail": "Point 1 : Selon , la température maximale est 90 °C (à vérifier). Point 2 : Le tableau indique probablement 37 kW. Les sources citées sont affichées à l’écran."
+ },
+ {
+  "check": "ui: balisage Markdown retiré",
+  "ok": true,
+  "detail": "Point 1 : Selon , la température maximale est 90 °C (à vérifier). Point 2 : Le tableau indique probablement 37 kW. Les sources citées sont affichées à l’écran."
+ },
+ {
+  "check": "ui: clarification lue",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "ui: erreur de validation → rien à lire",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "ui: texte hostile sans </script>, <img> ni & dans la page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "ui: texte hostile relu à l’identique par JSON.parse",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "ui: aucun innerHTML ni eval dans le composant",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "ui: état inconnu ramené à idle",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "api: sans jeton → 401",
+  "ok": true,
+  "detail": "401"
+ },
+ {
+  "check": "api: jeton invalide → 401",
+  "ok": true,
+  "detail": "401"
+ },
+ {
+  "check": "api: type non audio/wav → 415",
+  "ok": true,
+  "detail": "415"
+ },
+ {
+  "check": "api: corps trop gros → 413",
+  "ok": true,
+  "detail": "413"
+ },
+ {
+  "check": "api: enregistrement vide → 422 empty_audio",
+  "ok": true,
+  "detail": "{\"detail\":{\"code\":\"empty_audio\",\"message\":\"Enregistrement vide : aucun son reçu.\"}}"
+ },
+ {
+  "check": "api: Groq en panne → 502 provider_unavailable",
+  "ok": true,
+  "detail": "{\"detail\":{\"code\":\"provider_unavailable\",\"message\":\"Groq : service indisponible (503) : down\"}}"
+ },
+ {
+  "check": "api: succès simulé → texte, modèle, durée",
+  "ok": true,
+  "detail": "{\"text\":\"Pompe P-101 alarme A12\",\"model\":\"whisper-large-v3-turbo\",\"audio_seconds\":2.0,\"seconds\":0.0}"
+ },
+ {
+  "check": "api: réponse sans clé Groq",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: rendu sans exception",
+  "ok": true,
+  "detail": "ElementList()"
+ },
+ {
+  "check": "app: zone « Assistant vocal » présente",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: bouton Transcrire présent et désactivé sans enregistrement",
+  "ok": true,
+  "detail": "['Transcrire (envoi à Groq)', 'Ask MaintiDoc', 'Se déconnecter']"
+ },
+ {
+  "check": "app: mention de l’envoi à Groq visible",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: transcription affichée et modifiable",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: aucune question envoyée avant « Envoyer »",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: « Envoyer » → exactement 1 POST /query",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "app: texte CORRIGÉ envoyé tel quel",
+  "ok": true,
+  "detail": "Alarme E-12 sur la pompe P-101 corrigée"
+ },
+ {
+  "check": "app: même chemin que la saisie (document, fournisseur)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: 3 réaffichages → toujours 1 seul POST /query",
+  "ok": true,
+  "detail": "1"
+ },
+ {
+  "check": "app: réponse et source affichées",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: transcription effacée après envoi",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: erreur de transcription affichée",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: question tapée envoyée malgré l’échec vocal",
+  "ok": true,
+  "detail": "2"
+ },
+ {
+  "check": "app: clarification demandée",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: précision remplie par la dictée, sans envoi",
+  "ok": true,
+  "detail": "('la pompe P-101', 3)"
+ },
+ {
+  "check": "app: clarification renvoyée par le flux existant (followup)",
+  "ok": true,
+  "detail": "{'question': 'clarif pompe', 'document_id': 'DOC', 'document_sha256': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'visual_query': '', 'provider': 'auto', 'groq_model': 'g', 'ollama_model': 'o', 'num_ctx': 4096, 'top_pages': 3, 'max_images': 0, 'rerank': False, 'followup': {'c"
+ },
+ {
+  "check": "app: aucune exception finale",
+  "ok": true,
+  "detail": "ElementList()"
+ },
+ {
+  "check": "app: aucun appel de transcription sans clic « Transcrire »",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "check": "app: section brouillon/approbation identique à la version d’avant 9.1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "check": "app: la dictée n’appelle jamais /approve",
+  "ok": true,
+  "detail": ""
+ }
+]

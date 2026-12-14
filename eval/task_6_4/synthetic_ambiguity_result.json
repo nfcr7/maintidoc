@@ -1,0 +1,37 @@
+{
+ "label": "SYNTHETIC — not part of the frozen benchmark",
+ "run_at": "2026-12-08T16:40:31+00:00",
+ "question": "Que veut dire le témoin bleu clignotant de la pompe ? Quelle interprétation ?",
+ "status": "needs_clarification",
+ "deterministic": "table_ambiguity",
+ "provider_calls": 0,
+ "clarification_question": "Plusieurs lignes correspondent à « Bleu clignotant » (PX-7, PX-9, QZ-14). Précisez la valeur de « Repère » (ou une autre information affichée) pour que je puisse répondre.",
+ "claims": [
+  {
+   "text": "3 lignes du tableau ont la valeur « Bleu clignotant » dans la colonne « Couleur du témoin » : PX-7, PX-9, QZ-14. La question ne permet pas de choisir entre elles.",
+   "sources": [
+    "P04-TAB01-C00/R1",
+    "P04-TAB01-C00/R2",
+    "P04-TAB01-C00/R4"
+   ]
+  },
+  {
+   "text": "Repère PX-7 — Couleur du témoin : Bleu clignotant ; Interprétation : Filtre colmaté ; Action prévue : Remplacer la cartouche F3.",
+   "sources": [
+    "P04-TAB01-C00/R1"
+   ]
+  },
+  {
+   "text": "Repère PX-9 — Couleur du témoin : Bleu clignotant ; Interprétation : Pression basse ; Action prévue : Contrôler la vanne V12.",
+   "sources": [
+    "P04-TAB01-C00/R2"
+   ]
+  },
+  {
+   "text": "Repère QZ-14 — Couleur du témoin : Bleu clignotant ; Interprétation : Sonde déconnectée ; Action prévue : Rebrancher la sonde S4.",
+   "sources": [
+    "P04-TAB01-C00/R4"
+   ]
+  }
+ ]
+}

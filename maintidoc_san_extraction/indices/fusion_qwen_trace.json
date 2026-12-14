@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-05T15:03:30.963744+00:00",
+  "question": "Que signifie le voyant orange sur le SAN-LAB 2000 ?",
+  "visual_query": "storage SAN front control panel orange warning indicator status LEDs",
+  "document_id": "SAN-MAN-001",
+  "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+  "model": "qwen3:1.7b",
+  "selected_pages": [
+    5,
+    2,
+    4,
+    3
+  ],
+  "retrieved_sources": [
+    {
+      "ref": "SAN-MAN-001:p5:page_05_text",
+      "page": 5,
+      "kind": "text"
+    },
+    {
+      "ref": "SAN-MAN-001:p2:page_02_text",
+      "page": 2,
+      "kind": "text"
+    },
+    {
+      "ref": "SAN-MAN-001:p2:p02_table_01",
+      "page": 2,
+      "kind": "text"
+    },
+    {
+      "ref": "SAN-MAN-001:p5:p05_table_01",
+      "page": 5,
+      "kind": "text"
+    },
+    {
+      "ref": "SAN-MAN-001:p4:page_04_text",
+      "page": 4,
+      "kind": "text"
+    },
+    {
+      "ref": "SAN-MAN-001:p5:p05_image_01",
+      "page": 5,
+      "kind": "image"
+    }
+  ],
+  "answer": {
+    "status": "answered",
+    "answer": "Le voyant orange sur le SAN-LAB 2000 indique une alarme ou un état de vigilance. Les codes d'alarme AL-01, AL-02 et AL-04 sont associés à des situations spécifiques du simulateur, comme un chemin FC dégradé, un disque en pre-alerte ou une capacité libre faible. Ces états nécessitent une vérification selon les documents fournis, notamment DIAG-FC-01, FIG-02, FIG-03, DISC-02 et les politiques de capacité.",
+    "citations": [
+      "SAN-MAN-001:p5:page_05_text",
+      "SAN-MAN-001:p5:p05_table_01",
+      "SAN-MAN-001:p4:p05_image_01"
+    ],
+    "uncertainties": [
+      "L'interprétation des états spécifiques (AL-01, AL-02, AL-04) dépend du contexte et des documents associés."
+    ],
+    "clarification_question": "Pour identifier précisément la cause d'un voyant orange, il faut connaître le code d'alarme, le modèle et le contexte du panneau, ainsi que les politiques de capacité et les alertes associées."
+  },
+  "provenance_issues": [
+    "Citation inconnue ou non récupérée : 'SAN-MAN-001:p4:p05_image_01'"
+  ],
+  "semantic_grounding_validated": false
+}

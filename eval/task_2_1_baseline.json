@@ -1,0 +1,947 @@
+{
+ "document_id": "SAN-MAN-001",
+ "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+ "rows": [
+  {
+   "qid": "Q1-voyant",
+   "split": "tune",
+   "kind": "voyants",
+   "selected_pages": [
+    5,
+    2,
+    1
+   ],
+   "contributions": [
+    {
+     "page": 5,
+     "rrf": 0.032266458495966696,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 2,
+     "rrf": 0.031754032258064516,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 1,
+     "rrf": 0.031099324975891997,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    }
+   ],
+   "text_top": [
+    [
+     "P05-TEXT-C00",
+     5
+    ],
+    [
+     "P02-TEXT-C00",
+     2
+    ],
+    [
+     "P02-TAB01-C00",
+     2
+    ],
+    [
+     "P07-TAB02-C00",
+     7
+    ],
+    [
+     "P05-TAB01-C00",
+     5
+    ]
+   ],
+   "visual_top": [
+    [
+     "P01-IMG01",
+     null,
+     1
+    ],
+    [
+     "P03-IMG01",
+     "FIG-02",
+     3
+    ],
+    [
+     "P05-IMG01",
+     "FIG-04",
+     5
+    ],
+    [
+     "P02-IMG01",
+     "FIG-01",
+     2
+    ],
+    [
+     "P06-IMG01",
+     "FIG-05",
+     6
+    ],
+    [
+     "P04-IMG01",
+     "FIG-03",
+     4
+    ]
+   ],
+   "evidence": [
+    "P05-TEXT-C00",
+    "P05-TAB01-C00",
+    "P02-TEXT-C00",
+    "P02-TAB01-C00",
+    "P01-TEXT-C00"
+   ],
+   "expected_pages_found": [
+    5
+   ],
+   "expected_pages_missing": [],
+   "first_expected_rank": 1,
+   "expected_evidence_missing": [],
+   "expected_figures_missing": [],
+   "figures_on_selected_pages": [
+    "FIG-01",
+    "FIG-04"
+   ]
+  },
+  {
+   "qid": "Q2-fabrics",
+   "split": "tune",
+   "kind": "fabrics redondantes",
+   "selected_pages": [
+    3,
+    2,
+    4
+   ],
+   "contributions": [
+    {
+     "page": 3,
+     "rrf": 0.03278688524590164,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 2,
+     "rrf": 0.03200204813108039,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 4,
+     "rrf": 0.030330882352941176,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    }
+   ],
+   "text_top": [
+    [
+     "P03-TEXT-C00",
+     3
+    ],
+    [
+     "P07-TAB02-C00",
+     7
+    ],
+    [
+     "P02-TEXT-C00",
+     2
+    ],
+    [
+     "P02-TAB01-C00",
+     2
+    ],
+    [
+     "P07-TEXT-C00",
+     7
+    ]
+   ],
+   "visual_top": [
+    [
+     "P03-IMG01",
+     "FIG-02",
+     3
+    ],
+    [
+     "P02-IMG01",
+     "FIG-01",
+     2
+    ],
+    [
+     "P01-IMG01",
+     null,
+     1
+    ],
+    [
+     "P04-IMG01",
+     "FIG-03",
+     4
+    ],
+    [
+     "P06-IMG01",
+     "FIG-05",
+     6
+    ],
+    [
+     "P05-IMG01",
+     "FIG-04",
+     5
+    ]
+   ],
+   "evidence": [
+    "P03-TEXT-C00",
+    "P03-TAB01-C00",
+    "P02-TEXT-C00",
+    "P02-TAB01-C00",
+    "P04-TEXT-C00",
+    "P04-TAB01-C00"
+   ],
+   "expected_pages_found": [
+    2,
+    3
+   ],
+   "expected_pages_missing": [],
+   "first_expected_rank": 1,
+   "expected_evidence_missing": [],
+   "expected_figures_missing": [],
+   "figures_on_selected_pages": [
+    "FIG-01",
+    "FIG-02",
+    "FIG-03"
+   ]
+  },
+  {
+   "qid": "Q3-workflow",
+   "split": "heldout",
+   "kind": "autre figure technique",
+   "selected_pages": [
+    6,
+    4,
+    5
+   ],
+   "contributions": [
+    {
+     "page": 6,
+     "rrf": 0.03278688524590164,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 4,
+     "rrf": 0.03149801587301587,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 5,
+     "rrf": 0.030303030303030304,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    }
+   ],
+   "text_top": [
+    [
+     "P06-TEXT-C00",
+     6
+    ],
+    [
+     "P09-TAB01-C00",
+     9
+    ],
+    [
+     "P04-TAB01-C00",
+     4
+    ],
+    [
+     "P07-TAB03-C00",
+     7
+    ],
+    [
+     "P09-TEXT-C00",
+     9
+    ]
+   ],
+   "visual_top": [
+    [
+     "P06-IMG01",
+     "FIG-05",
+     6
+    ],
+    [
+     "P03-IMG01",
+     "FIG-02",
+     3
+    ],
+    [
+     "P02-IMG01",
+     "FIG-01",
+     2
+    ],
+    [
+     "P04-IMG01",
+     "FIG-03",
+     4
+    ],
+    [
+     "P01-IMG01",
+     null,
+     1
+    ],
+    [
+     "P05-IMG01",
+     "FIG-04",
+     5
+    ]
+   ],
+   "evidence": [
+    "P06-TEXT-C00",
+    "P06-TAB01-C00",
+    "P04-TEXT-C00",
+    "P04-TAB01-C00",
+    "P05-TEXT-C00",
+    "P05-TAB01-C00"
+   ],
+   "expected_pages_found": [
+    6
+   ],
+   "expected_pages_missing": [],
+   "first_expected_rank": 1,
+   "expected_evidence_missing": [],
+   "expected_figures_missing": [],
+   "figures_on_selected_pages": [
+    "FIG-03",
+    "FIG-04",
+    "FIG-05"
+   ]
+  },
+  {
+   "qid": "Q4-tableau",
+   "split": "tune",
+   "kind": "tableau",
+   "selected_pages": [
+    5,
+    4,
+    6
+   ],
+   "contributions": [
+    {
+     "page": 5,
+     "rrf": 0.03278688524590164,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 4,
+     "rrf": 0.031754032258064516,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 6,
+     "rrf": 0.0315136476426799,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    }
+   ],
+   "text_top": [
+    [
+     "P05-TAB01-C00",
+     5
+    ],
+    [
+     "P04-TEXT-C00",
+     4
+    ],
+    [
+     "P04-TAB01-C00",
+     4
+    ],
+    [
+     "P07-TAB03-C00",
+     7
+    ],
+    [
+     "P06-TEXT-C00",
+     6
+    ]
+   ],
+   "visual_top": [
+    [
+     "P05-IMG01",
+     "FIG-04",
+     5
+    ],
+    [
+     "P06-IMG01",
+     "FIG-05",
+     6
+    ],
+    [
+     "P01-IMG01",
+     null,
+     1
+    ],
+    [
+     "P04-IMG01",
+     "FIG-03",
+     4
+    ],
+    [
+     "P02-IMG01",
+     "FIG-01",
+     2
+    ],
+    [
+     "P03-IMG01",
+     "FIG-02",
+     3
+    ]
+   ],
+   "evidence": [
+    "P05-TEXT-C00",
+    "P05-TAB01-C00",
+    "P04-TEXT-C00",
+    "P04-TAB01-C00",
+    "P06-TEXT-C00",
+    "P06-TAB01-C00"
+   ],
+   "expected_pages_found": [
+    5
+   ],
+   "expected_pages_missing": [],
+   "first_expected_rank": 1,
+   "expected_evidence_missing": [],
+   "expected_figures_missing": [],
+   "figures_on_selected_pages": [
+    "FIG-03",
+    "FIG-04",
+    "FIG-05"
+   ]
+  },
+  {
+   "qid": "Q5-texte",
+   "split": "tune",
+   "kind": "texte seul",
+   "selected_pages": [
+    6,
+    5,
+    3
+   ],
+   "contributions": [
+    {
+     "page": 6,
+     "rrf": 0.03252247488101534,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 5,
+     "rrf": 0.031544957774465976,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 3,
+     "rrf": 0.029857397504456328,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    }
+   ],
+   "text_top": [
+    [
+     "P06-TAB01-C00",
+     6
+    ],
+    [
+     "P07-TEXT-C00",
+     7
+    ],
+    [
+     "P07-TAB02-C00",
+     7
+    ],
+    [
+     "P06-TEXT-C00",
+     6
+    ],
+    [
+     "P07-TAB01-C00",
+     7
+    ]
+   ],
+   "visual_top": [
+    [
+     "P05-IMG01",
+     "FIG-04",
+     5
+    ],
+    [
+     "P06-IMG01",
+     "FIG-05",
+     6
+    ],
+    [
+     "P01-IMG01",
+     null,
+     1
+    ],
+    [
+     "P04-IMG01",
+     "FIG-03",
+     4
+    ],
+    [
+     "P02-IMG01",
+     "FIG-01",
+     2
+    ],
+    [
+     "P03-IMG01",
+     "FIG-02",
+     3
+    ]
+   ],
+   "evidence": [
+    "P06-TEXT-C00",
+    "P06-TAB01-C00",
+    "P05-TEXT-C00",
+    "P05-TAB01-C00",
+    "P03-TEXT-C00",
+    "P03-TAB01-C00"
+   ],
+   "expected_pages_found": [
+    6
+   ],
+   "expected_pages_missing": [],
+   "first_expected_rank": 1,
+   "expected_evidence_missing": [],
+   "expected_figures_missing": [],
+   "figures_on_selected_pages": [
+    "FIG-02",
+    "FIG-04",
+    "FIG-05"
+   ]
+  },
+  {
+   "qid": "Q6-absente",
+   "split": "heldout",
+   "kind": "réponse absente",
+   "selected_pages": [
+    3,
+    6,
+    5
+   ],
+   "contributions": [
+    {
+     "page": 3,
+     "rrf": 0.03252247488101534,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 6,
+     "rrf": 0.032018442622950824,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 5,
+     "rrf": 0.030776515151515152,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    }
+   ],
+   "text_top": [
+    [
+     "P06-TEXT-C00",
+     6
+    ],
+    [
+     "P03-TEXT-C00",
+     3
+    ],
+    [
+     "P07-TAB03-C00",
+     7
+    ],
+    [
+     "P05-TAB01-C00",
+     5
+    ],
+    [
+     "P09-TAB01-C00",
+     9
+    ]
+   ],
+   "visual_top": [
+    [
+     "P03-IMG01",
+     "FIG-02",
+     3
+    ],
+    [
+     "P01-IMG01",
+     null,
+     1
+    ],
+    [
+     "P02-IMG01",
+     "FIG-01",
+     2
+    ],
+    [
+     "P06-IMG01",
+     "FIG-05",
+     6
+    ],
+    [
+     "P04-IMG01",
+     "FIG-03",
+     4
+    ],
+    [
+     "P05-IMG01",
+     "FIG-04",
+     5
+    ]
+   ],
+   "evidence": [
+    "P03-TEXT-C00",
+    "P03-TAB01-C00",
+    "P06-TEXT-C00",
+    "P06-TAB01-C00",
+    "P05-TEXT-C00",
+    "P05-TAB01-C00"
+   ],
+   "expected_pages_found": [],
+   "expected_pages_missing": [],
+   "first_expected_rank": null,
+   "expected_evidence_missing": [],
+   "expected_figures_missing": [],
+   "figures_on_selected_pages": [
+    "FIG-02",
+    "FIG-04",
+    "FIG-05"
+   ]
+  },
+  {
+   "qid": "Q7-disque",
+   "split": "heldout",
+   "kind": "tableau + figure",
+   "selected_pages": [
+    4,
+    5,
+    2
+   ],
+   "contributions": [
+    {
+     "page": 4,
+     "rrf": 0.03252247488101534,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 5,
+     "rrf": 0.030798389007344232,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 2,
+     "rrf": 0.030090497737556562,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    }
+   ],
+   "text_top": [
+    [
+     "P04-TEXT-C00",
+     4
+    ],
+    [
+     "P07-TAB02-C00",
+     7
+    ],
+    [
+     "P07-TEXT-C00",
+     7
+    ],
+    [
+     "P07-TAB01-C00",
+     7
+    ],
+    [
+     "P09-TAB01-C00",
+     9
+    ]
+   ],
+   "visual_top": [
+    [
+     "P03-IMG01",
+     "FIG-02",
+     3
+    ],
+    [
+     "P04-IMG01",
+     "FIG-03",
+     4
+    ],
+    [
+     "P05-IMG01",
+     "FIG-04",
+     5
+    ],
+    [
+     "P01-IMG01",
+     null,
+     1
+    ],
+    [
+     "P02-IMG01",
+     "FIG-01",
+     2
+    ],
+    [
+     "P06-IMG01",
+     "FIG-05",
+     6
+    ]
+   ],
+   "evidence": [
+    "P04-TEXT-C00",
+    "P04-TAB01-C00",
+    "P05-TEXT-C00",
+    "P05-TAB01-C00",
+    "P02-TEXT-C00",
+    "P02-TAB01-C00"
+   ],
+   "expected_pages_found": [
+    4
+   ],
+   "expected_pages_missing": [
+    7
+   ],
+   "first_expected_rank": 1,
+   "expected_evidence_missing": [
+    "P07-TAB01-C00"
+   ],
+   "expected_figures_missing": [],
+   "figures_on_selected_pages": [
+    "FIG-01",
+    "FIG-03",
+    "FIG-04"
+   ]
+  },
+  {
+   "qid": "Q8-perte-chemin",
+   "split": "heldout",
+   "kind": "texte seul",
+   "selected_pages": [
+    5,
+    3,
+    6
+   ],
+   "contributions": [
+    {
+     "page": 5,
+     "rrf": 0.03177805800756621,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 3,
+     "rrf": 0.031544957774465976,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    },
+    {
+     "page": 6,
+     "rrf": 0.030834914611005692,
+     "sources": [
+      "texte",
+      "visuel"
+     ],
+     "text_rank": null,
+     "image_rank": null
+    }
+   ],
+   "text_top": [
+    [
+     "P03-TEXT-C00",
+     3
+    ],
+    [
+     "P07-TEXT-C00",
+     7
+    ],
+    [
+     "P07-TAB03-C00",
+     7
+    ],
+    [
+     "P07-TAB01-C00",
+     7
+    ],
+    [
+     "P05-TAB01-C00",
+     5
+    ]
+   ],
+   "visual_top": [
+    [
+     "P05-IMG01",
+     "FIG-04",
+     5
+    ],
+    [
+     "P06-IMG01",
+     "FIG-05",
+     6
+    ],
+    [
+     "P01-IMG01",
+     null,
+     1
+    ],
+    [
+     "P04-IMG01",
+     "FIG-03",
+     4
+    ],
+    [
+     "P02-IMG01",
+     "FIG-01",
+     2
+    ],
+    [
+     "P03-IMG01",
+     "FIG-02",
+     3
+    ]
+   ],
+   "evidence": [
+    "P05-TEXT-C00",
+    "P05-TAB01-C00",
+    "P03-TEXT-C00",
+    "P03-TAB01-C00",
+    "P06-TEXT-C00",
+    "P06-TAB01-C00"
+   ],
+   "expected_pages_found": [
+    3
+   ],
+   "expected_pages_missing": [],
+   "first_expected_rank": 2,
+   "expected_evidence_missing": [],
+   "expected_figures_missing": [],
+   "figures_on_selected_pages": [
+    "FIG-02",
+    "FIG-04",
+    "FIG-05"
+   ]
+  }
+ ],
+ "score_tune": {
+  "questions": 4,
+  "page_attendue_retenue": 4,
+  "tout_attendu_present": 4,
+  "rang_moyen_premiere_page_attendue": 1.0
+ },
+ "score_heldout": {
+  "questions": 3,
+  "page_attendue_retenue": 3,
+  "tout_attendu_present": 2,
+  "rang_moyen_premiere_page_attendue": 1.33
+ }
+}

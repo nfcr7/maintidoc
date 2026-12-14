@@ -1,0 +1,128 @@
+{
+  "run_folder": "finetuning/runs/pilot_01",
+  "passed": 24,
+  "failed": 0,
+  "checks": [
+    {
+      "check": "dataset is pilot-v3",
+      "ok": true,
+      "detail": "pilot-v3"
+    },
+    {
+      "check": "base model and exact revision",
+      "ok": true,
+      "detail": "Qwen/Qwen3-1.7B@70d244cc86cc"
+    },
+    {
+      "check": "18 examples, 3 epochs, 15 updates",
+      "ok": true,
+      "detail": "18 / 3 / 15"
+    },
+    {
+      "check": "15 training losses, all finite",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "runtime 492.3 s",
+      "ok": true,
+      "detail": "492.3"
+    },
+    {
+      "check": "peak GPU memory 9.92 GB",
+      "ok": true,
+      "detail": "9.92"
+    },
+    {
+      "check": "settings: batch 1 x 4, lr 1e-4, seed 42, float32",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "notebook execution checks recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "dataset hashes match the local pilot-v3 build",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "train and validation IDs match the split manifest",
+      "ok": true,
+      "detail": "train 18, validation ['M03', 'M04', 'P11', 'P13']"
+    },
+    {
+      "check": "adapter config = recorded LoRA settings and revision",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "adapter has 392 float32 LoRA tensors of rank 16 over 28 layers",
+      "ok": true,
+      "detail": "392 tensors"
+    },
+    {
+      "check": "adapter file size consistent with its tensors",
+      "ok": true,
+      "detail": "17,432,576 parameters"
+    },
+    {
+      "check": "tokenizer: Qwen special tokens and non-thinking switch in the template",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "same conditions for base (section 8) and comparison (section 11)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "conditions: exact revision, float32, greedy, 1,024 new tokens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "base fingerprint identical in run record and comparison",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "control: base answers reproduced with the adapter switched off",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "base and adapter got identical prompts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "comparison table = raw answers, validation prompts and references",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "automatic scores recomputed locally give the same values",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "automatic summary as reported (base 4/3/3, adapter 4/4/3)",
+      "ok": true,
+      "detail": "{\"base\": {\"json_valid\": 4, \"structure_valid\": 3, \"citation_ids_valid\": 3}, \"adapter\": {\"json_valid\": 4, \"structure_valid\": 4, \"citation_ids_valid\": 3}}"
+    },
+    {
+      "check": "no final test in these results",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "no smoke-test folder in these results",
+      "ok": true,
+      "detail": "smoke results were not included in the download"
+    }
+  ],
+  "note": "Execution and consistency checks only; they say nothing about answer quality."
+}

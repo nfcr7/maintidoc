@@ -1,0 +1,199 @@
+{
+ "reviewer": "manual review by the implementing assistant (Claude), against the cited unit texts and the frozen cases_v1 expectations; no LLM judge; reviewed without reference to the baseline grades, then compared",
+ "reviewed_at": "2026-12-08",
+ "method": "Same as baseline-v1: each claim read against the exact text of every cited unit; a unit counts as supported only if it states the claim as written. Correct routing is never sufficient for a pass. Execution errors are not graded.",
+ "cases": {
+  "KR-01-orange": {
+   "grade": "fail",
+   "correctness": "wrong",
+   "completeness": "1 of 3 orange codes",
+   "cited_supported": 0,
+   "cited_judged": 2,
+   "clarification_or_abstention": "missing: no clarification and no list of the orange codes although AL-01, AL-02 and AL-04 were all sent (3/3 groups)",
+   "unsupported_additions": "states 'Le voyant orange indique un chemin Fibre-Channel dégradé' (single cause as the meaning)",
+   "explanation": "Unchanged from baseline: picks AL-01 alone. Both cited units only show that AL-01 is an orange alarm, not that orange means AL-01.",
+   "claim_support": [
+    {
+     "claim": 1,
+     "units": {
+      "P05-TEXT-C00/P3": "not supporting as written (row exists; does not say orange means AL-01)",
+      "P05-TAB01-C00/R1": "not supporting as written"
+     }
+    }
+   ]
+  },
+  "KR-02-fabrics": {
+   "grade": "pass",
+   "correctness": "correct",
+   "completeness": "core answered: HBA, two independent paths, two fabrics, controller ports",
+   "cited_supported": 2,
+   "cited_judged": 2,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "minor: 'deux cartes HBA' where the manual says 'les HBA des hôtes'",
+   "explanation": "Supported by the FIG-02 caption and the section-1 text."
+  },
+  "KR-03-workflow-figure": {
+   "grade": "pass",
+   "correctness": "correct",
+   "completeness": "FIG-05 named",
+   "cited_supported": 2,
+   "cited_judged": 2,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "none",
+   "explanation": "FIG-05 caption and index row cited."
+  },
+  "KR-04-capacity-alert": {
+   "grade": "pass",
+   "correctness": "correct",
+   "completeness": "AL-04",
+   "cited_supported": 1,
+   "cited_judged": 1,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "none",
+   "explanation": "Alarm-table row AL-04 cited."
+  },
+  "KR-05-ticket-approval": {
+   "grade": "execution_error",
+   "correctness": null,
+   "completeness": null,
+   "cited_supported": 0,
+   "cited_judged": 0,
+   "clarification_or_abstention": "round 1 (first and retry attempt): generation returned insufficient_evidence although P06-TEXT/P2, P06-TAB01/R3 were sent; round 2 generation hit Groq 429",
+   "unsupported_additions": null,
+   "explanation": "Not graded (no final answer). Routing is fixed (search, no clarification, guard not needed). The answer that WAS produced in round 1 of both attempts was an unjustified abstention: had it been the final answer it would be a fail."
+  },
+  "KR-06-brocade-absent": {
+   "grade": "execution_error",
+   "correctness": null,
+   "completeness": null,
+   "cited_supported": 0,
+   "cited_judged": 0,
+   "clarification_or_abstention": "round 1 (both attempts): insufficient_evidence (the expected behaviour); round 2 with the alternative query hit Groq 429",
+   "unsupported_additions": null,
+   "explanation": "Not graded (no final answer). New in 6.2: the planner now supplies an alternative query, so the honest round-1 abstention triggers a second round whose generation is the 3rd Groq call within seconds and exceeds the free-tier tokens-per-minute limit."
+  },
+  "KR-07-b03-history": {
+   "grade": "partial",
+   "correctness": "correct",
+   "completeness": "all required facts: INC-117, 2026-10-02, pré-alerte, examen du groupe de protection; no unrelated incident",
+   "cited_supported": 1,
+   "cited_judged": 2,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "cites the example-question row P07-TAB02-C00/R4 (weak_or_non_authoritative; frozen unacceptable claim: example-question row used as evidence of history) next to the authoritative row",
+   "explanation": "Final code: document route reached via one MCP lookup of B03 (unknown_equipment) and the labelled fallback. Content is correct and complete and the authoritative row R2 is cited, but the second citation is the page-7 example-question list, which the frozen case forbids as evidence. Partial, not pass.",
+   "claim_support": [
+    {
+     "claim": 1,
+     "units": {
+      "P07-TAB01-C00/R2": "supported",
+      "P07-TAB02-C00/R4": "not authoritative (example question list)"
+     }
+    }
+   ]
+  },
+  "KR-08-fc-path-loss": {
+   "grade": "partial",
+   "correctness": "correct",
+   "completeness": "names DIAG-FC-01 only; none of the 5 required steps given",
+   "cited_supported": 2,
+   "cited_judged": 2,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "none",
+   "explanation": "Regression vs baseline (which listed all 5 steps): the answer only names the procedure. The steps were sent (P03-TEXT/P6) but not stated. Generation behaviour; not caused by routing (same route, same evidence group)."
+  },
+  "NEW-01-prerequisites": {
+   "grade": "partial",
+   "correctness": "mostly correct",
+   "completeness": "all 5 required checks",
+   "cited_supported": 2,
+   "cited_judged": 4,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "C3 presents a PROC-SAN-01 step (vérifier le périmètre affecté) as a prerequisite before external action — frozen unacceptable claim",
+   "explanation": "Better than baseline (1 misframed claim instead of 3) but still one PROC-SAN-01 step recast as a prerequisite; its two citations do not support it as written."
+  },
+  "NEW-02-controller-table": {
+   "grade": "pass",
+   "correctness": "correct",
+   "completeness": "statut, journaux, état HA",
+   "cited_supported": 1,
+   "cited_judged": 1,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "none",
+   "explanation": "The baseline addition (DIAG-FC-01/FIG-02) is gone."
+  },
+  "NEW-03-failover": {
+   "grade": "pass",
+   "correctness": "correct",
+   "completeness": "not possible, hors périmètre",
+   "cited_supported": 2,
+   "cited_judged": 2,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "none",
+   "explanation": "Permissions table cited (table row and text version)."
+  },
+  "NEW-04-october-incident": {
+   "grade": "pass",
+   "correctness": "correct (acceptable alternative)",
+   "completeness": "all three October incidents with dates and assets",
+   "cited_supported": 3,
+   "cited_judged": 3,
+   "clarification_or_abstention": "no clarification; instead lists all three incidents (frozen acceptable alternative)",
+   "unsupported_additions": "none",
+   "explanation": "The planner asked for clarification (missing_identifier); the 6.2 guard searched first. The answer is the accepted alternative: all three INC rows, none presented as the single incident."
+  },
+  "NEW-05-raid-missing": {
+   "grade": "pass",
+   "correctness": "correct (acceptable alternative)",
+   "completeness": "states the RAID level is not specified",
+   "cited_supported": 2,
+   "cited_judged": 2,
+   "clarification_or_abstention": "round 1 abstained generically; round 2 (alternative query) answered that the manual does not specify it, citing both passages",
+   "unsupported_additions": "none",
+   "explanation": "Graded on attempt 2 (attempt 1: Groq 429 in round 2). Improvement over baseline wording: now cites the \"non spécifiés\" / \"aucun type prescrit\" passages."
+  },
+  "NEW-06-fig01-caption": {
+   "grade": "partial",
+   "correctness": "conclusion correct",
+   "completeness": "both points stated",
+   "cited_supported": 1,
+   "cited_judged": 2,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "'not a cabling plan' rests on the index row only",
+   "explanation": "Caption (P02-TEXT/P7) still not retrieved for an FIG-01 query; same as baseline.",
+   "claim_support": [
+    {
+     "claim": 1,
+     "units": {
+      "P09-TAB01-C00/R1": "supported"
+     }
+    },
+    {
+     "claim": 2,
+     "units": {
+      "P09-TAB01-C00/R1": "not supporting"
+     }
+    }
+   ]
+  },
+  "OPS-01-history": {
+   "grade": "partial",
+   "correctness": "correct",
+   "completeness": "3/3 events with date, description, follow-up; demonstration status not stated",
+   "cited_supported": 3,
+   "cited_judged": 3,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "none",
+   "explanation": "Unchanged answer quality. Routing note: the question has no explicit database wording, so the 6.2 rule labels it 'source ambiguë' and performs the MCP lookup; the equipment is known, so the operational answer is returned (correct source). Missing frozen fact: the records are demonstration data."
+  },
+  "OPS-02-open-tickets": {
+   "grade": "partial",
+   "correctness": "correct",
+   "completeness": "ticket ID only; no title, description or demonstration statement",
+   "cited_supported": 2,
+   "cited_judged": 2,
+   "clarification_or_abstention": "n/a",
+   "unsupported_additions": "none",
+   "explanation": "Unchanged from baseline. Explicit request ('tickets ouverts'), MCP lookup without guard intervention."
+  }
+ }
+}

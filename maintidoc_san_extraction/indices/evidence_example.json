@@ -1,0 +1,51 @@
+{
+  "question": "Que signifie le voyant orange de la baie SAN ?",
+  "document_id": "SAN-MAN-001",
+  "text_hits": [
+    {
+      "page": 5,
+      "element_id": "page_05_text",
+      "score": 0.5634175689309191,
+      "excerpt": "4. Voyants, evenements et interpretation\n\n\n\n\n\n FIG-04 : signification uniquement conventionnelle dans le simulateur SAN-LAB 2000 ; ne pas extrapoler a\n\n un SAN reel.\n\n\n  Code          Etat           Signification pour le simulateur           Reponse documentaire\n\n\n   AL-01        Orange     Chemin FC degrade                            Verifier DIAG-FC-01 et FIG-02\n\n\n   AL-02        Orange      Disque en pre-alerte                       Consulter FIG-03 et DISC-02\n\n\n   AL-03        Rouge      Volume indisponible                      Escalade prioritaire au responsable SAN\n\n\n   AL-04        Orange      Capacite libre faible                        Consulter tendances et politique capacite\n\n\n   AL-00         Vert          Etat nominal declare                   Aucune action preventive imposee\n\n\n\n Interpretation d une photographie\n\n Exemple de question : « Le voyant orange est allume : quelle est la cause ? » Une photographie du voyant\n\n ne suffit PAS a identifier la cause. MaintiDoc doit demander le code d’alarme, le modele et le contexte du\n\n panneau, puis confronter ces elements aux documents autorises.\n\n Reference : ALARM-TAB-01 et FIG-04.\n\n\n\n\n\nSAN-MAN-001  | MaintiDoc  | Manuel pedagogique fictif                                                             Page 5"
+    },
+    {
+      "page": 2,
+      "element_id": "page_02_text",
+      "score": 0.47743826595701866,
+      "excerpt": "1. Presentation et perimetre\n\n Le SAN-LAB 2000 est une baie de stockage fictive a deux controleurs (A et B). Deux fabrics Fibre Channel\n\n independantes relient les hotes aux ports de la baie. Le stockage est expose sous forme de volumes\n\n logiques (LUN).\n\n\n  Champ                          Valeur pedagogique\n\n\n   Equipement                  SAN-LAB 2000 (fictif)\n\n\n   Controleurs                 A et B, haute disponibilite conceptuelle\n\n\n   Connectivite                  2 fabrics FC A/B ; zoning et LUN masking\n\n\n   Protection donnees             Groupe de disques protege ; details RAID non specifies\n\n\n   Supervision                       Etat controleurs, disques, ports, chemins et capacite\n\n\n   Exclusions                   Aucune instruction de remplacement a chaud ni modification de zoning en production\n\n\n\n Regles prealables\n\n Verifier l’identifiant de baie, les numeros de serie, la version du micrologiciel, les autorisations d’acces et\n\n l’existence d’une sauvegarde / politique de protection avant toute action modifiant l’environnement.\n\n\n\n\n\n FIG-01 : schema logique. Les lignes illustrent des chemins de communication et non un cablage\n\n constructeur reel.\n\n\n\n\n\nSAN-MAN-001  | MaintiDoc  | Manuel pedagogique fictif                                                             Page 2"
+    },
+    {
+      "page": 5,
+      "element_id": "p05_table_01",
+      "score": 0.43910045913954127,
+      "excerpt": "| col_1   | col_2   | col_3                            | col_4                                     |\n|:--------|:--------|:---------------------------------|:------------------------------------------|\n| Code    | Etat    | Signification pour le simulateur | Reponse documentaire                      |\n| AL-01   | Orange  | Chemin FC degrade                | Verifier DIAG-FC-01 et FIG-02             |\n| AL-02   | Orange  | Disque en pre-alerte             | Consulter FIG-03 et DISC-02               |\n| AL-03   | Rouge   | Volume indisponible              | Escalade prioritaire au responsable SAN   |\n| AL-04   | Orange  | Capacite libre faible            | Consulter tendances et politique capacite |\n| AL-00   | Vert    | Etat nominal declare             | Aucune action preventive imposee          |"
+    },
+    {
+      "page": 7,
+      "element_id": "p07_table_02",
+      "score": 0.406037605936388,
+      "excerpt": "| col_1   | col_2                                                 | col_3           |\n|:--------|:------------------------------------------------------|:----------------|\n| ID      | Question                                              | Source attendue |\n| Q01     | Quel est le role des deux fabrics ?                   | FIG-01, FIG-02  |\n| Q02     | Ou intervient le zoning ?                             | FIG-02          |\n| Q03     | Que signifie MPIO ?                                   | Section 2       |\n| Q04     | Le disque B03 a-t-il un antecedent ?                  | INC-117, FIG-03 |\n| Q05     | Quel est le sens de AL-01 ?                           | ALARM-TAB-01    |\n| Q06     | Le voyant orange permet-il un diagnostic certain ?    | Section 4       |\n| Q07     | Que faut-il verifier avant un ticket ?                | PROC-SAN-01     |\n| Q08     | Qui doit approuver la creation du ticket ?            | Section 5       |\n| Q09     | Quelle procedure correspond a une perte de chemin ?   | DIAG-FC-01      |\n| Q10     | Peut-on declencher un failover depuis MaintiDoc ?     | Section 5       |\n| Q11     | Quelle alerte touche la capacite ?                    | AL-04           |\n| Q12     | Quels elements retrouve-t-on dans le ticket exemple ? | Section 6       |"
+    }
+  ],
+  "image_hits": [
+    {
+      "page": 5,
+      "figure_id": "FIG-04",
+      "image_path": "maintidoc_san_extraction\\images\\p05_image_01.png",
+      "clip_score": 0.21093805134296417
+    },
+    {
+      "page": 3,
+      "figure_id": "FIG-02",
+      "image_path": "maintidoc_san_extraction\\images\\p03_image_01.png",
+      "clip_score": 0.2075227051973343
+    },
+    {
+      "page": 6,
+      "figure_id": "FIG-05",
+      "image_path": "maintidoc_san_extraction\\images\\p06_image_01.png",
+      "clip_score": 0.17219778895378113
+    }
+  ],
+  "warning": "Preuves candidates non validées : vérifier les pages, figures et assertions."
+}

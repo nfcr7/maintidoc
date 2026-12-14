@@ -1,0 +1,25 @@
+# [TEST UNIQUEMENT — tâche 7.1] Projet ISOLÉ : docker compose -p maintidoc_test -f docker-compose.yml -f docker-compose.test.yml …
+# Volumes propres au projet de test (maintidoc_test_*), ports de test, transport Groq SIMULÉ (aucune vraie clé
+# transmise). Le cache de modèles du projet de travail est monté en LECTURE SEULE (cache, pas des données).
+services:
+  qdrant:
+    ports: !override
+      - "127.0.0.1:16333:6333"
+  backend:
+    ports: !override
+      - "127.0.0.1:18000:8000"
+    environment:
+      GROQ_API_KEY: "test-mock-not-a-real-key"
+      MAINTIDOC_GROQ_MODEL: ""
+    command: ["python", "docker/test/mock_launch.py"]
+    volumes:
+      - ./docker/test:/app/docker/test:ro
+      - models_shared:/models:ro
+      - ./docker-backups-test:/backups
+  frontend:
+    ports: !override
+      - "127.0.0.1:18501:8501"
+volumes:
+  models_shared:
+    external: true
+    name: mantidoc_youssef_maintidoc_models

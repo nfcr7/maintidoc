@@ -1,0 +1,5 @@
+# MaintiDoc — dépendances du conteneur frontend (tâche 7.1) : Streamlit parle au backend par HTTP seulement.
+# Mêmes versions que requirements.txt ; transitives figées par docker/constraints-linux.txt.
+streamlit==1.66.1
+httpx==0.29.0
+pandas==3.1.0

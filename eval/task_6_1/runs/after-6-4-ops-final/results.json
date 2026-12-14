@@ -1,0 +1,387 @@
+{
+  "run_id": "after-6-4-ops-final",
+  "cases_sha256": "ccd1125abb7a0bfc1deaf978856233e4e0a0f1973bc5940d3da03b617e66f24a",
+  "params": {
+    "provider": "groq",
+    "groq_model": "openai/gpt-oss-20b",
+    "temperature": 0,
+    "reasoning_effort": "low",
+    "generation_max_completion_tokens": 1536,
+    "planner_max_completion_tokens": 400,
+    "groq_input_budget_estimated_tokens": 12000,
+    "max_attempts_per_answer": 2,
+    "max_submission_calls": 3,
+    "max_rounds": 2,
+    "max_mcp_calls": 2,
+    "rerank": false,
+    "top_pages": 3,
+    "max_images": 0,
+    "visual_query_override": "",
+    "text_top_k": 8,
+    "text_evidence_k": 8,
+    "max_context_chars": 8500,
+    "screening_version": "2",
+    "document_id": "SAN-MAN-001",
+    "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+    "maintenance_data": "disposable SQLite seeded with maintenance_db.seed_demo() — DEMONSTRATION DATA (DEMO-*)"
+  },
+  "code_sha256": {
+    "api.py": "7a9bfa46896d610d",
+    "workflow.py": "889c2c1190c12533",
+    "planner.py": "423d095e7ce1abbb",
+    "generation.py": "0f5b499a1e8ef427",
+    "retrieval.py": "b8b58e98816b921d",
+    "screening.py": "11105f38cdf82a2f",
+    "mcp_server.py": "53b2fd3596959c95",
+    "maintenance_db.py": "bb7138d1097ec772"
+  },
+  "sessions": [
+    {
+      "started_at": "2026-12-08T17:56:35+00:00",
+      "available_memory_mb_at_start": 2233,
+      "pause_s": 90,
+      "retry_errors": false,
+      "api_startup_s": 6.63,
+      "document": {
+        "document_id": "SAN-MAN-001",
+        "document_sha256": "caec09fa5cadf68924ac1c75194498aaa9329d8c5e5cf1071939b3b50002b3f9",
+        "revision": null,
+        "state": "current",
+        "usable": true
+      },
+      "mcp": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "mcp_at_end": {
+        "connected": true,
+        "tools": [
+          "create_ticket",
+          "get_equipment_history",
+          "list_equipment_tickets"
+        ],
+        "error": null,
+        "server_starts": 1
+      },
+      "finished_at": "2026-12-08T17:58:30+00:00",
+      "stopped_for": null,
+      "api_log_lines": 5,
+      "api_log_contains_secret": false,
+      "real_stores_unchanged": {
+        "auth.db": true,
+        "document_policies.db": true,
+        "maintenance.db": true
+      },
+      "temp_removed": true
+    }
+  ],
+  "review": {
+    "reviewer": "manual review by the implementing assistant (Claude), against the frozen cases_v1 expectations and the units actually sent; no LLM judge",
+    "reviewed_at": "2026-12-08",
+    "method": "Semantic grade (pass/partial/fail) is independent of execution mode. Provider errors are reported as execution_error and never graded. A correct answer with irrelevant citations would be partial. Final-code rerun of the two OPS cases after the rendering fix; supersedes their grades in after-6-4-targeted for reporting."
+  },
+  "metrics": {
+    "cases_total": 16,
+    "cases_executed": 2,
+    "grade_pass": 2,
+    "grade_partial": 0,
+    "grade_fail": 0,
+    "grade_execution_error": 0,
+    "grade_unreviewed": 0,
+    "grade_not_run": 14,
+    "pass_rate_of_executed": 1.0,
+    "execution_errors_rate_limit": 0,
+    "execution_errors_other": 0,
+    "expected_evidence_retrieved_all": 2,
+    "expected_evidence_sent_all": 2,
+    "cases_with_expected_evidence": 2,
+    "expected_groups_sent": 4,
+    "expected_groups_total": 4,
+    "document_cases_with_expected_evidence": 0,
+    "citations_valid_ids_cases": 2,
+    "citations_provenance_ok_cases": 2,
+    "cited_units_total": 10,
+    "cited_units_supported_review": 8,
+    "cited_units_judged_review": 8,
+    "must_not_cite_violations": 0,
+    "route_ok_cases": 2,
+    "within_call_limits_cases": 2,
+    "status_matches_expected_cases": 2,
+    "provider_calls_total": 2,
+    "attempts_total": 2,
+    "explicit_retries": 0,
+    "provider_calls_latest_attempts_incl_errors": 2,
+    "provider_calls_all_attempts": 2,
+    "cases_with_expected_evidence_incl_errors": 2,
+    "expected_evidence_sent_all_incl_errors": 2,
+    "expected_groups_sent_incl_errors": 4,
+    "expected_groups_total_incl_errors": 4,
+    "weak_units_cited": 0,
+    "degraded_cases": 0,
+    "provider_calls_max": 1,
+    "total_s_warm": {
+      "n": 2,
+      "median": 2.06,
+      "min": 0.78,
+      "max": 3.34
+    },
+    "total_s_cold": null,
+    "planning_s": {
+      "n": 2,
+      "median": 1.89,
+      "min": 0.75,
+      "max": 3.02
+    },
+    "retrieval_s_warm": null,
+    "generation_s": {
+      "n": 2,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0
+    },
+    "maintenance_s": {
+      "n": 2,
+      "median": 0.16,
+      "min": 0.02,
+      "max": 0.3
+    },
+    "generation_prompt_tokens": null,
+    "generation_completion_tokens": null,
+    "by_origin": {
+      "known_regression": {
+        "pass": 2,
+        "partial": 0,
+        "fail": 0,
+        "execution_error": 0
+      },
+      "new": {
+        "pass": 0,
+        "partial": 0,
+        "fail": 0,
+        "execution_error": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "KR-01-orange",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-02-fabrics",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-03-workflow-figure",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-04-capacity-alert",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-05-ticket-approval",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-06-brocade-absent",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-07-b03-history",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "KR-08-fc-path-loss",
+      "origin": "known_regression",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-01-prerequisites",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-02-controller-table",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-03-failover",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-04-october-incident",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-05-raid-missing",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "NEW-06-fig01-caption",
+      "origin": "new",
+      "grade": "not_run"
+    },
+    {
+      "case_id": "OPS-01-history",
+      "origin": "known_regression",
+      "category": "operational: equipment history (DEMONSTRATION DATA)",
+      "expected_behaviour": "answer",
+      "grade": "pass",
+      "earlier_execution_errors": [],
+      "auto": {
+        "execution_outcome": "completed",
+        "error_class": null,
+        "attempt": 1,
+        "status": "answered",
+        "expected_status": "answered",
+        "status_matches_expected": true,
+        "status_matches_alternative": false,
+        "route": "maintenance",
+        "route_ok": true,
+        "plan_action": "maintenance_lookup",
+        "plan_source": "planner",
+        "selected_tool": "get_equipment_history",
+        "search_query": "DEMO-EQ-ARRAY-01",
+        "rounds": 0,
+        "mcp_calls": 1,
+        "provider_calls": 1,
+        "call_budget": 3,
+        "within_call_limits": true,
+        "budget_exhausted": false,
+        "expected_groups": 3,
+        "groups_retrieved": 3,
+        "groups_sent": 3,
+        "expected_evidence_retrieved_all": true,
+        "expected_evidence_sent_all": true,
+        "units_sent": 4,
+        "units_omitted_budget": 0,
+        "units_screened_out": 0,
+        "claims": 5,
+        "cited_units": 7,
+        "distinct_cited": 4,
+        "citations_valid_ids": true,
+        "citations_provenance_ok": true,
+        "must_not_cite_hits": [],
+        "claims_citing_only_weak_sources": 0,
+        "weak_units_cited": [],
+        "degraded": false,
+        "degraded_error_kind": null,
+        "images_sent": 0,
+        "planning_s": 3.02,
+        "retrieval_s": null,
+        "maintenance_s": 0.3,
+        "generation_s": 0.0,
+        "total_s": 3.34,
+        "wall_s": 3.73,
+        "cold_model_load": false,
+        "models_loaded_during_request": [],
+        "generation_prompt_tokens": null,
+        "generation_completion_tokens": null,
+        "prompt_tokens_estimate": null,
+        "provider_model": null,
+        "provider": null,
+        "fallback": null
+      },
+      "review": {
+        "grade": "pass",
+        "execution_mode": "normal; deterministic operational_listing (planning call only)",
+        "correctness": "correct",
+        "completeness": "all three events with ID, date, description and follow-up; demonstration-data statement present",
+        "cited_supported": 5,
+        "cited_judged": 5,
+        "unsupported_additions": "none",
+        "explanation": "Rendered from the structured fields returned by get_equipment_history; each record cites its own unit, the result unit states the count and completeness."
+      }
+    },
+    {
+      "case_id": "OPS-02-open-tickets",
+      "origin": "known_regression",
+      "category": "operational: open tickets (DEMONSTRATION DATA)",
+      "expected_behaviour": "answer",
+      "grade": "pass",
+      "earlier_execution_errors": [],
+      "auto": {
+        "execution_outcome": "completed",
+        "error_class": null,
+        "attempt": 1,
+        "status": "answered",
+        "expected_status": "answered",
+        "status_matches_expected": true,
+        "status_matches_alternative": false,
+        "route": "maintenance",
+        "route_ok": true,
+        "plan_action": "maintenance_lookup",
+        "plan_source": "planner",
+        "selected_tool": "list_equipment_tickets",
+        "search_query": "DEMO-EQ-ARRAY-01 tickets open",
+        "rounds": 0,
+        "mcp_calls": 1,
+        "provider_calls": 1,
+        "call_budget": 3,
+        "within_call_limits": true,
+        "budget_exhausted": false,
+        "expected_groups": 1,
+        "groups_retrieved": 1,
+        "groups_sent": 1,
+        "expected_evidence_retrieved_all": true,
+        "expected_evidence_sent_all": true,
+        "units_sent": 2,
+        "units_omitted_budget": 0,
+        "units_screened_out": 0,
+        "claims": 3,
+        "cited_units": 3,
+        "distinct_cited": 2,
+        "citations_valid_ids": true,
+        "citations_provenance_ok": true,
+        "must_not_cite_hits": [],
+        "claims_citing_only_weak_sources": 0,
+        "weak_units_cited": [],
+        "degraded": false,
+        "degraded_error_kind": null,
+        "images_sent": 0,
+        "planning_s": 0.75,
+        "retrieval_s": null,
+        "maintenance_s": 0.02,
+        "generation_s": 0.0,
+        "total_s": 0.78,
+        "wall_s": 1.05,
+        "cold_model_load": false,
+        "models_loaded_during_request": [],
+        "generation_prompt_tokens": null,
+        "generation_completion_tokens": null,
+        "prompt_tokens_estimate": null,
+        "provider_model": null,
+        "provider": null,
+        "fallback": null
+      },
+      "review": {
+        "grade": "pass",
+        "execution_mode": "normal; deterministic operational_listing (planning call only)",
+        "correctness": "correct",
+        "completeness": "DEMO-TCK-0001 with status, title and description; demonstration-data statement present; no closed or in-progress ticket shown",
+        "cited_supported": 3,
+        "cited_judged": 3,
+        "unsupported_additions": "none",
+        "explanation": "Rendered from the structured fields returned by list_equipment_tickets(status=open)."
+      }
+    }
+  ]
+}
